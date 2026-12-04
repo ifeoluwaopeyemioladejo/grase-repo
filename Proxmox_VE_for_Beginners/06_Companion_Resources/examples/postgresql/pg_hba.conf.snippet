@@ -1,0 +1,24 @@
+# =====================================================================
+# HT Lab — pg_hba.conf addition for ct-db01 (CT 202, 192.168.10.202)
+# Book: Proxmox VE for Beginners, Chapter 28
+# File: /etc/postgresql/17/main/pg_hba.conf (Debian 13, PostgreSQL 17)
+#
+# Rules are evaluated top to bottom; the FIRST matching line wins.
+# Keep Debian's default "local" and 127.0.0.1/::1 lines and add the
+# line below after them. Then: systemctl reload postgresql
+#
+# Also required in postgresql.conf:
+#   listen_addresses = 'localhost,192.168.10.202'
+#   password_encryption = scram-sha-256
+#
+# Fields:
+#   TYPE      host = TCP/IP connection (use hostssl to require TLS)
+#   DATABASE  only the application database
+#   USER      only the application role
+#   ADDRESS   only vm-docker01 (/32 = exactly one address). Docker
+#             containers on vm-docker01 appear as this address (NAT).
+#   METHOD    scram-sha-256 password authentication
+# =====================================================================
+
+# TYPE  DATABASE  USER        ADDRESS            METHOD
+host    htapp     htapp_user  192.168.10.110/32  scram-sha-256

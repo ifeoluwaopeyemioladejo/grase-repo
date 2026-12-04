@@ -30,7 +30,7 @@ memory: 1024
 #   /tank/shared             -> host directory (dataset created in Ch 18)
 #   mp=/srv/samba/shared     -> path inside the container (Samba share, Ch 24)
 # Bind mounts are NOT included in vzdump backups (backup=1 has no effect).
-# Host ownership 100000:110000, mode 2770 = container root : group htshare.
+# Host ownership 100000:103001, mode 2770 = container root : group htstaff (GID 3001).
 mp0: /tank/shared,mp=/srv/samba/shared
 
 # DNS server and search domain written into the container's resolv.conf.

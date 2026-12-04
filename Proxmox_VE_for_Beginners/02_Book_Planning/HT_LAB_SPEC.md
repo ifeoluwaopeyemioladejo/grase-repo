@@ -36,7 +36,7 @@ Version-specific facts MUST be checked against official docs (pve.proxmox.com/wi
 
 | Hostname | FQDN | IP | Role |
 |---|---|---|---|
-| router | router.htlab.internal | 192.168.10.1 | Home/office router, gateway, DHCP (DHCP pool 192.168.10.150–192.168.10.199) |
+| router | router.htlab.internal | 192.168.10.1 | Home/office router, gateway, DHCP (DHCP pool 192.168.10.150–192.168.10.199; static addresses only in .2–.149 and .200–.254) |
 | switch01 | — | 192.168.10.2 | Managed switch (introduced Ch 21) |
 | **pve01** | pve01.htlab.internal | **192.168.10.10** | Main Proxmox VE host |
 | pve02 | pve02.htlab.internal | 192.168.10.11 | Optional second host (migration/cluster, Parts 7 & 9) |
@@ -113,3 +113,8 @@ Old host **pve-old** (192.168.10.9, Proxmox VE 8.4) → new host **pve01**. Migr
 - RBAC example (Ch 38/44): resource pool `pool-dev`, user `devtest@pve`.
 - Ceph example networks (Ch 43): public 10.1.0.0/24, cluster 10.2.0.0/24 (dedicated links; not part of the basic lab).
 - Temporary LVM-thin practice storage `thin-test` (Ch 10, removed afterwards).
+- Share permissions (Ch 18, 24, 34): group **`htshare`**, GID 10000 inside ct-files01 (= host GID 110000); `/tank/shared` owned on the host by 100000:110000, mode 2770 (setgid).
+- Guest start-up order (Ch 15): order 1 → 203, 202; order 2 → 100, 200, 201; order 3 → 110, 101.
+- Temporary/practice IDs: 120–121 test VMs (192.168.10.120–.121), 190–191 project VMs, 210 and 250 practice containers (192.168.10.210, .250), 9200 restore-test copies. All deleted after their exercises.
+- Because ct-files01's share is a **bind mount**, vzdump does not back it up: `tank/shared` is protected separately (ZFS snapshots + file-level backup to PBS with proxmox-backup-client, Ch 31–32).
+- PBS user `pbs-backup@pbs` (token `pve01`); SMB storage user `pvebackup`; cluster name `htlab`.

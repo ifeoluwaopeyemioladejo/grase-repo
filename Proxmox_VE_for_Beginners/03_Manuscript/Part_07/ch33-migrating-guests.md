@@ -252,6 +252,20 @@ Inside the container, check: `cat /etc/os-release`, `systemctl --failed`, `syste
 
 For this container the system part takes minutes. The real downtime comes from the data, so the final cutover is planned in Chapter 34. Record in the checklist: backup time, transfer time and restore time, which together are the downtime of a backup-and-restore migration.
 
+Estimate each part before the window, using the same arithmetic as Chapter 30:
+
+| Phase | What drives it | ct-files01 system (≈ 8 GB) |
+|---|---|---|
+| Shutdown | Services stopping cleanly | Under a minute |
+| Backup | Disk read speed, compression | A few minutes |
+| Transfer | Network (≈ 100 MB/s on 1 Gbit/s) | About 1–2 minutes |
+| Restore | Target disk write speed | A few minutes |
+| Checks | Your test list | 10–15 minutes |
+
+Table 33.2 — Planning the downtime of a backup-and-restore migration (estimates, not measurements)
+
+Add a safety margin of at least 50 per cent and tell users the longer figure. If the window would be too long for a large VM, consider reducing it: copy the bulk of the data in advance (Chapter 34's technique), use shared storage visible to both hosts so no transfer is needed, or build a cluster so that live migration becomes possible.
+
 ## 33.8 Storage migration on one host
 
 Moving a disk between storages on the same host — for example from `local-lvm` to `tank-zfs` — is called **storage migration** or **moving a disk/volume**.
@@ -263,6 +277,11 @@ Moving a disk between storages on the same host — for example from `local-lvm`
 qm disk move 100 scsi0 tank-zfs
 pct move-volume 202 rootfs tank-zfs
 ```
+
+::: {.screenshot id="fig-33-05"}
+**Figure 33.5 —** Moving the disk of vm-debian01 from local-lvm to tank-zfs.
+*Capture:* VM 100 → Hardware, scsi0 selected, Disk Action → Move Storage dialog with Target Storage tank-zfs and "Delete source" unticked.
+:::
 
 ::: warning
 **Deleting the source disk.** Adding `--delete 1` (or ticking **Delete source**) removes the original volume after copying. If anything is wrong with the copy, the original is gone. Move first without deleting, start and test the guest, then remove the old volume (it appears as an **Unused Disk** in the guest's hardware list). Recovery after deletion is only from a backup.
@@ -320,7 +339,7 @@ Because it is experimental, take a backup first and prefer backup-and-restore fo
 | Copied archive will not restore | Incomplete transfer | Compare `sha256sum`; copy again |
 | Restored VM boots, duplicate IP warnings | Source copy still running | Stop source; keep only one copy online |
 
-Table 33.2 — Migration troubleshooting
+Table 33.3 — Migration troubleshooting
 
 ## 33.14 Practical exercise
 

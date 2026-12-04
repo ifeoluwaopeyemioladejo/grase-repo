@@ -16,9 +16,9 @@
 <text x="760.0" y="193.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">UID 101000</text>
 <line x1="412" y1="189" x2="588" y2="189" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="70" y="220" width="340" height="38" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
-<text x="240.0" y="243.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">group staff  GID 1001</text>
+<text x="240.0" y="243.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">group htstaff  GID 3001</text>
 <rect x="590" y="220" width="340" height="38" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
-<text x="760.0" y="243.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">GID 101001</text>
+<text x="760.0" y="243.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">GID 103001</text>
 <line x1="412" y1="239" x2="588" y2="239" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
 <rect x="70" y="270" width="340" height="38" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
 <text x="240.0" y="293.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">nobody  UID 65534</text>
@@ -26,6 +26,6 @@
 <text x="760.0" y="293.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">UID 165534</text>
 <line x1="412" y1="289" x2="588" y2="289" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
 <text x="500.0" y="375.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">A bind-mounted host folder owned by 0:0 looks like nobody:nogroup inside the container.</text>
-<text x="500.0" y="402.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Fix: chown on the host to the mapped IDs, e.g. chown -R 101000:101001 /tank/shared</text>
+<text x="500.0" y="402.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Fix: chown on the host to the mapped IDs, e.g. chown 100000:103001 /tank/shared (mode 2770)</text>
 <text x="500.0" y="429.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">(or configure a custom lxc.idmap — Chapter 18).</text>
 </svg>

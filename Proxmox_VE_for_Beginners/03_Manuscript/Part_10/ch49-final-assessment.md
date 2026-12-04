@@ -678,7 +678,7 @@ Document the baseline of `pve01` and make sure it is correctly updated.
 ### 49.4.2 Task C2 — Administrative accounts and least privilege (Chapters 8, 38)
 
 - Confirm `htadmin@pve` exists with the Administrator role on `/` and at least one second factor (TOTP) plus recovery keys.
-- Create a group `operators` and a user `operator1@pve` in it. Grant the group the `PVEVMUser` role on `/vms/100` only.
+- Create a new group `vm100-users` (do not reuse Chapter 38's `operators` group, which already has wider permissions) and a user `operator1@pve` in it. Grant the group the `PVEVMUser` role on `/vms/100` only.
 - Log in as `operator1@pve` and confirm the user can open the console of VM 100 but cannot see or change any other guest or the host settings.
 
 **Success criteria:** login as `htadmin@pve` prompts for a second factor; `operator1@pve` sees only VM 100; an attempt to change VM 100's hardware is refused; the permissions are listed in Datacenter → Permissions with the correct path.

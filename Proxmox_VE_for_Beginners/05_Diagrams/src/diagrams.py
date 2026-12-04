@@ -548,14 +548,14 @@ def d24_lxc_uid_mapping():
     d = Diagram(1000, 480, "Unprivileged container UID/GID mapping")
     d.box(40, 70, 400, 260, "Inside ct-files01", fill="ct", valign="top", weight="bold")
     d.box(560, 70, 400, 260, "On the pve01 host", fill="hyp", valign="top", weight="bold")
-    rows = [("root  UID 0", "UID 100000"), ("htadmin  UID 1000", "UID 101000"), ("group staff  GID 1001", "GID 101001"), ("nobody  UID 65534", "UID 165534")]
+    rows = [("root  UID 0", "UID 100000"), ("htadmin  UID 1000", "UID 101000"), ("group htstaff  GID 3001", "GID 103001"), ("nobody  UID 65534", "UID 165534")]
     for i, (a, b) in enumerate(rows):
         y = 120 + i * 50
         d.box(70, y, 340, 38, a, fill="guest", size=14)
         d.box(590, y, 340, 38, b, fill="guest", size=14)
         d.line(412, y + 19, 588, y + 19, label="+100000" if i == 0 else None)
     d.text(500, 375, "A bind-mounted host folder owned by 0:0 looks like nobody:nogroup inside the container.", size=14)
-    d.text(500, 402, "Fix: chown on the host to the mapped IDs, e.g. chown -R 101000:101001 /tank/shared", size=14, weight="bold", fill=NAVY)
+    d.text(500, 402, "Fix: chown on the host to the mapped IDs, e.g. chown 100000:103001 /tank/shared (mode 2770)", size=14, weight="bold", fill=NAVY)
     d.text(500, 429, "(or configure a custom lxc.idmap — Chapter 18).", size=14)
     return d
 

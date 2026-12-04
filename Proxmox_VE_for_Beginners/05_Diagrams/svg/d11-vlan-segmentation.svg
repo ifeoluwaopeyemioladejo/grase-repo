@@ -6,7 +6,7 @@
 <rect x="370" y="160" width="260" height="50" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
 <text x="500.0" y="190.2" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Managed switch</text>
 <line x1="500" y1="110" x2="500" y2="158" stroke="#12324f" stroke-width="3"/>
-<text x="610.0" y="134.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">trunk (tagged 10,20,30,60)</text>
+<text x="610.0" y="134.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">trunk (all VLAN tags)</text>
 <rect x="250" y="260" width="500" height="55" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
 <text x="500.0" y="292.8" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 · vmbr0 (VLAN aware) on eno1 — trunk</text>
 <line x1="500" y1="210" x2="500" y2="258" stroke="#12324f" stroke-width="3"/>

@@ -132,7 +132,7 @@ An unprivileged container's user namespace maps its IDs onto a high range of hos
 |---|---|
 | UID 0 (root) | UID 100000 |
 | UID 1000 (first user, e.g. htadmin) | UID 101000 |
-| GID 10000 (a shared group) | GID 110000 |
+| GID 3001 (a shared group, e.g. htstaff) | GID 103001 |
 | UID 65535 | UID 165535 |
 
 Table 18.3 — Default ID mapping for unprivileged containers
@@ -274,25 +274,25 @@ pct start 201
 Inside ct-files01, Samba users in Chapter 24 will belong to a shared group. Create it now with a fixed GID so the host side can be prepared to match:
 
 ```bash
-pct exec 201 -- groupadd --gid 10000 htshare
-pct exec 201 -- usermod -aG htshare htadmin
+pct exec 201 -- groupadd --gid 3001 htstaff
+pct exec 201 -- usermod -aG htstaff htadmin
 ```
 
-Container GID 10000 corresponds to host GID 110000 (10000 + 100000).
+Container GID 3001 corresponds to host GID 103001 (3001 + 100000).
 
 ### 18.8.4 Set ownership and permissions on the host
 
 On pve01:
 
 ```bash
-chown 100000:110000 /tank/shared
+chown 100000:103001 /tank/shared
 chmod 2770 /tank/shared
 ls -ldn /tank/shared
 ```
 
 - Owner host UID 100000 = container root.
-- Group host GID 110000 = container group `htshare`.
-- Mode `2770`: owner and group may read, write and enter; others have no access. The leading `2` (setgid) makes new files and folders inherit the `htshare` group.
+- Group host GID 103001 = container group `htstaff`.
+- Mode `2770`: owner and group may read, write and enter; others have no access. The leading `2` (setgid) makes new files and folders inherit the `htstaff` group.
 
 ### 18.8.5 Add the bind mount
 
@@ -312,11 +312,11 @@ ls -l /srv/samba/shared
 Example output (illustrative — your values will differ):
 
 ```text
-drwxrws--- 2 root htshare 3 Dec  4 10:15 /srv/samba/shared
--rw-r--r-- 1 htadmin htshare 0 Dec  4 10:16 hello.txt
+drwxrws--- 2 root htstaff 3 Dec  4 10:15 /srv/samba/shared
+-rw-r--r-- 1 htadmin htstaff 0 Dec  4 10:16 hello.txt
 ```
 
-On pve01, `ls -ln /tank/shared` shows the same file owned by `101000 110000` — the mapping at work.
+On pve01, `ls -ln /tank/shared` shows the same file owned by `101000 103001` — the mapping at work.
 
 ::: {.screenshot id="fig-18-04"}
 **Figure 18.4 —** ct-files01 Resources panel showing rootfs on local-lvm and mp0 bind mount /tank/shared → /srv/samba/shared.
@@ -333,7 +333,7 @@ Add a note to ct-files01's Summary:
 - IP: 192.168.10.201
 - mp0: bind mount /tank/shared -> /srv/samba/shared
 - NOT included in vzdump backups; protect tank/shared separately
-- Share group: htshare (CT GID 10000 = host GID 110000)
+- Share group: htstaff (CT GID 3001 = host GID 103001)
 ```
 
 An annotated copy of the resulting configuration is in `06_Companion_Resources/examples/lxc/201.conf.example`.
@@ -361,7 +361,7 @@ An annotated copy of the resulting configuration is in `06_Companion_Resources/e
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Files show `nobody nogroup` inside container | Host owner not in mapped range | `chown` to 100000+ID on host |
-| "Permission denied" writing to share as htadmin | Not in `htshare`, or old session | `id htadmin`; log in again; check mode 2770 |
+| "Permission denied" writing to share as htadmin | Not in `htstaff`, or old session | `id htadmin`; log in again; check mode 2770 |
 | Container will not start after idmap change | Gaps/overlaps in mapping or missing subuid/subgid | Fix ranges; add `root:1000:1` to both files; or remove idmap |
 | Backup log says mount point excluded | It is a bind mount | Expected; back up host data separately |
 | `pct set ... -mp0 /tank/...` permission error | Not running as `root@pam` | Run on pve01 shell as root |
@@ -374,9 +374,9 @@ Table 18.4 — Troubleshooting container storage
 1. Add a 4 GiB storage-backed mount point `/srv/data` on `tank-zfs` to ct-debian01, write a file to it, and grow it by 2 GiB with `pct resize`.
 2. Create the ZFS dataset `tank/shared` with `compression=lz4`, `xattr=sa`, `acltype=posixacl`.
 3. Create ct-files01 (201): unprivileged, 2 cores, 1024 MiB, 8 GiB rootfs, 192.168.10.201/24, start at boot order 2.
-4. Inside ct-files01 create htadmin (sudo) and group `htshare` with GID 10000; add htadmin to it.
-5. On pve01 set `/tank/shared` to `100000:110000`, mode 2770; add the bind mount at `/srv/samba/shared`.
-6. Prove that htadmin can create files in the share and that they appear on the host as UID 101000, GID 110000.
+4. Inside ct-files01 create htadmin (sudo) and group `htstaff` with GID 3001; add htadmin to it.
+5. On pve01 set `/tank/shared` to `100000:103001`, mode 2770; add the bind mount at `/srv/samba/shared`.
+6. Prove that htadmin can create files in the share and that they appear on the host as UID 101000, GID 103001.
 7. Optional: run `vzdump 201 --storage local --mode snapshot` and read the task log for the line reporting that the bind mount point was excluded. Delete that test archive afterwards from **local → Backups**. (Backups are covered properly in Chapter 31.)
 8. Compare your `/etc/pve/lxc/201.conf` with the companion example file.
 
@@ -385,7 +385,7 @@ Table 18.4 — Troubleshooting container storage
 - [ ] `pct config 200` shows `mp0` on `tank-zfs` with `backup=1`.
 - [ ] `zfs list tank/shared` shows the dataset mounted at `/tank/shared`.
 - [ ] `pct config 201` shows `unprivileged: 1` and `mp0: /tank/shared,mp=/srv/samba/shared`.
-- [ ] `ls -ldn /tank/shared` on pve01 shows `100000 110000` and mode `drwxrws---`.
+- [ ] `ls -ldn /tank/shared` on pve01 shows `100000 103001` and mode `drwxrws---`.
 - [ ] htadmin in ct-files01 can create files in `/srv/samba/shared`.
 - [ ] ct-files01's Notes state that the share is not in container backups.
 

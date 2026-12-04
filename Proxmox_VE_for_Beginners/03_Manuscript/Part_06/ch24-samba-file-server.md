@@ -27,10 +27,11 @@ After working through this chapter you will be able to:
 **Prerequisites**
 
 - ct-files01 (ID 201) exists, is unprivileged and runs Debian 13 (Chapter 17).
-- A mount point `mp0` is attached and mounted inside the container at `/srv/samba/shared` (Chapter 18).
+- The bind mount `mp0` makes the host ZFS dataset `/tank/shared` appear inside the container at `/srv/samba/shared`, owned on the host by `100000:103001` with mode 2770 (Chapter 18).
+- The group `htstaff` (GID 3001) exists inside the container and `htadmin` is a member (Chapter 18).
 - The container has the static address 192.168.10.201/24 with gateway 192.168.10.1 (Chapters 17 and 20).
 - You can reach the container's console from the Proxmox web interface, or by SSH as `htadmin`.
-- The Proxmox firewall basics from Chapter 22 and, for remote access, the WireGuard tunnel from Chapter 23.
+- The Proxmox firewall configuration from Chapter 22 (security groups `admin` and `fileserver` on CT 201) and, for remote access, the WireGuard tunnel from Chapter 23.
 
 ## 24.2 Samba, SMB and why a container
 
@@ -91,8 +92,8 @@ Table 24.2 — HT Lab file-server identities (fictional users)
 Open a shell in ct-files01. In the Proxmox web interface, select **201 (ct-files01)** in the resource tree and choose **Console**, or connect by SSH as `htadmin` and use `sudo`. The commands in this chapter assume a root shell (`sudo -i`).
 
 ::: {.screenshot id="fig-24-01"}
-**Figure 24.1 —** Container 201 (ct-files01) summary page showing status, IP address and the mp0 mount point.
-*Capture:* Proxmox web interface, Datacenter › pve01 › 201 (ct-files01) › Summary, then Resources panel with rootfs and mp0 visible. Hide nothing sensitive.
+**Figure 24.1 —** Container 201 (ct-files01) resources showing the root disk and the mp0 bind mount.
+*Capture:* Proxmox web interface, Datacenter › pve01 › 201 (ct-files01) › Resources, showing Root Disk local-lvm 8G and Mount Point (mp0) /tank/shared,mp=/srv/samba/shared. Hide nothing sensitive.
 :::
 
 First confirm the data mount point is present and has space:
@@ -210,8 +211,8 @@ Add the three shares beneath `[global]`:
 Points to notice:
 
 - **`valid users = @htstaff`** — the `@` means "members of this Linux group". Anyone else is refused at connection time.
-- **`finance` lives inside the `shared` tree** so that it sits on the same mp0 volume and is backed up with it. Its directory will have permissions that exclude non-finance staff, and **`hide unreadable = yes`** on `[shared]` hides it from people who cannot open it, so they are not confronted with a folder that always says "Access denied".
-- **`public`** is read-only for everyone, except that `write list = htadmin` lets the administrator publish documents. It sits on the container's root filesystem (`/srv/samba/public`) because it is small; move it under mp0 if you expect it to grow.
+- **`finance` lives inside the `shared` tree** so that it sits on the same bind-mounted ZFS dataset (`tank/shared`) and is protected by the same host-side backups (Section 24.12). Its directory will have permissions that exclude non-finance staff, and **`hide unreadable = yes`** on `[shared]` hides it from people who cannot open it, so they are not confronted with a folder that always says "Access denied".
+- **`public`** is read-only for everyone, except that `write list = htadmin` lets the administrator publish documents. It sits on the container's root filesystem (`/srv/samba/public`) because it is small; move it under `/srv/samba/shared` if you expect it to grow. Because it is on the root filesystem, it *is* included in ordinary container backups.
 
 ::: note
 **Why no anonymous "guest" share?** Current Windows 11 Pro releases block "insecure guest logons" to SMB servers by default, and Microsoft recommends leaving that protection on. A share that requires a normal account but is read-only gives the same convenience without weakening clients.
@@ -244,12 +245,14 @@ Press enter to see a dump of your service definitions
 
 ### 24.7.1 Groups and users
 
-Create the groups with fixed GIDs:
+The general group `htstaff` (GID 3001) was created in Chapter 18, when you prepared the bind mount. Confirm it exists, then create the finance group with the next fixed GID:
 
 ```bash
-groupadd --gid 3001 htstaff
+getent group htstaff
 groupadd --gid 3002 htfinance
 ```
+
+If `getent` prints nothing, create the group now with `groupadd --gid 3001 htstaff` — the GID must be 3001 to match the host ownership `100000:103001` you set on `/tank/shared`.
 
 Create the office users. They need Linux accounts so that Samba can act as them, but they never log in to a shell, so give them no home directory and a non-login shell:
 
@@ -258,7 +261,7 @@ useradd --uid 2001 --gid htstaff --no-create-home \
   --shell /usr/sbin/nologin amira
 useradd --uid 2002 --gid htstaff --groups htfinance \
   --no-create-home --shell /usr/sbin/nologin ben
-usermod -aG htstaff htadmin
+usermod -aG htstaff htadmin   # already done in Chapter 18
 ```
 
 Samba keeps its own password database, separate from `/etc/shadow`. Give each user a Samba password with `smbpasswd -a`, which prompts twice:
@@ -288,7 +291,7 @@ To stop someone using the file server without deleting their account, disable th
 
 ### 24.7.2 Directories and permissions
 
-Now prepare the directories. The share root belongs to `root` and the `htstaff` group, with the setgid bit so that everything created inside inherits the group:
+Now prepare the directories. The share root should already belong to `root` and the `htstaff` group with mode 2770, because you set host ownership in Chapter 18; the first two commands below simply make sure. The setgid bit means everything created inside inherits the group:
 
 ```bash
 chown root:htstaff /srv/samba/shared
@@ -428,44 +431,46 @@ ct-files01 is an *unprivileged* container. As you learned in Chapter 18 (see Fig
 
 ![Figure 24.4 — Unprivileged container UID/GID mapping and bind-mount ownership](../../05_Diagrams/svg/d24-lxc-uid-mapping.svg){#fig-24-04}
 
-On pve01, look at the files behind mp0. If mp0 is a storage-backed volume on `tank-zfs`, its data is in a dataset such as `/tank/subvol-201-disk-1`; if you used a bind mount in Chapter 18, look in the host directory you chose. Use `ls -ln` to show numbers rather than names:
+On pve01, look at the files behind mp0 — the bind-mounted host directory `/tank/shared`. Use `ls -ln` to show numbers rather than names:
 
 ```bash
-ls -ln /tank/subvol-201-disk-1/
+ls -ldn /tank/shared
+ls -ln /tank/shared/
 ```
 
 ```text
 Example output (illustrative — your values will differ)
-drwxrws--- 2 100000 103002 4 ... finance
+drwxrws--- 3 100000 103001 4 ... /tank/shared
+drwxrws--- 2 100000 103002 2 ... finance
 -rw-rw---- 1 102001 103001 0 ... minutes-2026-12.odt
 ```
 
 The host has no users called `amira` or groups called `htfinance`, so it shows raw numbers. This has practical consequences:
 
 - **Do not "fix" ownership on the host** with `chown` to host users. Doing so makes files unreadable inside the container. If you must set ownership from the host, add 100000 to the container IDs (for example `chown 102001:103001`).
-- **Bind-mounted host directories must be pre-owned** by the shifted IDs, otherwise the container sees them as owned by `nobody` and cannot write. Chapter 18 showed how.
+- **Bind-mounted host directories must be pre-owned** by the shifted IDs, otherwise the container sees them as owned by `nobody` and cannot write. That is why Chapter 18 set `/tank/shared` to `100000:103001`.
 - **Restores and migrations preserve numeric IDs**, which is why HT Lab fixed the UIDs and GIDs in Table 24.2. Chapter 34 relies on this when moving ct-files01 between hosts.
 
 ## 24.11 Access control in depth
 
 You now have three layers of access control, from the outside in:
 
-1. **Proxmox firewall** (Chapter 22). On ct-files01's firewall, allow TCP 445 only from 192.168.10.0/24 and 10.10.10.0/24 and drop everything else. This stops unwanted traffic before it reaches Samba.
+1. **Proxmox firewall** (Chapter 22). ct-files01's firewall allows SMB only from the LAN (`lan_net`, 192.168.10.0/24) and the VPN (`vpn_net`, 10.10.10.0/24) and drops everything else. This stops unwanted traffic before it reaches Samba.
 2. **Samba host and user rules** — `hosts allow`, `valid users`, `read only` and `write list`.
 3. **Linux permissions** — owner, group, mode bits and the setgid inheritance you configured.
 
-To add the firewall rule in the web interface, select **201 (ct-files01) › Firewall**, click **Add**, and create an incoming rule: direction `in`, action `ACCEPT`, protocol `tcp`, destination port `445`, source `192.168.10.0/24`. Add a second rule for `10.10.10.0/24`. Then make sure the container's firewall is enabled under **Firewall › Options** and that the network device has its firewall checkbox ticked.
+You configured this in Chapter 22 by inserting the datacenter security groups `admin` (SSH and ping from `+management`) and `fileserver` (the SMB macro from `lan_net` and `vpn_net`) into CT 201's rule list. Check it now: select **201 (ct-files01) › Firewall** and confirm both groups are listed and enabled, that **Firewall › Options** shows the firewall enabled, and that the network device has its firewall checkbox ticked. If you skipped Chapter 22's exercise, use **Insert: Security Group** to add `admin` and then `fileserver`.
 
 ::: {.screenshot id="fig-24-05"}
-**Figure 24.5 —** Proxmox firewall rules for ct-files01 permitting SMB (TCP 445) from the LAN and VPN subnets.
-*Capture:* 201 (ct-files01) › Firewall rules list showing two IN ACCEPT tcp/445 rules with sources 192.168.10.0/24 and 10.10.10.0/24, plus the SSH rule from Chapter 22.
+**Figure 24.5 —** Proxmox firewall rules for ct-files01: security groups admin and fileserver.
+*Capture:* 201 (ct-files01) › Firewall rules list showing the security-group entries admin and fileserver (both enabled), with Options showing Firewall Yes and Input Policy DROP.
 :::
 
 ::: warning
 **Firewall change.** Setting the container's input policy to DROP without an allow rule for SSH or the console path you use can lock you out of ct-files01 over the network. *Check first:* review the rule list and confirm an SSH rule from your management network exists. *Recover:* the Proxmox web console (Console tab) works regardless of the guest firewall; use it, or untick **Enable** under **Firewall › Options**, then correct the rules.
 :::
 
-The equivalent configuration file on the host is `/etc/pve/firewall/201.fw`:
+The equivalent configuration file on the host is `/etc/pve/firewall/201.fw`, which refers to the groups defined in `/etc/pve/firewall/cluster.fw`:
 
 ```ini
 [OPTIONS]
@@ -473,10 +478,11 @@ enable: 1
 policy_in: DROP
 
 [RULES]
-IN ACCEPT -source 192.168.10.0/24 -p tcp -dport 445 # SMB from LAN
-IN ACCEPT -source 10.10.10.0/24 -p tcp -dport 445 # SMB from VPN
-IN SSH(ACCEPT) -source 192.168.10.0/24 # admin SSH
+GROUP admin
+GROUP fileserver
 ```
+
+The `fileserver` group's SMB macro covers TCP 445 (and the legacy NetBIOS ports, which Samba no longer listens on here). Run `pve-firewall compile` on pve01 if you want to see the rules that result.
 
 Never forward port 445 from your router to the internet. SMB was not designed to be exposed publicly and is a favourite target of automated attacks. Remote users reach the file server through WireGuard instead.
 
@@ -484,14 +490,15 @@ Never forward port 445 from your router to the internet. SMB was not designed to
 
 The data in `shared` and `finance` is probably the most irreplaceable data in HT Lab. Plan its protection now, even though you will implement the backups in Part Seven:
 
-- **Container backups include mp0 only if the mount point's Backup option is ticked.** Open **201 › Resources**, edit mp0 and check that **Backup** is enabled. Bind mounts (host directories) are *never* included in vzdump backups; if you used one, you need a separate backup of that host directory.
-- **Schedule.** HT Lab's plan (Chapter 30) backs up ct-files01 daily to Proxmox Backup Server and weekly to nas01, giving two independent copies, with an off-site copy as the third.
-- **File-level recovery.** Proxmox Backup Server lets you browse and restore individual files from a container backup, which is the commonest file-server request ("I deleted a spreadsheet yesterday").
-- **Size and growth.** Watch the mp0 usage (`df -h /srv/samba/shared`). A full share makes Samba return confusing errors to Windows clients.
+- **The share data is *not* in the container backup.** mp0 is a bind mount of the host dataset `/tank/shared`, and vzdump never includes bind mounts — the `backup=1` option has no effect on them, and the backup log notes that the mount point was excluded (Chapter 18). A container backup of CT 201 contains the operating system, Samba configuration, password database and the small `public` share, but **not** `shared` or `finance`. Until Part Seven is in place, treat the share data as unprotected.
+- **Two separate protections are therefore needed.** The container itself is backed up like every other guest: daily to Proxmox Backup Server and weekly to nas01 (Chapter 30). The data in `/tank/shared` is protected on the host: ZFS snapshots of the `tank/shared` dataset for quick "undo" (Chapter 11 and Chapter 31) and a file-level backup to pbs01 with `proxmox-backup-client` (Chapter 32), giving an independent copy on another machine, with an off-site copy as the third.
+- **File-level recovery.** ZFS snapshots and Proxmox Backup Server file-level backups both let you restore individual files, which is the commonest file-server request ("I deleted a spreadsheet yesterday").
+- **Document the split.** Record in CT 201's **Notes** (as Chapter 18 suggested) and in your runbook that the share data lives in `/tank/shared` on pve01 and how it is backed up. Whoever restores CT 201 must know the data is not inside it.
+- **Size and growth.** Watch the share usage (`df -h /srv/samba/shared` inside the container, or `zfs list tank/shared` on pve01). A full share makes Samba return confusing errors to Windows clients.
 - **Configuration.** `/etc/samba/smb.conf` and the Samba password database (`/var/lib/samba/private/passdb.tdb`) live on the root filesystem and are included in every container backup. Keep a copy of `smb.conf` in your documentation too.
 
 ::: production
-**Lab versus production.** For a real office, add ZFS snapshots of the dataset behind mp0 (Chapter 11), consider Samba's `vfs_shadow_copy2` module so that users can restore previous versions from Windows Explorer, and plan for central identity (for example an Active Directory domain) once you have more than a handful of users.
+**Lab versus production.** For a real office, schedule frequent ZFS snapshots of `tank/shared` (Chapter 11), consider Samba's `vfs_shadow_copy2` module so that users can restore previous versions from Windows Explorer, and plan for central identity (for example an Active Directory domain) once you have more than a handful of users.
 :::
 
 ## 24.13 Security and safety considerations
@@ -543,8 +550,8 @@ Table 24.3 — Samba troubleshooting
 5. Disconnect, then map `F:` to `finance` as Ben. Create a spreadsheet.
 6. From vm-debian01, mount `finance` as Ben with a credentials file. Confirm the spreadsheet from step 5 is visible.
 7. As Ben, try to create a file in `public` with `smbclient`. It must fail. As `htadmin`, it must succeed.
-8. On pve01, list the files behind mp0 with `ls -ln` and identify Amira's and Ben's files by their shifted UIDs.
-9. Add the Proxmox firewall rules for TCP 445 and confirm access still works from the LAN.
+8. On pve01, list the files in `/tank/shared` with `ls -ln` and identify Amira's and Ben's files by their shifted UIDs.
+9. Confirm CT 201's firewall contains the `admin` and `fileserver` security groups (Chapter 22) and that access still works from the LAN.
 10. Add a short page to your HT Lab documentation listing the shares, groups, and who to ask for access.
 
 ## 24.17 Verification checklist
@@ -556,8 +563,8 @@ Table 24.3 — Samba troubleshooting
 - [ ] Ben can read and write both `shared` and `finance`.
 - [ ] Only `htadmin` can write to `public`.
 - [ ] New files in `finance` belong to group `htfinance` with mode `0660`.
-- [ ] Proxmox firewall restricts TCP 445 to the LAN and VPN subnets.
-- [ ] mp0's **Backup** option is enabled (or a separate backup exists for a bind mount).
+- [ ] Proxmox firewall on CT 201 uses the `admin` and `fileserver` groups, so SMB is allowed only from the LAN and VPN subnets.
+- [ ] CT 201's Notes and your runbook record that the share data in `/tank/shared` is outside container backups and needs host-side protection (Chapters 31–32).
 - [ ] Port 445 is *not* forwarded on the router.
 
 ## 24.18 Chapter summary
@@ -575,4 +582,4 @@ You turned ct-files01 into a Samba file server with three shares that reflect re
 7. Why does HT Lab use a group called `htstaff` rather than `staff`?
 8. Name three independent layers that restrict who can reach the `finance` share.
 9. Why should you never forward TCP port 445 from the router, and how should remote staff reach the file server instead?
-10. Under what circumstances is the data behind mp0 *not* included in a vzdump backup of container 201?
+10. Why is the data in the `shared` and `finance` shares *not* included in a vzdump backup of container 201, and how will HT Lab protect it instead?

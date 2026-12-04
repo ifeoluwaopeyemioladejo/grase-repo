@@ -397,6 +397,11 @@ To roll back:
 3. On `pve-old`: `pct set 201 --onboot 1` and `pct start 201`.
 4. Investigate, fix, and plan a new window.
 
+::: {.screenshot id="fig-34-06"}
+**Figure 34.6 —** The original ct-files01 on pve-old, stopped and excluded from start at boot during the rollback period.
+*Capture:* pve-old web interface → CT 201 → Options showing "Start at boot: No", status stopped; Notes field reading "Migrated to pve01 — keep until rollback date".
+:::
+
 When the rollback period ends without problems, clean up:
 
 ```bash
