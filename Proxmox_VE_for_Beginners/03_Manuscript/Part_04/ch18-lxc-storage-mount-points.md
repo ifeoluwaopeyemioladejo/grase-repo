@@ -88,7 +88,7 @@ A **bind mount** makes an *existing directory on pve01* appear inside the contai
 pct set 201 -mp0 /tank/shared,mp=/srv/samba/shared
 ```
 
-The source is an absolute host path instead of `storage:size`. Bind mounts cannot be added from the web interface by ordinary users and can only be configured by `root@pam`, because they give a container access to host files.
+The source is an absolute host path instead of `storage:size`. Bind mounts are added from the command line, and only `root@pam` may configure them, because they give a container access to host files.
 
 Bind mounts are useful when:
 
@@ -115,7 +115,7 @@ This means the data in ct-files01's share is **not** in the container's backup. 
 | Included in `vzdump` backup | Yes, if `backup=1` | No |
 | Snapshots with container | Yes (supporting storage) | No |
 | Destroyed with container | Yes | No |
-| Live migration / replication | Supported (storage permitting) | Not directly; host path must exist on target |
+| Migration / replication | Supported (storage permitting; containers use restart migration) | Not directly; host path must exist on target |
 | Ownership mapping | Automatic | Must be handled manually (Section 18.5) |
 
 Table 18.2 — Storage-backed mount points versus bind mounts

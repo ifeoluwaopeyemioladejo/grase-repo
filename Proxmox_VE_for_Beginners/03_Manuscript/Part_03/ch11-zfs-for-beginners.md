@@ -175,10 +175,9 @@ default. Proxmox therefore sets its own limit:
 
 - For **new installations from Proxmox VE 8.1 onwards**, the installer
   writes an ARC limit of **10% of installed RAM, capped at 16 GiB**, to
-  `/etc/modprobe.d/zfs.conf`. According to Proxmox staff, early 8.1
-  installers did this only for installations onto ZFS; from the 8.4 installer
-  onwards it also applies when the system is installed onto ext4 or XFS, as
-  HT Lab is.
+  `/etc/modprobe.d/zfs.conf`. Whether older installers also wrote this file
+  for ext4 or XFS installations, as on HT Lab, has varied, so check your own
+  system below.
 - Systems installed or upgraded from older releases keep whatever was
   configured before.
 
