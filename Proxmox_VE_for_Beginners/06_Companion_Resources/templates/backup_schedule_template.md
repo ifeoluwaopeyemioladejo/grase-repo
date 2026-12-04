@@ -23,7 +23,8 @@ Document owner: `<NAME>`  Last reviewed: `<YYYY-MM-DD>`  Next review: `<YYYY-MM-
 | 1 | DB dump `pg_dump htapp` in ct-db01 | 00:30 daily (cron/timer in guest) | `/var/backups/postgresql` | — | `<N>` days in guest | — |
 | 2 | All guests | `01:00` | `pbs01-store1` | snapshot | keep-daily 7, keep-weekly 4, keep-monthly 6 (on PBS) | `{{guestname}} daily` |
 | 3 | Guests 201, 202 | `sun 03:00` | `nas-nfs` | snapshot, zstd | keep-last 4 | `{{guestname}} weekly NAS copy` |
-| 4 | Host dir `/tank/shared` (`proxmox-backup-client`) | `<HH:MM>` daily (systemd timer) | `pbs01-store1` | — | PBS prune job | — |
+| 4 | Host dir `/tank/shared` (bind mount of CT 201 — NOT in CT backups) via `proxmox-backup-client`, group `host/pve01-shared` | `*-*-* 02:30` (systemd `pbs-backup-shared.timer`) | `pbs01-store1` | — | PBS prune job | — |
+| 4a | ZFS snapshots of `tank/shared` (short-term rollback only, same pool) | hourly / daily (`<tool>`) | pool `tank` | — | `<24 hourly, 7 daily>` | — |
 | 5 | Off-site sync (pull) | `05:00` | `<OFFSITE-ID>` | sync job | off-site prune | — |
 
 ## 3. PBS maintenance jobs (on pbs01)

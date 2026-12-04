@@ -175,6 +175,11 @@ Confirm the restriction: from a phone on mobile data, `https://status.example.co
 
 Monitoring that nobody hears is decoration. In Uptime Kuma open **Settings › Notifications › Setup Notification** and choose a method. Uptime Kuma supports many — email via SMTP, chat services, push apps. For HT Lab, configure email (SMTP) to `alerts@example.com` using your mail provider's SMTP server details, send a test, and tick the option to apply the notification to all monitors by default.
 
+::: {.screenshot id="fig-29-06"}
+**Figure 29.6 —** Uptime Kuma notification setup for email (SMTP) to alerts@example.com.
+*Capture:* Uptime Kuma Settings › Notifications › Setup Notification, type Email (SMTP), recipient alerts@example.com, "Default enabled" ticked. Blur SMTP host, user name and password fields.
+:::
+
 Store SMTP credentials only in Uptime Kuma's settings (which live in its volume), never in the runbook.
 
 ### 29.5.3 Monitors
@@ -204,8 +209,8 @@ Some practical points:
 - The **ping** monitors need the guest firewalls to accept ICMP echo requests from 192.168.10.110. The `admin` security group from Chapter 22 already allows ping from `+management` (192.168.10.0/24), which includes vm-docker01; devices outside the Proxmox firewall, such as the router and nas01, have their own settings.
 - Intervals of 60 seconds are plenty for HT Lab.
 
-::: {.screenshot id="fig-29-06"}
-**Figure 29.6 —** Uptime Kuma dashboard with all HT Lab monitors green.
+::: {.screenshot id="fig-29-07"}
+**Figure 29.7 —** Uptime Kuma dashboard with all HT Lab monitors green.
 *Capture:* status.example.com dashboard listing the ten monitors from Table 29.3 with uptime bars; blur any real notification addresses.
 :::
 
@@ -226,7 +231,7 @@ Part Seven implements HT Lab's backups in detail. Here you record *what* must be
 |---|---|---|---|
 | All guests (100–203) | vzdump, snapshot mode | Daily 01:00 | pbs01-store1 (keep 7 daily, 4 weekly, 6 monthly) |
 | ct-files01, ct-db01 | vzdump, zstd | Sunday 03:00 | nas-nfs (keep last 4) |
-| File-share data `/tank/shared` (bind mount, not in vzdump) | ZFS snapshots + `proxmox-backup-client` file-level backup | Snapshots several times daily; backup nightly | pve01 (snapshots); pbs01 |
+| File-share data `/tank/shared` (bind mount, not in vzdump) | ZFS snapshots + `proxmox-backup-client` file-level backup (Section 32.13) | Hourly/daily snapshots; nightly backup | pve01 (snapshots); pbs01 |
 | PostgreSQL `htapp` | `pg_dump -Fc` + globals | Daily 00:30 | ct-db01 `/var/backups/postgresql` (14 days) |
 | Docker stacks | `/opt/stacks` (Compose files, config, `acme.json`) | With VM 110 daily; plus Git (no secrets) | pbs01; Git repository |
 | Docker volumes | Uptime Kuma data | With VM 110 daily | pbs01 |
@@ -235,9 +240,9 @@ Part Seven implements HT Lab's backups in detail. Here you record *what* must be
 
 Table 29.4 — HT Lab backup overview
 
-Note the ordering: database dumps at 00:30 finish before the 01:00 guest backups, so each night's ct-db01 backup contains a fresh, application-consistent dump. ct-files01's share data is the important exception: it lives in the bind-mounted host dataset `/tank/shared`, which vzdump never includes, so it has its own row and its own host-side protection (Section 24.12, Chapters 31–32). Figure 29.7 previews the backup architecture you will build.
+Note the ordering: database dumps at 00:30 finish before the 01:00 guest backups, so each night's ct-db01 backup contains a fresh, application-consistent dump. ct-files01's share data is the important exception: it lives in the bind-mounted host dataset `/tank/shared`, which vzdump never includes, so it has its own row and its own host-side protection (Section 24.12, Chapters 31–32). Figure 29.8 previews the backup architecture you will build.
 
-![Figure 29.7 — HT Lab backup architecture (built in Part Seven)](../../05_Diagrams/svg/d16-backup-architecture.svg){#fig-29-07}
+![Figure 29.8 — HT Lab backup architecture (built in Part Seven)](../../05_Diagrams/svg/d16-backup-architecture.svg){#fig-29-08}
 
 A backup plan is complete only with **restore tests**. HT Lab tests monthly by restoring a guest to an ID in the 9100 range on the isolated bridge `vmbr1` (Chapter 31), plus the database restore test from Section 28.11.
 

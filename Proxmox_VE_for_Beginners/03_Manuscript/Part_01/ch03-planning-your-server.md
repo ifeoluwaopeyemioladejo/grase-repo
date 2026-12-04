@@ -154,7 +154,7 @@ ECC matters most where data integrity is important: file servers, databases and 
 ECC is **recommended, not required**. Many home labs run reliably on non-ECC memory. ZFS works without ECC and still protects data on disk with checksums; ECC simply protects data while it is in memory. If you are choosing between two similar machines and one supports ECC, prefer that one, especially if it will hold irreplaceable files.
 
 ::: tip
-**Test memory before you trust it.** Used memory can be faulty. Run a memory test (the Proxmox VE installer boot menu has included a memory test option on many releases; otherwise use a separate memory-testing tool) for several hours before you put a used machine into service.
+**Test memory before you trust it.** Used memory can be faulty. Run a memory test (the Proxmox VE installer boot menu offers *Advanced Options > Test Memory (memtest86+)*, which needs Secure Boot turned off; otherwise use a separate memory-testing tool) for several hours before you put a used machine into service.
 :::
 
 ## 3.5 Storage devices

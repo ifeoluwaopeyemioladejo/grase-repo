@@ -19,7 +19,7 @@ Version: `<1.0>`  Owner: `<NAME>`  Approved: `<DATE>`  Next review: `<DATE>`
 
 | ID | Name | Type | Data held | Class (critical / important / rebuildable) | RPO | RTO |
 |---|---|---|---|---|---|---|
-| 201 | ct-files01 | LXC | Samba config; share data in `/tank/shared` (bind mount — backed up separately) | critical | 24 h | 8 h |
+| 201 | ct-files01 | LXC | Samba config; share data in `/tank/shared` (bind mount, owned 100000:103001 mode 2770 — NOT in CT backups; protected by ZFS snapshots + `host/pve01-shared` PBS backup) | critical | 24 h | 8 h |
 | 202 | ct-db01 | LXC | PostgreSQL `htapp` (+ nightly `pg_dump`) | critical | 24 h | 2 h |
 | 110 | vm-docker01 | VM | Website, Traefik, Uptime Kuma | important | 24 h | 2 h |
 | 203 | ct-wg01 | LXC | WireGuard keys/config | important | 7 d | 1 h |
@@ -76,7 +76,7 @@ Worked estimate (replace with your numbers): data size `<GB>` ÷ throughput `<MB
 2. Install Proxmox VE 9.3 with hostname pve01, IP 192.168.10.10 (Chapter 6).
 3. Recreate bridges vmbr0/vmbr1 and storages with identical IDs (Chapters 9–12, 20).
 4. Add `pbs01-store1` (fingerprint, token, **encryption key**).
-5. Restore guests in priority order: 202, 201 (+ `/tank/shared`), 110, 203, others.
+5. Restore guests in priority order: 202, 201, 110, 203, others. Recreate dataset `tank/shared` (acltype=posixacl, xattr=sa) and restore `host/pve01-shared` into it with `proxmox-backup-client restore`; check `stat -c '%u:%g %a' /tank/shared` = `100000:103001 2770`; re-add the CT 201 bind mount.
 6. Verify services; re-enable backup jobs.
 
 ### 5.5 Loss of pve01 and pbs01 (site loss)

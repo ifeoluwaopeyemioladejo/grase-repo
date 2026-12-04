@@ -243,6 +243,11 @@ docker compose logs -f traefik
 
 Traefik should start without errors. It is listening, but it has no routes yet.
 
+::: {.screenshot id="fig-27-02"}
+**Figure 27.2 —** `docker ps` on vm-docker01 showing that only the traefik container publishes ports (80 and 443).
+*Capture:* SSH session to vm-docker01 after Section 27.9; run `docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'`. Expect traefik with 0.0.0.0:80->80/tcp and 0.0.0.0:443->443/tcp; website and app with no published ports.
+:::
+
 ## 27.9 Routing the website through Traefik
 
 Edit `/opt/stacks/website/compose.yaml` from Chapter 26. Remove the `ports:` section, add labels, and join the `proxy` network:
@@ -364,8 +369,8 @@ Create two rules in your router's port-forwarding (sometimes "virtual server" or
 
 Table 27.3 — Router port forwarding for Traefik
 
-::: {.screenshot id="fig-27-02"}
-**Figure 27.2 —** Router port-forwarding rules sending TCP 80 and 443 to 192.168.10.110.
+::: {.screenshot id="fig-27-03"}
+**Figure 27.3 —** Router port-forwarding rules sending TCP 80 and 443 to 192.168.10.110.
 *Capture:* Router port-forwarding page with exactly two rules (80, 443 → 192.168.10.110). Generic router; hide model and real public IP. Confirm no 8006 rule exists.
 :::
 
@@ -383,8 +388,8 @@ docker compose logs -f traefik
 
 Within a minute or so you should see no ACME errors. Browse to `https://www.example.com` from a device *outside* your network (a phone on mobile data is ideal). The browser warns that the certificate is not trusted — this is expected: staging certificates are signed by a test CA. Inspect the certificate and confirm the issuer mentions "STAGING".
 
-::: {.screenshot id="fig-27-03"}
-**Figure 27.3 —** Browser certificate viewer showing a Let's Encrypt staging certificate for www.example.com.
+::: {.screenshot id="fig-27-04"}
+**Figure 27.4 —** Browser certificate viewer showing a Let's Encrypt staging certificate for www.example.com.
 *Capture:* Browser certificate details for https://www.example.com while caServer points to staging; issuer shows a staging/test CA name. Use documentation domain in caption.
 :::
 
@@ -412,8 +417,8 @@ docker compose restart traefik
 
 Browse to `https://www.example.com` again; the padlock should now appear with a Let's Encrypt certificate. Test the redirect with `curl -I http://www.example.com` — you should see a `301` or `308` status and a `Location: https://...` header.
 
-::: {.screenshot id="fig-27-04"}
-**Figure 27.4 —** The HT Lab website at https://www.example.com with a trusted padlock.
+::: {.screenshot id="fig-27-05"}
+**Figure 27.5 —** The HT Lab website at https://www.example.com with a trusted padlock.
 *Capture:* Browser on mobile data or external network; padlock dialog open showing "Connection is secure".
 :::
 

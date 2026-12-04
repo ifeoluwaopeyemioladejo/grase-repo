@@ -163,14 +163,14 @@ What each part does:
 - **`image: nginx:stable-alpine`** — the nginx "stable" branch on Alpine Linux. Once the site works, replace it with the exact version shown on Docker Hub (for example `nginx:1.x.y-alpine`) so that updates happen only when you choose (Section 25.9).
 - **`container_name: website`** — a fixed, readable name for `docker` commands. Without it Compose generates one such as `website-web-1`.
 - **`restart: unless-stopped`** — start the container when Docker starts (after a VM reboot) unless you stopped it deliberately.
-- **`ports: "8080:80"`** — publish container port 80 as port 8080 on the VM, for testing from the LAN. Remember from Chapter 25 that published ports bypass firewalls inside the VM; the Proxmox firewall on VM 110 does not allow 8080 from outside the LAN, and the line is removed in Chapter 27.
+- **`ports: "8080:80"`** — publish container port 80 as port 8080 on the VM, for testing from the LAN. Remember from Chapter 25 that published ports bypass firewalls inside the VM; the Proxmox firewall on VM 110 (outside the VM) admits 8080 only through the temporary rule described below, and the line is removed in Chapter 27.
 - **`volumes`** — the content and configuration are bind-mounted read-only.
 - **`healthcheck`** — every 30 seconds Docker runs `wget` inside the container against `/healthz`. The Alpine-based image includes BusyBox `wget`, so no extra tools are needed. After three consecutive failures the container is marked *unhealthy*.
 
 The companion file `06_Companion_Resources/examples/docker/website/compose.yaml` contains the final version of this stack, ready for Traefik, with the testing port shown as a comment.
 
 ::: note
-If you followed the Proxmox firewall rules from Chapter 25 exactly (SSH, 80 and 443 only), add a temporary rule on VM 110 allowing TCP 8080 from 192.168.10.0/24 while you test, and remove it in Chapter 27.
+VM 110's firewall (security groups `admin` and `webserver` from Chapter 22) allows only SSH, ping, HTTP and HTTPS. While you test, add a temporary rule on VM 110 — direction in, action ACCEPT, protocol tcp, destination port 8080, source `lan_net` — with the comment `TEMP website test, remove in Ch 27`, and delete it in Chapter 27.
 :::
 
 Start the stack:

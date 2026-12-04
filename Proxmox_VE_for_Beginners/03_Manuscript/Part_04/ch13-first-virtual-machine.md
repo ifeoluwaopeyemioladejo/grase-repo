@@ -101,7 +101,7 @@ Use lower-case names with hyphens. Proxmox VE accepts only valid DNS-style names
 
 ### 13.4.2 OS
 
-Choose **Use CD/DVD disc image file (iso)**, storage **local**, and select the Debian netinst ISO. Set **Guest OS Type** to **Linux** and **Version** to the current kernel option (for example "6.x – 2.6 Kernel"). The guest type does not install anything; it tells Proxmox VE which defaults to apply and which hardware the guest is likely to support.
+Choose **Use CD/DVD disc image file (iso)**, storage **local**, and select the Debian netinst ISO. Set **Guest OS Type** to **Linux** and **Version** to the current kernel option (for example "7.x - 2.6 Kernel"). The guest type does not install anything; it tells Proxmox VE which defaults to apply and which hardware the guest is likely to support.
 
 ### 13.4.3 System
 
@@ -172,14 +172,14 @@ Table 13.2 — Disk settings for vm-debian01
 
 **Type.** The CPU type controls which processor features the guest can see:
 
-- **x86-64-v2-AES** is the default the wizard pre-selects for new VMs in current Proxmox VE releases. It exposes a baseline feature set (including the AES instructions for fast encryption) that almost every 64-bit CPU from the last decade supports. Its big advantage is portability: a VM using it can be live-migrated between hosts with different CPU generations, which matters in Part Nine.
+- **x86-64-v2-AES** is the default the wizard uses for new VMs in current Proxmox VE releases (shown as "Default (x86-64-v2-AES)"). It exposes a baseline feature set (including the AES instructions for fast encryption) that almost every 64-bit CPU from the last decade supports. Its big advantage is portability: a VM using it can be live-migrated between hosts with different CPU generations, which matters in Part Nine.
 - **host** passes through exactly the physical CPU's features. It gives the best performance and access to every instruction set extension, but a VM using it can only be live-migrated to hosts with an identical CPU.
 - Other named models (for example **x86-64-v3**) sit between those extremes.
 
 For HT Lab, keep **x86-64-v2-AES** on vm-debian01. If you have one host and never plan to migrate, **host** is a reasonable choice; Chapter 36 discusses the trade-off further.
 
 ::: note
-If you clear the CPU type field in the wizard or omit `--cpu` on the command line, older behaviour can apply and the VM may fall back to the legacy `kvm64` model. Always set the type explicitly.
+The x86-64-v2-AES default is applied by the web interface only. If you omit `--cpu` on the command line or in an API call, the VM falls back to the legacy `kvm64` model. Always set the type explicitly.
 :::
 
 ### 13.4.6 Memory
@@ -318,11 +318,11 @@ On Debian the service may report that it is *static* and cannot be enabled; this
 Back in the web interface, open vm-debian01's **Summary**. The **IPs** field now shows 192.168.10.100, reported by the agent. From the pve01 shell you can test the agent directly:
 
 ```bash
-qm agent 100 ping
+qm guest cmd 100 ping
 qm guest cmd 100 network-get-interfaces
 ```
 
-`qm agent 100 ping` returns nothing and exit status 0 when the agent answers.
+`qm guest cmd 100 ping` returns nothing and exit status 0 when the agent answers.
 
 ::: {.screenshot id="fig-13-08"}
 **Figure 13.8 —** vm-debian01 Summary panel with the guest agent reporting the IP address.
@@ -449,7 +449,7 @@ Table 13.4 — Troubleshooting vm-debian01
 - [ ] `scsi0` is 32 GiB on `local-lvm` with discard, IO thread and SSD emulation.
 - [ ] CPU type is set explicitly (x86-64-v2-AES); 2 vCPUs; 2048 MiB memory, minimum 1024 MiB.
 - [ ] `ssh htadmin@192.168.10.100` works from admin-pc.
-- [ ] `qm agent 100 ping` succeeds and the Summary shows the IP.
+- [ ] `qm guest cmd 100 ping` succeeds and the Summary shows the IP.
 - [ ] The ISO has been removed from the CD/DVD drive.
 - [ ] `qm config 100` shows `onboot: 1` and `startup: order=2,up=30`.
 - [ ] Practice VM 150 has been destroyed.

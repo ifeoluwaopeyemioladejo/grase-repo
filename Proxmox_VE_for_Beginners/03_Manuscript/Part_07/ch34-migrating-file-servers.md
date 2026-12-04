@@ -66,19 +66,23 @@ find /mnt/data/shared -type d | wc -l
 
 `du` and `find` read the whole directory tree, which for 1.2 TB of small files may take many minutes. Write the numbers into the migration checklist; you will compare them at the end.
 
-Look at ownership and permissions. Because `ct-files01` is unprivileged, files created inside it as container user 1000 appear on the host as UID 101000:
+Look at ownership and permissions. Because `ct-files01` is unprivileged, every ID inside it is shifted by 100000 on the host. In HT Lab the share belongs to the container's `root` (UID 0 → host 100000) and the group `htstaff` (GID 3001 → host 103001), with mode `2770`: full access for owner and group, nothing for others, and the set-group-ID bit so new files inherit the `htstaff` group. Check the share directory itself and its contents:
 
 ```bash
+stat -c '%u:%g %a %n' /mnt/data/shared
 ls -ln /mnt/data/shared | head
 ```
 
 Example output (illustrative — your values will differ):
 
 ```text
-drwxrwx---+ 12 101000 102000 4096 Nov 28 10:14 Finance
-drwxrwx---+  8 101000 102001 4096 Nov 30 16:02 Projects
--rw-rw----   1 101001 102000 5123 Dec  1 09:41 readme.txt
+100000:103001 2770 /mnt/data/shared
+drwxrws---+ 12 101001 103001 4096 Nov 28 10:14 Finance
+drwxrws---+  8 101002 103001 4096 Nov 30 16:02 Projects
+-rw-rw----   1 101001 103001 5123 Dec  1 09:41 readme.txt
 ```
+
+The first line is the canonical HT Lab ownership: `100000:103001`, mode `2770`. The `s` in `drwxrws---` is the inherited set-group-ID bit; owners such as 101001 are container users (UID 1001 inside) mapped into the host range.
 
 The `+` after the permissions means the item has an ACL. Check ACLs and extended attributes on a sample:
 
@@ -127,7 +131,7 @@ zfs get acltype,xattr,compression,mountpoint tank/shared
 - `xattr=sa` stores extended attributes in the file's metadata (system attributes) rather than in hidden directories, which is much faster for Samba-style workloads.
 - `compression=lz4` is cheap and usually worthwhile.
 
-Then confirm it is truly mounted from ZFS — not just an empty directory on the system disk:
+Do not set ownership on the new, empty dataset by hand: the first `rsync` pass copies the source directory's `100000:103001` and mode `2770` on to `/tank/shared` (Section 34.6.2). Then confirm it is truly mounted from ZFS — not just an empty directory on the system disk:
 
 ```bash
 findmnt -no SOURCE,FSTYPE /tank/shared
@@ -181,7 +185,7 @@ The last command should print `pve-old` without asking for a password. Leave the
 
 Table 34.2 — rsync options for the migration
 
-Why `--numeric-ids` matters here: by default `rsync` translates owners by *name* — "the file is owned by `alice` on the source, so make it `alice` on the destination". The data on the host is owned by numbers such as 101000 that have no name on either host, and the low-numbered IDs that do have names could differ between the hosts. With `--numeric-ids`, 101000 stays 101000. Because both hosts use the same unprivileged mapping (container UID 1000 ↔ host UID 101000; see Figure 34.2), the files appear inside the new container with exactly the same owners as before. ACL entries are copied by number too.
+Why `--numeric-ids` matters here: by default `rsync` translates owners by *name* — "the file is owned by `alice` on the source, so make it `alice` on the destination". The data on the host is owned by numbers such as 100000 and 103001 that have no name on either host, and the low-numbered IDs that do have names could differ between the hosts. With `--numeric-ids`, 103001 stays 103001 and 101001 stays 101001. Because both hosts use the same unprivileged mapping (container GID 3001 `htstaff` ↔ host GID 103001, container UID 1001 ↔ host UID 101001; see Figure 34.2), the files appear inside the new container with exactly the same owners as before. ACL entries are copied by number too.
 
 ![Figure 34.2 — Unprivileged container UID mapping and bind-mount ownership](../../05_Diagrams/svg/d24-lxc-uid-mapping.svg){#fig-34-02}
 
@@ -340,7 +344,14 @@ ssh -i /root/.ssh/id_migrate root@192.168.10.9 \
   'cd /mnt/data/shared && getfacl -R -n . | sha256sum'
 ```
 
-The two ACL hashes must be identical. Finally `ls -ln /tank/shared | head` should show the same numeric owners as Section 34.3.
+The two ACL hashes must be identical. Finally, check the share root and a sample of entries against the canonical ownership recorded in Section 34.3:
+
+```bash
+stat -c '%u:%g %a %n' /tank/shared
+ls -ln /tank/shared | head
+```
+
+The first line must read `100000:103001 2770 /tank/shared`. Because both paths were given with a trailing slash, `rsync` applied the source directory's owner, group and mode to `/tank/shared` itself; if it shows `0:0 755` (root of the host), the copy was run without the trailing slash or without root privileges — correct it with `chown 100000:103001 /tank/shared` and `chmod 2770 /tank/shared`, then investigate why.
 
 ## 34.11 Cutover
 
@@ -365,9 +376,10 @@ Now connect the data to the container restored in Chapter 33 and put it back on 
 
    Bind mounts can only be added by `root@pam`, from the command line, as in Chapter 18.
 
-3. Inside the container, check ownership as the container sees it — files should belong to the expected users, not to `nobody`:
+3. Inside the container, check ownership as the container sees it — the share root should show `root:htstaff 2770`, and files should belong to the expected users and the `htstaff` group, not to `nobody` or `nogroup`:
 
    ```bash
+   pct exec 201 -- stat -c '%U:%G %a' /srv/samba/shared
    pct exec 201 -- ls -l /srv/samba/shared | head
    pct exec 201 -- systemctl status smbd --no-pager
    ```
@@ -384,7 +396,7 @@ Now connect the data to the container restored in Chapter 33 and put it back on 
 *Capture:* Windows File Explorer on admin-pc showing \\192.168.10.201\shared with the top-level folders. No real user names visible.
 :::
 
-5. Protect the new location immediately: run the `proxmox-backup-client` backup of `/tank/shared` (Chapter 32) and confirm container 201 is in the daily job.
+5. Protect the new location immediately. Container backups of 201 do not include the bind-mounted `/tank/shared`, so apply both layers from Section 32.13: enable automatic ZFS snapshots of `tank/shared`, and run `systemctl start pbs-backup-shared.service` once (then confirm the nightly `pbs-backup-shared.timer` is enabled). Also confirm container 201 is in the daily 01:00 PBS job.
 
 ## 34.12 Rollback
 
@@ -457,7 +469,7 @@ Table 34.3 — File migration troubleshooting
 
 ## 34.17 Practical exercise
 
-If you do not have 1.2 TB to move, create a test tree on the source with a few thousand files, a hard link, an ACL (`setfacl -m u:101005:rwx`) and an xattr (`setfattr -n user.test -v hello`).
+If you do not have 1.2 TB to move, create a test tree on the source with a few thousand files, a hard link, the canonical ownership on the top directory (`chown 100000:103001` and `chmod 2770`), an ACL (`setfacl -m u:101005:rwx`) and an xattr (`setfattr -n user.test -v hello`).
 
 1. Survey the source and fill in the checklist.
 2. Create `tank/shared` with `acltype=posixacl`, `xattr=sa`, `compression=lz4`; confirm with `findmnt`.
@@ -473,7 +485,7 @@ If you do not have 1.2 TB to move, create a test tree on the source with a few t
 - [ ] File and directory counts match the survey.
 - [ ] The checksum dry run reported no differences.
 - [ ] Sample SHA-256 hashes and the recursive ACL hash match.
-- [ ] Inside the container, owners are correct (no `nobody`).
+- [ ] `/tank/shared` is `100000:103001` mode `2770` on the host and `root:htstaff 2770` inside the container (no `nobody`).
 - [ ] Users can read and write; ACL restrictions still apply.
 - [ ] Only one `ct-files01` runs; `pve-old`'s copy has `onboot` disabled.
 - [ ] `/tank/shared` is in a PBS backup.

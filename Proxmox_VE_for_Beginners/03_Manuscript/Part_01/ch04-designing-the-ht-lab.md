@@ -75,7 +75,7 @@ Table 4.1 — HT Lab physical devices
 
 **You do not need all of this hardware on day one.** The minimum to start is the router you already have, a switch (or a spare port on the router) and `pve01`. The backup server, NAS and extra nodes are added in later parts, and the book explains alternatives where you lack a device: for example, running the NAS role as a small Linux machine or postponing clustering.
 
-**pve01 reference hardware.** Following Chapter 3, the example `pve01` is a used business workstation with a 6–8 core CPU supporting VT-x or AMD-V, 32 GB of RAM, one 500 GB NVMe drive for Proxmox VE and `local-lvm`, two 2 TB SATA hard disks (CMR) that later become the ZFS mirror `tank`, and an onboard 1GbE NIC named `eno1` in this book, with an optional second NIC `eno2`.
+**pve01 reference hardware.** Following Chapter 3, the example `pve01` is a used business workstation with a 6–8 core CPU supporting VT-x or AMD-V, 32 GB of RAM, one 500 GB NVMe drive for Proxmox VE and `local-lvm`, two 2 TB SATA hard disks (CMR) that later become the ZFS mirror `tank`, a spare 1 TB SATA disk for `data-hdd`, and an onboard 1GbE NIC named `eno1` in this book, with an optional second NIC `eno2`.
 
 ## 4.5 The logical design
 
@@ -183,7 +183,7 @@ Proxmox VE refers to every place it can store data by a **storage ID**. Each sto
 |---|---|---|---|
 | `local` | Directory, `/var/lib/vz` on the NVMe | ISO images, CT templates, early backups | Ch 6 |
 | `local-lvm` | LVM-thin pool `pve/data` on the NVMe | VM disks, CT volumes | Ch 6 |
-| `data-hdd` | Directory, ext4 at `/mnt/data-hdd` on a second disk | Backups, ISO images | Ch 10 |
+| `data-hdd` | Directory, ext4 at `/mnt/data-hdd` (or `/mnt/pve/data-hdd` if created in the GUI) on the spare 1 TB disk | Backups, ISO images | Ch 10 |
 | `tank-zfs` | ZFS pool `tank` (mirror of two HDDs) | VM disks, CT volumes (data) | Ch 11 |
 | `nas-nfs` | NFS, `nas01:/srv/nfs/proxmox` | Backups, ISO images | Ch 12 |
 | `nas-smb` | SMB/CIFS, `//nas01/proxmox` | Backups, ISO images | Ch 12 |
