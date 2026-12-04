@@ -335,38 +335,129 @@ For VM backups, Proxmox VE starts a small, temporary helper VM to read the guest
 *Capture:* pbs01-store1 → Backups → select ct/201 snapshot → File Restore window showing the directory tree with /etc/samba expanded and the Download button.
 :::
 
-## 32.13 Backing up the share data with proxmox-backup-client
+## 32.13 Protecting the share data in /tank/shared
 
-Chapter 31 established that if `ct-files01`'s share is a bind mount of `/tank/shared` on `pve01`, it is not in the container backup. `proxmox-backup-client` (installed on every Proxmox VE host) can back up a host directory as a `.pxar` archive.
+`ct-files01`'s Samba share is a bind mount of the host directory `/tank/shared` (a ZFS dataset on `pve01`, owned `100000:103001` with mode `2770` — container `root` and group `htstaff`). As Chapter 31 showed, no container backup of 201 contains it. HT Lab protects it in two layers:
 
-On `pve01`:
+1. **ZFS snapshots** of `tank/shared` for fast, short-term rollback of accidental deletions or ransomware damage. These live on the same pool, so they are *not* a backup (Chapter 30).
+2. **A file-level backup** of `/tank/shared` from `pve01` to `pbs01` with `proxmox-backup-client`, which gives deduplicated, verified, pruned and off-site-synchronised history like every other backup.
+
+### 32.13.1 ZFS snapshots for short-term rollback
+
+Take a snapshot manually to see how it works:
+
+```bash
+zfs snapshot tank/shared@manual-$(date +%Y%m%d-%H%M)
+zfs list -t snapshot -o name,used,creation tank/shared
+```
+
+Files in a snapshot can be read through the hidden directory `/tank/shared/.zfs/snapshot/<name>/`, so a deleted document can be copied back without restoring anything. Automate snapshots with a small systemd timer or a tool such as `zfs-auto-snapshot` (Debian package of the same name), keeping, for example, hourly snapshots for a day and daily snapshots for a week. Check the package's documentation for how it selects datasets; you want `tank/shared`, not every guest volume.
+
+::: warning
+**Rolling back a dataset discards everything newer.** `zfs rollback tank/shared@<snapshot>` returns the whole share to that moment, deleting every change made since — and with `-r`, destroying later snapshots too. Check the snapshot name with `zfs list -t snapshot` and prefer copying individual files out of `.zfs/snapshot/` instead. Recovery from an unwanted rollback is only possible from the PBS backup.
+:::
+
+### 32.13.2 File-level backup to pbs01
+
+`proxmox-backup-client` is installed on every Proxmox VE host. It backs up a directory as a `.pxar` archive into a **host** backup group. The repository string has the form `<user>!<token>@<server>:<datastore>`; with the HT Lab token that is `pbs-backup@pbs!pve01@192.168.10.12:store1`. The token's DatastoreBackup role is sufficient to create this backup.
+
+Store the token secret in a root-only file rather than on the command line:
+
+```bash
+install -m 600 /dev/null /root/.pbs-shared.pw
+nano /root/.pbs-shared.pw          # paste <TOKEN-SECRET>, save
+```
+
+Run the first backup by hand on `pve01`:
+
+```bash
+export PBS_PASSWORD_FILE=/root/.pbs-shared.pw
+export PBS_FINGERPRINT='<PBS-FINGERPRINT>'
+proxmox-backup-client backup shared.pxar:/tank/shared \
+  --repository 'pbs-backup@pbs!pve01@192.168.10.12:store1' \
+  --backup-id pve01-shared \
+  --keyfile /etc/pve/priv/storage/pbs01-store1.enc
+proxmox-backup-client snapshot list \
+  --repository 'pbs-backup@pbs!pve01@192.168.10.12:store1'
+```
+
+- `shared.pxar:/tank/shared` names the archive (`shared.pxar`) and the directory to back up.
+- `--backup-id pve01-shared` names the backup group `host/pve01-shared`; without it the host name is used.
+- `--keyfile` encrypts with the same key as the guest backups (Section 32.10). Omit it if you did not enable encryption.
+- By default the client does not cross into other mounted filesystems, so ZFS snapshot directories and other mounts below the path are skipped.
+
+The first run reads and uploads all 1.2 TB (several hours over 1 Gbit/s); later runs still read every file but upload only changed chunks. Ownership (numeric `100000:103001` and the users' mapped UIDs), permissions, ACLs and extended attributes are stored in the archive.
+
+### 32.13.3 Run it nightly with a systemd timer
+
+Create the service unit `/etc/systemd/system/pbs-backup-shared.service`:
+
+```ini
+[Unit]
+Description=Back up /tank/shared to pbs01 (store1)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PBS_REPOSITORY=pbs-backup@pbs!pve01@192.168.10.12:store1
+Environment=PBS_PASSWORD_FILE=/root/.pbs-shared.pw
+Environment=PBS_FINGERPRINT=<PBS-FINGERPRINT>
+ExecStart=/usr/bin/proxmox-backup-client backup \
+  shared.pxar:/tank/shared --backup-id pve01-shared \
+  --keyfile /etc/pve/priv/storage/pbs01-store1.enc
+```
+
+and the timer `/etc/systemd/system/pbs-backup-shared.timer`:
+
+```ini
+[Unit]
+Description=Nightly backup of /tank/shared to pbs01
+
+[Timer]
+OnCalendar=*-*-* 02:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+Activate and test it:
+
+```bash
+systemctl daemon-reload
+systemctl enable --now pbs-backup-shared.timer
+systemctl list-timers pbs-backup-shared.timer
+systemctl start pbs-backup-shared.service
+journalctl -u pbs-backup-shared.service --since today
+```
+
+`02:30` starts after the 01:00 guest backups and before the 03:30 prune job. `Persistent=true` runs a missed backup after the host was off. Unlike Proxmox VE backup jobs, this timer does not use the Proxmox notification system, so check `journalctl` after the first nights, and add an `OnFailure=` unit or an Uptime Kuma push monitor (Chapter 37) if you want alerts. The prune, verify and sync jobs on `store1` cover the `host/pve01-shared` group automatically.
+
+### 32.13.4 Restore test for the share
+
+Restore to an empty directory — never directly over `/tank/shared`:
 
 ```bash
 export PBS_REPOSITORY='pbs-backup@pbs!pve01@192.168.10.12:store1'
-export PBS_PASSWORD='<TOKEN-SECRET>'
+export PBS_PASSWORD_FILE=/root/.pbs-shared.pw
 export PBS_FINGERPRINT='<PBS-FINGERPRINT>'
-proxmox-backup-client backup shared.pxar:/tank/shared \
-  --backup-id pve01-shared \
-  --keyfile /etc/pve/priv/storage/pbs01-store1.enc
 proxmox-backup-client snapshot list
-```
-
-The first run uploads the full 1.2 TB; later runs upload only changed chunks but still read every file. Run it nightly from a systemd timer (or cron) after the guest backups, storing the secret in a root-only file rather than in the script. The same prune job on `store1` applies to this `host/pve01-shared` group. To restore a folder:
-
-```bash
+mkdir /root/restore-shared
 proxmox-backup-client restore host/pve01-shared/<SNAPSHOT-TIME> \
   shared.pxar /root/restore-shared \
   --keyfile /etc/pve/priv/storage/pbs01-store1.enc
+stat -c '%u:%g %a' /root/restore-shared /tank/shared
 ```
 
-Restore to an empty directory and copy back what you need — never straight over the live share.
+Both lines of the `stat` output should read `100000:103001 2770`. Compare a few files with `sha256sum` against the live share, and check an ACL with `getfacl`. For a single file, the interactive `proxmox-backup-client catalog shell` lets you browse a snapshot and extract just what you need, and the PBS web interface can browse `.pxar` archives in **Datastore → store1 → Content**. Delete `/root/restore-shared` when the test is done.
 
 ## 32.14 Recovery testing
 
 Extend the monthly restore test from Chapter 31:
 
-1. Restore 201 from `pbs01-store1` as 9201 on `vmbr1`.
-2. Use **File Restore** to download one known document from the share archive and compare its checksum with the live file (`sha256sum`).
+1. Restore 201 from `pbs01-store1` as 9201 on `vmbr1`, detaching its `mp0` bind mount before first start.
+2. Restore a folder from the `host/pve01-shared` group (Section 32.13.4) and compare its checksums and ownership with the live share.
 3. Check the most recent verification job result for `store1`.
 4. On `pbs-offsite`, confirm the latest snapshot time of `ct/201` is from last night.
 5. Every quarter, restore once using the *paper or USB copy* of the encryption key on a host that does not already have it.
@@ -410,7 +501,7 @@ Table 32.1 — PBS troubleshooting
 4. Create the daily 01:00 job of all guests; run it once.
 5. On PBS create the prune job (7/4/6), a GC schedule and a weekly verify job.
 6. Enable encryption, download the key and print the paper key. Store both away from HT Lab.
-7. Back up `/tank/shared` with `proxmox-backup-client` (or a small test directory if your share is not yet migrated).
+7. Snapshot `tank/shared`, then back it up with `proxmox-backup-client` and enable the nightly `pbs-backup-shared.timer` (use a small test directory if your share is not yet migrated).
 8. Restore one file through File Restore and compare checksums.
 9. Update your DR plan with the fingerprint, token name (not the secret), key location and job schedules.
 
@@ -421,7 +512,7 @@ Table 32.1 — PBS troubleshooting
 - [ ] `pve01` connects with `pbs-backup@pbs!pve01`, which has only DatastoreBackup.
 - [ ] The daily 01:00 job completed for every guest.
 - [ ] The encryption key exists in at least two places outside `pve01`.
-- [ ] Share data in `/tank/shared` is backed up separately.
+- [ ] `tank/shared` has ZFS snapshots and a nightly `host/pve01-shared` backup on `store1`, and a restore of it has been tested.
 - [ ] A file restore and a whole-guest restore to 9201 both succeeded.
 - [ ] An off-site or removable copy is planned or configured.
 
@@ -439,5 +530,5 @@ Proxmox Backup Server stores backups as checksummed, deduplicated chunks in a da
 6. What happens to encrypted backups if the key is lost, and what two copies of the key does this chapter recommend?
 7. Compare pull and push sync jobs in terms of where credentials live.
 8. What does the "Remove vanished" option do, and why is it risky?
-9. How can you protect data in a bind-mounted directory that container backups skip?
+9. Describe the two layers HT Lab uses to protect `/tank/shared`, and why both are needed.
 10. Give two uses of namespaces.

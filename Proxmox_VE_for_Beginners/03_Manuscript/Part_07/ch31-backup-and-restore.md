@@ -140,7 +140,7 @@ rootfs: tank-zfs:subvol-201-disk-0,size=8G
 unprivileged: 1
 ```
 
-Here `mp0` is a bind mount from a host path, so its data is **not** in a backup of container 201. If your `mp0` instead reads `tank-zfs:subvol-201-disk-1,...`, it is a storage volume and is included as long as its backup flag is set. Chapter 32 shows how to protect a bind-mounted directory with Proxmox Backup Server.
+In HT Lab, `mp0` is a **bind mount** of the host directory `/tank/shared`, so the Samba share data is **not** in any `vzdump` or PBS backup of container 201 — not in this chapter's manual backup, not in the weekly `nas-nfs` job, and not in the daily PBS job of Chapter 32. A backup of 201 gives you the container's system, Samba configuration and users; the files must be protected separately. Chapter 32 does this with ZFS snapshots of `tank/shared` and a file-level backup of `/tank/shared` to `pbs01`. (For comparison: had `mp0` read `tank-zfs:subvol-201-disk-1,...`, it would be a storage volume and included as long as its backup flag was set.)
 
 ## 31.5 Compression
 
@@ -374,7 +374,7 @@ A restored `ct-files01` has the same hostname and static IP (192.168.10.201) as 
 2. Click **Restore**. Set **CT** (the target ID) to `9201`, **Storage** to `tank-zfs`. Tick **Unprivileged container** to keep it unprivileged. Leave **Start after restore** unticked.
 3. Click **Restore** and wait for the task to finish.
 4. Select the new CT 9201 → **Options**: set **Start at boot** to No.
-5. **Resources**: if `mp0` is a bind mount, select it and **Remove** it (this removes only the configuration entry, not the host data).
+5. **Resources**: `mp0` is the bind mount of `/tank/shared` — the *live* share. Select it and **Remove** it before the first start (this removes only the configuration entry, not the host data). Bind-mount entries can only be changed by `root@pam`; if the button is unavailable, use the command line below.
 6. **Network**: edit `net0`; set **Bridge** to `vmbr1` and **IPv4** to `10.99.0.201/24` with no gateway.
 7. Start 9201 and open its **Console**.
 
@@ -398,7 +398,7 @@ pct restore 9201 \
   --storage tank-zfs --unprivileged 1
 pct config 9201        # look for bind mounts and onboot
 pct set 9201 --onboot 0
-pct set 9201 --delete mp0      # only if mp0 is a bind mount
+pct set 9201 --delete mp0      # detach the live /tank/shared bind mount
 pct set 9201 --net0 name=eth0,bridge=vmbr1,ip=10.99.0.201/24
 pct start 9201
 pct enter 9201

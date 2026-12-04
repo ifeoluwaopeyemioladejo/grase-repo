@@ -161,7 +161,7 @@ Add time to notice the failure, prepare the target, verify the data and switch u
 
 | Service | Guest | Planned RPO | Planned RTO | Reasoning |
 |---|---|---|---|---|
-| File share | 201 + share data | 24 h | 8 h | Daily PBS backup; 1.2 TB restore ≈ 3–4 h transfer plus checks |
+| File share | 201 + `/tank/shared` | 24 h (hours with ZFS snapshots for deletions) | 8 h | Daily PBS backups of CT and share; 1.2 TB restore ≈ 3–4 h transfer plus checks |
 | Database `htapp` | 202 | 24 h (dump at 00:30, backup at 01:00) | 2 h | Small disk; verify with application test |
 | Website, Traefik, Uptime Kuma | 110 | 24 h | 2 h | Mostly configuration; site files in Git as well |
 | WireGuard gateway | 203 | 7 days | 1 h | Configuration rarely changes; rebuildable |
@@ -199,7 +199,7 @@ Backups contain everything: password hashes, database contents, private keys suc
 HT Lab's standard is a monthly restore test to an ID in the 9100+ range on the isolated bridge `vmbr1`, for example restoring `ct-files01` (201) as 9201. Chapter 31 walks through this.
 
 ::: warning
-**A blind spot you must close.** Proxmox VE container backups do **not** include bind mounts. If the 1.2 TB share of `ct-files01` is a bind mount of a host directory such as `/tank/shared` (Chapter 34), backing up container 201 protects the container's operating system and configuration, but *not* the files. Check with `pct config 201` on `pve01`: any `mpN:` line whose source is a host path (rather than a storage volume such as `tank-zfs:subvol-...`) is not backed up. Chapter 32 shows how to back up such a directory separately.
+**A blind spot you must close.** Proxmox VE container backups do **not** include bind mounts. In HT Lab, the Samba share of `ct-files01` is a bind mount of the host directory `/tank/shared` into the container at `/srv/samba/shared` (Chapters 18, 24 and 34). Backing up container 201 therefore protects the container's operating system, Samba configuration and users, but **not one of the shared files**. You can see this with `pct config 201` on `pve01`: an `mpN:` line whose source is a host path (rather than a storage volume such as `tank-zfs:subvol-...`) is never backed up. Chapter 32 closes the gap with ZFS snapshots of `tank/shared` and a separate file-level backup of `/tank/shared` to `pbs01`.
 :::
 
 ## 30.10 Disaster scenarios
