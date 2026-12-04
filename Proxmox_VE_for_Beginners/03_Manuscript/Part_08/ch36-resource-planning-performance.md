@@ -68,7 +68,7 @@ These ratios are guidance drawn from common practice, not limits enforced by Pro
 
 ### 36.3.3 CPU type and flags
 
-The *Type* field in a VM's Processors settings decides which processor model and instruction-set extensions (flags) QEMU presents to the guest. New VMs in Proxmox VE 9 default to a generic model in the `x86-64-v2-AES` family, which exposes a baseline set of features supported by most processors from roughly the last decade. The main choices are:
+The *Type* field in a VM's Processors settings decides which processor model and instruction-set extensions (flags) QEMU presents to the guest. New VMs created in the web interface default to the generic `x86-64-v2-AES` model, which exposes a baseline set of features supported by most processors from roughly the last decade. The main choices are:
 
 - **A generic `x86-64-v*` model** — portable. A VM using it can be live-migrated between hosts with different processors (Chapter 33), provided both support that level.
 - **`host`** — passes through every feature of the physical processor. Some workloads (encryption, compression, certain databases and media tools) run noticeably faster. The cost is portability: live migration to a host with a different processor can fail.
@@ -163,7 +163,7 @@ Swap is not a substitute for memory. If `free -h` shows the host swapping heavil
 
 ### 36.4.5 The ZFS ARC
 
-ZFS keeps frequently used data in RAM in its **Adaptive Replacement Cache (ARC)**. On HT Lab, `tank` (Chapter 11) is the ZFS pool, so the ARC competes with your guests for memory. For new installs since Proxmox VE 8.1, the installer limits the ARC to 10% of installed memory, capped at 16 GiB, by writing `zfs_arc_max` to `/etc/modprobe.d/zfs.conf`. If `tank` was created after installation on a host installed without ZFS, the OpenZFS default (up to half of RAM) may apply instead. Check what is in force:
+ZFS keeps frequently used data in RAM in its **Adaptive Replacement Cache (ARC)**. On HT Lab, `tank` (Chapter 11) is the ZFS pool, so the ARC competes with your guests for memory. For new installs since Proxmox VE 8.1, the installer limits the ARC to 10% of installed memory, capped at 16 GiB, by writing `zfs_arc_max` to `/etc/modprobe.d/zfs.conf`. If `tank` was created after installation on a host installed without ZFS, the OpenZFS default (62.5% of RAM with the OpenZFS 2.3 series in Proxmox VE 9) may apply instead. Check what is in force:
 
 ```bash
 # Current limit in bytes (0 means "OpenZFS default")
