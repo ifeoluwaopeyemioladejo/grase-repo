@@ -1,0 +1,39 @@
+# =====================================================================
+# HT Lab - WireGuard client configuration: admin laptop (10.10.10.2)
+# Book: Proxmox VE for Beginners, Chapter 23
+# Windows/macOS: import this file in the official WireGuard app.
+# Linux: save as /etc/wireguard/htlab.conf (chmod 600), then
+#        sudo wg-quick up htlab   /   sudo wg-quick down htlab
+# =====================================================================
+
+[Interface]
+# The laptop's own private key (clients/laptop.key). Keep it secret.
+PrivateKey = <LAPTOP-PRIVATE-KEY>
+
+# The laptop's VPN address: a single address, hence /32.
+Address = 10.10.10.2/32
+
+# While connected, resolve names (e.g. pve01.htlab.internal) using the
+# HT Lab router. Remove this line if you prefer the local DNS server.
+DNS = 192.168.10.1
+
+# Uncomment if web pages stall over the tunnel (MTU problems).
+# MTU = 1380
+
+[Peer]
+# ct-wg01's PUBLIC key (/etc/wireguard/server.pub on ct-wg01).
+PublicKey = <SERVER-PUBLIC-KEY>
+# Must match the server's PresharedKey for this peer, if one is used.
+# PresharedKey = <LAPTOP-PRESHARED-KEY>
+
+# Public address of the HT Lab router and the forwarded UDP port.
+# With dynamic DNS, use a name instead, e.g. vpn.example.com:51820
+Endpoint = 203.0.113.10:51820
+
+# Split tunnel: only the VPN subnet and the HT Lab LAN go through the
+# tunnel; everything else uses the local internet connection.
+# Full tunnel would be 0.0.0.0/0 (not used in HT Lab).
+AllowedIPs = 10.10.10.0/24, 192.168.10.0/24
+
+# Send a keepalive every 25 s so home/mobile NAT keeps the path open.
+PersistentKeepalive = 25

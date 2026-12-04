@@ -1,0 +1,32 @@
+# =====================================================================
+# HT Lab — Traefik v3 DYNAMIC configuration: middlewares
+# Location: /opt/stacks/traefik/dynamic/middlewares.yml
+# Book: Proxmox VE for Beginners, Chapters 27 and 29
+# Reloaded automatically (file provider watch: true).
+# Reference from labels as <name>@file, e.g. lan-vpn-only@file
+# =====================================================================
+
+http:
+  middlewares:
+
+    # Applied to all HTTPS routes via the websecure entrypoint
+    security-headers:
+      headers:
+        # Browsers must not guess content types
+        contentTypeNosniff: true
+        # Send less referrer information to other sites
+        referrerPolicy: "strict-origin-when-cross-origin"
+        # Do not allow pages to be framed (clickjacking protection)
+        frameDeny: true
+        # HSTS: enable ONLY after production certificates work.
+        # Browsers will then refuse plain HTTP for one year.
+        # stsSeconds: 31536000
+
+    # Restrict a router to the HT Lab LAN and WireGuard VPN.
+    # Traefik v3 name: ipAllowList (v2 used ipWhiteList).
+    # Others receive HTTP 403 Forbidden.
+    lan-vpn-only:
+      ipAllowList:
+        sourceRange:
+          - "192.168.10.0/24"   # HT Lab LAN (incl. NATed VPN clients)
+          - "10.10.10.0/24"     # WireGuard VPN subnet (Chapter 23)

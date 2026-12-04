@@ -262,7 +262,12 @@ ip=192.168.10.201/24,gw=192.168.10.1 \
   --onboot 1 --startup order=2,up=15
 ```
 
-Substitute your downloaded template version. Then add htadmin and sudo exactly as in Section 17.5.
+Substitute your downloaded template version. Then protect and tag it, start it, and add htadmin and sudo exactly as in Section 17.5:
+
+```bash
+pct set 201 --protection 1 --tags "debian;files;lxc"
+pct start 201
+```
 
 ### 18.8.3 Plan the IDs
 

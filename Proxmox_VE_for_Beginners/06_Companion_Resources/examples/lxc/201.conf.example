@@ -1,0 +1,83 @@
+# =============================================================================
+# 201.conf.example — annotated container configuration for ct-files01
+# "Proxmox VE for Beginners", HTREASURE LTD — Chapter 18 (used in Chapter 24)
+#
+# The real file lives at /etc/pve/lxc/201.conf on pve01. Proxmox VE writes it;
+# prefer `pct set 201 ...` or the web interface over editing it by hand.
+# Lines starting with '#' at the top of the real file are shown as the
+# container's Notes in the web interface, so do NOT copy these comments into
+# the live file. Values are HT Lab examples; the MAC address and volume names
+# on your host will differ. Illustrative only - not captured from a live host.
+# =============================================================================
+
+# CPU architecture of the template. Must match the template (amd64).
+arch: amd64
+
+# Number of host CPUs the container may use concurrently.
+cores: 2
+
+# Optional features. nesting=1 is needed by modern systemd in unprivileged
+# containers (default in the Create CT wizard for unprivileged containers).
+features: nesting=1
+
+# Hostname written into the container at each start.
+hostname: ct-files01
+
+# Hard memory limit in MiB (cgroup). Processes beyond it are OOM-killed.
+memory: 1024
+
+# Mount point 0: a BIND MOUNT of the host ZFS dataset tank/shared.
+#   /tank/shared             -> host directory (dataset created in Ch 18)
+#   mp=/srv/samba/shared     -> path inside the container (Samba share, Ch 24)
+# Bind mounts are NOT included in vzdump backups (backup=1 has no effect).
+# Host ownership 100000:110000, mode 2770 = container root : group htshare.
+mp0: /tank/shared,mp=/srv/samba/shared
+
+# DNS server and search domain written into the container's resolv.conf.
+nameserver: 192.168.10.1
+searchdomain: htlab.internal
+
+# Network interface: veth on bridge vmbr0, Proxmox firewall enabled,
+# static address set by Proxmox VE (do not configure it inside the container).
+# hwaddr is generated automatically when the container is created.
+net0: name=eth0,bridge=vmbr0,firewall=1,gw=192.168.10.1,hwaddr=BC:24:11:00:02:01,ip=192.168.10.201/24,type=veth
+
+# Start when pve01 boots.
+onboot: 1
+
+# Distribution type: controls distribution-specific setup at start.
+ostype: debian
+
+# Prevent accidental removal of the container and its disks.
+protection: 1
+
+# Root file system: 8 GiB thin volume on local-lvm (ext4). Always backed up.
+rootfs: local-lvm:vm-201-disk-0,size=8G
+
+# Start order 2, wait 15 seconds before starting the next guest.
+startup: order=2,up=15
+
+# Swap in MiB.
+swap: 512
+
+# Tags shown in the resource tree.
+tags: debian;files;lxc
+
+# Unprivileged container: container UID/GID 0-65535 = host 100000-165535.
+unprivileged: 1
+
+# -----------------------------------------------------------------------------
+# OPTIONAL — read-only bind mount example (Chapter 18.6). Uncomment to use.
+# mp1: /tank/archive,mp=/srv/archive,ro=1
+#
+# OPTIONAL — custom ID mapping (Chapter 18.5.4): container UID/GID 1000 maps
+# to host UID/GID 1000; all other IDs keep the 100000 offset. Requires the
+# line "root:1000:1" in BOTH /etc/subuid and /etc/subgid on the host, and
+# `chown 1000:1000 /tank/shared`. HT Lab does NOT use this by default.
+# lxc.idmap: u 0 100000 1000
+# lxc.idmap: g 0 100000 1000
+# lxc.idmap: u 1000 1000 1
+# lxc.idmap: g 1000 1000 1
+# lxc.idmap: u 1001 101001 64535
+# lxc.idmap: g 1001 101001 64535
+# -----------------------------------------------------------------------------

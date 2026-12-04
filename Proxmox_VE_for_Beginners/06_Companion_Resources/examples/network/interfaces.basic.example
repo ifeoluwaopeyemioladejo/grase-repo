@@ -1,0 +1,73 @@
+# =====================================================================
+# HT Lab - /etc/network/interfaces for pve01 (basic, flat network)
+# Book: Proxmox VE for Beginners, Chapter 20
+#
+# Fictional values: replace eno1 with YOUR NIC name (see `ip -br link`).
+# Before installing ANY network change on pve01:
+#   1. confirm console/IPMI access,
+#   2. back up the current file:
+#        cp /etc/network/interfaces /root/interfaces.backup-$(date +%F)
+#   3. apply with: ifreload -a   (or GUI "Apply Configuration")
+# Recovery from the console:
+#   rm -f /etc/network/interfaces.new
+#   cp /root/interfaces.backup-<DATE> /etc/network/interfaces
+#   ifreload -a
+# =====================================================================
+
+# Loopback interface (127.0.0.1) - always present
+auto lo
+iface lo inet loopback
+
+# First physical NIC: no address of its own, it is only a bridge port
+iface eno1 inet manual
+
+# Second physical NIC: unused here (reserved for the cluster network
+# 10.0.0.0/24 in Part Nine). Listed so the GUI shows it.
+iface eno2 inet manual
+
+# vmbr0 - main bridge: host management address + all HT Lab guests
+auto vmbr0
+iface vmbr0 inet static
+        # pve01 management address and prefix
+        address 192.168.10.10/24
+        # Default gateway: the router (only ONE interface has a gateway)
+        gateway 192.168.10.1
+        # Uplink to the physical switch
+        bridge-ports eno1
+        # No Spanning Tree, no forwarding delay (single uplink)
+        bridge-stp off
+        bridge-fd 0
+
+# vmbr1 - isolated lab / restore-test bridge (10.99.0.0/24)
+# No physical port, no host address, no gateway: guests attached here
+# can reach only each other. Used for restore tests (IDs 9xxx).
+auto vmbr1
+iface vmbr1 inet manual
+        bridge-ports none
+        bridge-stp off
+        bridge-fd 0
+
+# ---------------------------------------------------------------------
+# OPTIONAL NAT variant of vmbr1 (replaces the stanza above).
+# Gives vmbr1 guests outbound access via pve01 - this REMOVES isolation
+# (guests can then reach the LAN). Never use it for restore tests.
+# Guests use 10.99.0.x/24, gateway 10.99.0.1. Keep each post-up /
+# post-down command on ONE line in the real file. Pattern adapted from
+# the Proxmox VE Administration Guide (Masquerading section) - re-check
+# it against the current guide for your version.
+#
+# auto vmbr1
+# iface vmbr1 inet static
+#         address 10.99.0.1/24
+#         bridge-ports none
+#         bridge-stp off
+#         bridge-fd 0
+#         post-up   echo 1 > /proc/sys/net/ipv4/ip_forward
+#         post-up   iptables -t nat -A POSTROUTING -s '10.99.0.0/24' -o vmbr0 -j MASQUERADE
+#         post-down iptables -t nat -D POSTROUTING -s '10.99.0.0/24' -o vmbr0 -j MASQUERADE
+#         post-up   iptables -t raw -I PREROUTING -i fwbr+ -j CT --zone 1
+#         post-down iptables -t raw -D PREROUTING -i fwbr+ -j CT --zone 1
+# ---------------------------------------------------------------------
+
+# Keep this line: Proxmox SDN writes generated configuration here
+source /etc/network/interfaces.d/*

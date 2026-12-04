@@ -1,0 +1,82 @@
+# =====================================================================
+# HT Lab - /etc/network/interfaces for pve01 (VLAN-aware, Chapter 21)
+# Book: Proxmox VE for Beginners, Chapter 21
+#
+# Two variants are shown. Use ONE of them.
+#  Variant 1 (beginner): management stays untagged on vmbr0. The switch
+#                        port for eno1 is: untagged/PVID VLAN 10,
+#                        tagged VLANs 20,30,40,50,60.
+#  Variant 2 (advanced): pure trunk. Management moves to vmbr0.10, and
+#                        the switch port carries ALL VLANs tagged.
+#
+# DANGER: changing VLAN settings on vmbr0 can disconnect pve01.
+# Work only from the physical console / IPMI, back up the current file
+# first, and change the switch port in the order given in Section 21.7.
+# Recovery: restore the backup, run `ifreload -a`, and return the switch
+# port to "untagged VLAN 10".
+# =====================================================================
+
+auto lo
+iface lo inet loopback
+
+iface eno1 inet manual
+iface eno2 inet manual
+
+# ---------------- Variant 1: beginner (recommended first step) -------
+auto vmbr0
+iface vmbr0 inet static
+        address 192.168.10.10/24
+        gateway 192.168.10.1
+        bridge-ports eno1
+        bridge-stp off
+        bridge-fd 0
+        # Bridge understands 802.1Q tags; set "VLAN Tag" per guest NIC
+        bridge-vlan-aware yes
+        # VLAN IDs the bridge may carry (Proxmox default range)
+        bridge-vids 2-4094
+
+# ---------------- Variant 2: advanced (replace Variant 1) ------------
+# auto vmbr0
+# iface vmbr0 inet manual
+#         bridge-ports eno1
+#         bridge-stp off
+#         bridge-fd 0
+#         bridge-vlan-aware yes
+#         bridge-vids 2-4094
+#
+# # Management address, tagged VLAN 10 (MGMT)
+# auto vmbr0.10
+# iface vmbr0.10 inet static
+#         address 192.168.10.10/24
+#         gateway 192.168.10.1
+
+# ---------------- Optional extra VLAN interfaces (either variant) ----
+# STORAGE VLAN 40 - non-routed, so NO gateway
+# auto vmbr0.40
+# iface vmbr0.40 inet static
+#         address 192.168.40.10/24
+#
+# BACKUP VLAN 50 - non-routed, so NO gateway
+# auto vmbr0.50
+# iface vmbr0.50 inet static
+#         address 192.168.50.10/24
+
+# ---------------- Optional LACP bond (syntax illustration) -----------
+# Requires a matching LACP (802.3ad) group on the switch. In HT Lab eno2
+# is reserved for the cluster network, so a real bond needs extra ports.
+# auto bond0
+# iface bond0 inet manual
+#         bond-slaves eno1 eno2
+#         bond-miimon 100
+#         bond-mode 802.3ad
+#         bond-xmit-hash-policy layer2+3
+# ...then set "bridge-ports bond0" on vmbr0 instead of eno1.
+
+# Isolated bridge from Chapter 20 (unchanged)
+auto vmbr1
+iface vmbr1 inet manual
+        bridge-ports none
+        bridge-stp off
+        bridge-fd 0
+
+source /etc/network/interfaces.d/*

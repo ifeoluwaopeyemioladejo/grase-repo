@@ -309,7 +309,54 @@ pct exec 210 -- bash -c \
 
 Just as with VMs (Chapter 15), you can convert a prepared container into a template with **More → Convert to template** or `pct template <ID>`, and then clone from it. This is useful once you have a Debian container with htadmin, sudo and your preferred packages ready.
 
-## 17.9 The pct command reference
+## 17.9 Container options worth knowing
+
+Open ct-debian01's **Options** panel. Most entries mirror the VM options from Chapter 15, but a few are specific to containers:
+
+| Option | What it does | HT Lab setting |
+|---|---|---|
+| Start at boot / Start/Shutdown order | As for VMs | Yes, order 2 (or off for a learning CT) |
+| OS Type | Controls distribution-specific setup at start | debian |
+| Architecture | Must match the template | amd64 |
+| Console mode | `tty` (default), `console` or `shell` | Default |
+| TTY count | Number of virtual terminals | Default (2) |
+| Protection | Prevents removal of the container and its disks | Yes for important containers |
+| Unprivileged container | Read-only after creation | Yes |
+| Features | Nesting, keyctl, FUSE, NFS/SMB mounting and others | Nesting only |
+
+Table 17.3 — Container options
+
+**Protection** is worth enabling on every container that holds real data. With it set, `pct destroy` and the **Remove** button refuse to act until you clear the flag — a cheap safeguard against deleting the wrong ID:
+
+```bash
+pct set 200 --protection 1
+```
+
+**Features** are the switches that relax the default restrictions. Nesting is the only one HT Lab needs. Others, such as allowing NFS or SMB mounts inside the container, are available only for privileged containers or carry security trade-offs; leave them off and mount network storage on the host instead (Chapter 18).
+
+The **Unprivileged container** setting cannot be changed on an existing container from the Options panel. Converting between privileged and unprivileged requires a backup and a restore with the opposite setting, which re-maps the ownership of every file.
+
+## 17.10 Container snapshots and a word on backups
+
+Containers on `local-lvm` and `tank-zfs` support snapshots, just like VMs. There is no RAM state for containers: a container snapshot captures its volumes only.
+
+```bash
+pct snapshot 200 before-change --description "Before SSH hardening"
+pct listsnapshot 200
+```
+
+::: warning
+**Destructive operation.** Rolling back discards every change made since the snapshot. Check first: `pct listsnapshot 200` and confirm the name; copy out anything you need from the current state. Recovery: none for discarded changes unless you have a backup.
+:::
+
+```bash
+pct rollback 200 before-change
+pct delsnapshot 200 before-change
+```
+
+As with VMs (Section 15.5), a snapshot lives on the same storage as the container and is not a backup. Part Seven sets up real backups; until then, take a snapshot before any risky change and delete it once you are satisfied.
+
+## 17.11 The pct command reference
 
 | Command | Purpose |
 |---|---|
@@ -325,8 +372,9 @@ Just as with VMs (Chapter 15), you can convert a prepared container into a templ
 | `pct clone 200 210 ...` | Clone |
 | `pct snapshot 200 <name>` | Snapshot (on supporting storage) |
 | `pct destroy 210` | Delete container and its volumes |
+| `pct start 200 --debug` | Start with detailed LXC log output for troubleshooting |
 
-Table 17.3 — Common pct commands
+Table 17.4 — Common pct commands
 
 The configuration file is `/etc/pve/lxc/200.conf`. Read it with `pct config 200`:
 
@@ -361,7 +409,7 @@ pct stop 210
 pct destroy 210 --purge
 ```
 
-### 17.9.1 Creating a container entirely from the CLI
+### 17.11.1 Creating a container entirely from the CLI
 
 This `pct create` command builds a container equivalent to ct-debian01. Use a spare ID such as 250 to practise, then destroy it:
 
@@ -389,7 +437,7 @@ Notes:
 - No `--password` is given, so root inside the container has no usable password: you log in with the SSH key or with `pct enter`. This avoids typing a password on the command line, where it would be saved in your shell history and visible in the process list. If you want console login, set a root password afterwards inside the container with `pct enter 250` and `passwd`.
 - Wrapped `--net0` lines must continue without spaces after the comma, as shown.
 
-## 17.10 The companion script
+## 17.12 The companion script
 
 The companion file `06_Companion_Resources/scripts/create-lab-container.sh` wraps `pct create` with checks: it verifies that the ID is free, the template exists, the storage exists, and the IP address is not already answering on the network. It runs in **dry-run mode by default**, printing the command it would execute. Add `--apply` to create the container. Read the script before running it; every line is commented.
 
@@ -398,7 +446,7 @@ bash create-lab-container.sh --id 250 --hostname ct-cli-test \
   --ip 192.168.10.250/24 --cores 1 --memory 512 --disk 8
 ```
 
-## 17.11 Security and safety considerations
+## 17.13 Security and safety considerations
 
 - **Keep containers unprivileged.** Do not untick the option to work around a problem.
 - **Use keys for SSH**, disable root SSH logins and password authentication once keys work.
@@ -407,7 +455,7 @@ bash create-lab-container.sh --id 250 --hostname ct-cli-test \
 - **Update containers** as well as the host: `apt full-upgrade` inside each container regularly (Chapter 39).
 - **Tick the firewall** on every container network interface for Chapter 22.
 
-## 17.12 Common mistakes
+## 17.14 Common mistakes
 
 - **Setting the IP inside the container**, where Proxmox VE overwrites it at the next start.
 - **Starting a clone before changing its IP**, causing an address conflict.
@@ -416,7 +464,7 @@ bash create-lab-container.sh --id 250 --hostname ct-cli-test \
 - **Typing the template file name from this book** instead of the version you downloaded.
 - **Giving a container too little memory** for its job, causing silent OOM kills.
 
-## 17.13 Troubleshooting
+## 17.15 Troubleshooting
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
@@ -428,9 +476,9 @@ bash create-lab-container.sh --id 250 --hostname ct-cli-test \
 | Locale warnings | `en_GB.UTF-8` not generated | `dpkg-reconfigure locales` |
 | Services killed randomly | Memory limit reached | Check `journalctl -k` on host; raise memory |
 
-Table 17.4 — Troubleshooting ct-debian01
+Table 17.5 — Troubleshooting ct-debian01
 
-## 17.14 Practical exercise — HT Lab task
+## 17.16 Practical exercise — HT Lab task
 
 1. Download `debian-13-standard` to `local` (GUI or `pveam`).
 2. Create ct-debian01 (ID 200): unprivileged, nesting, 1 core, 512 MiB memory, 512 MiB swap, 8 GiB rootfs on `local-lvm`, 192.168.10.200/24, gateway 192.168.10.1, DNS 192.168.10.1, domain `htlab.internal`.
@@ -438,22 +486,24 @@ Table 17.4 — Troubleshooting ct-debian01
 4. Compare `uname -r` inside the container with pve01's.
 5. Clone it to ID 210 with address 192.168.10.210/24, start both, confirm both answer `ping`, then destroy 210.
 6. Practise `pct create` with ID 250 (or the companion script in dry-run then `--apply`), then destroy 250.
-7. Add notes and tags (`pct set 200 --tags "debian;lab;lxc"`).
+7. Add notes and tags (`pct set 200 --tags "debian;lab;lxc"`) and enable protection (`pct set 200 --protection 1`).
+8. Take a snapshot of ct-debian01, change a file, roll back, and delete the snapshot.
 
-## 17.15 Verification checklist
+## 17.17 Verification checklist
 
 - [ ] `pct config 200` shows `unprivileged: 1`, `features: nesting=1`, 1 core, 512 MiB memory, 8 GiB rootfs on `local-lvm`.
 - [ ] `ssh htadmin@192.168.10.200` works with a key; `sudo whoami` prints `root`.
 - [ ] `ssh root@192.168.10.200` is refused.
 - [ ] Summary graphs show CPU, memory and network activity.
 - [ ] Practice containers 210 and 250 have been destroyed.
+- [ ] `pct config 200` shows `protection: 1`.
 - [ ] ct-debian01 is recorded in your HT Lab inventory.
 
-## 17.16 Chapter summary
+## 17.18 Chapter summary
 
 You downloaded the Debian 13 template, created ct-debian01 as an unprivileged container with a static address set by Proxmox VE, and configured it like a real server: updates, time zone, an `htadmin` user with working `sudo`, and key-only SSH. You saw the shared kernel with your own eyes, monitored the container's resources, cloned it safely, and learned the `pct` commands for every task, including creating a container from a single command. Chapter 18 adds storage: mount points, bind mounts and the user-ID mapping that makes shared directories work in unprivileged containers, as you build ct-files01.
 
-## 17.17 Review questions
+## 17.19 Review questions
 
 1. Which tool downloads container templates from the command line, and which subcommand refreshes its index?
 2. Why is the root password set in the Create CT wizard not a root password for pve01?

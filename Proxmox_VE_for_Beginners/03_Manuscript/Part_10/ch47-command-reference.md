@@ -57,6 +57,10 @@ qm disk import | disk resize | disk move | disk rescan | disk unlink
 qm guest cmd | guest exec | terminal | showcmd
 ```
 
+::: warning
+**Destructive examples below.** `qm destroy`, `qm rollback`, `qm stop` and `qm disk move --delete 1` delete data or cut power to a guest. **Check first:** `qm config <vmid>` to confirm the name, and `pvesm list <storage> --vmid <vmid>` for a current backup. **Recovery:** restore with `qmrestore` (Section 47.8).
+:::
+
 **Practical examples.**
 
 ```bash
@@ -112,6 +116,10 @@ pct snapshot | listsnapshot | rollback | delsnapshot
 pct clone | template | migrate | restore | destroy | unlock
 pct resize | move-volume | mount | unmount | push | pull | df | fsck
 ```
+
+::: warning
+**Destructive examples below.** `pct rollback`, `pct move-volume --delete 1` and `pct destroy` discard or delete container data. **Check first:** `pct config <vmid>` and a current backup. **Recovery:** `pct restore` from that backup.
+:::
 
 **Practical examples.**
 
@@ -172,6 +180,10 @@ pvesm path <volume>
 pvesm prune-backups <storage> [--vmid <vmid>] [--dry-run 1] [--keep-*]
 ```
 
+::: warning
+**Destructive examples below.** `pvesm free` deletes a volume or backup archive immediately, and `pvesm remove` detaches a storage that guests may depend on. **Check first:** `pvesm list <storage>` and `grep -r <storage> /etc/pve/qemu-server /etc/pve/lxc`. **Recovery:** a freed volume can only come back from another backup copy, and a removed definition can be re-added with `pvesm add`.
+:::
+
 **Practical examples.**
 
 ```bash
@@ -218,6 +230,10 @@ pvecm delnode <node>
 pvecm qdevice setup <address>
 pvecm updatecerts
 ```
+
+::: warning
+**Cluster changes below.** `pvecm add`, `pvecm expected` and `pvecm delnode` change cluster membership and quorum. **Check first:** `pvecm status` shows `Quorate: Yes` (or, for `expected`, that the other nodes are definitely off), and you have backups of `/etc/pve` and all guests. **Recovery:** see Chapter 41. A node removed with `delnode` must be reinstalled before it rejoins.
+:::
 
 **Practical examples.**
 
@@ -667,6 +683,10 @@ rsync [OPTIONS] <source> <destination>
 
 A trailing slash on the source means "the contents of this directory". Without one, rsync copies the directory itself into the destination.
 
+::: warning
+**Destructive option.** `--delete` removes files at the destination that do not exist at the source. Swapping source and destination, or omitting a trailing slash, can wipe the wrong side. **Check first:** run the identical command with `--dry-run` and read the list of deletions. **Recovery:** restore from a ZFS snapshot (`zfs snapshot tank/shared@pre-sync` before you start) or from backup.
+:::
+
 **Practical examples.**
 
 ```bash
@@ -686,11 +706,7 @@ rsync -a /var/backups/postgresql/ /mnt/pve/nas-nfs/db-dumps/
 
 **Required privileges.** Read access to the source and write access to the destination. Root on both ends to preserve ownership and numeric IDs.
 
-**Safety considerations.**
-
-::: warning
-**Destructive option.** `--delete` removes files at the destination that do not exist at the source. Swapping source and destination, or omitting a trailing slash, can wipe the wrong side. **Check first:** run the identical command with `--dry-run` and read the list of deletions. **Recovery:** restore from a ZFS snapshot (`zfs snapshot tank/shared@pre-sync` before you start) or from backup.
-:::
+**Safety considerations.** See the warning above before using `--delete`. Long transfers survive a dropped SSH session better inside `tmux` or `screen`, and re-running the same command resumes where it left off.
 
 ## 47.19 `ssh` — secure shell
 
@@ -725,3 +741,314 @@ ssh-keygen -R 192.168.10.10                          # forget an old host key
 - A "REMOTE HOST IDENTIFICATION HAS CHANGED" warning is expected after reinstalling a host. Otherwise, treat it as a possible attack and investigate before running `ssh-keygen -R`.
 - Never expose SSH or port 8006 on the router. Reach them through WireGuard (Chapter 23).
 - When hardening SSH (for example disabling password login, Chapter 38), keep a second session open until you have confirmed that you can still log in. On cluster nodes, do not break root key-based login between nodes, because migration depends on it.
+
+## 47.20 `ip` — show and manipulate network configuration
+
+**Purpose.** `ip` (from the iproute2 package) shows interfaces, addresses, routes and neighbours. It is the fastest way to check what the host's network actually looks like, as opposed to what `/etc/network/interfaces` says it should look like. The companion command `bridge` shows bridge ports and VLANs.
+
+**Syntax.**
+
+```text
+ip [-br] [-s] link | addr | route | neigh [show [<dev>]]
+ip link set <dev> up | down
+bridge link | vlan [show]
+```
+
+**Practical examples.**
+
+```bash
+ip -br link                    # interfaces and state, one per line
+ip -br addr                    # addresses: vmbr0 192.168.10.10/24
+ip route                       # default via 192.168.10.1 dev vmbr0
+ip neigh                       # ARP/neighbour table
+ip -s link show eno1           # packet and error counters
+bridge link                    # which tap/veth ports are on vmbr0/vmbr1
+bridge vlan show dev vmbr0
+```
+
+**Expected result.** With `-br` (brief), one line per interface with name, state (`UP`, `DOWN`, `UNKNOWN`) and addresses. Guest interfaces appear as `tap<vmid>i<n>` (VMs) and `veth<vmid>i<n>` (containers), attached to `vmbr0` or `vmbr1`.
+
+**Required privileges.** Any user can show information. Changes require root.
+
+**Safety considerations.** Changes made with `ip` take effect immediately but are **not persistent**. They disappear at the next reboot or `ifreload -a`. **Disruptive:** `ip link set vmbr0 down` or `ip link set eno1 down` disconnects the host and every guest on that bridge. Do not run it over SSH. Make permanent changes through **System → Network** or `/etc/network/interfaces` (Chapter 20).
+
+## 47.21 `ss` — socket statistics
+
+**Purpose.** `ss` lists listening ports and open connections. Use it to confirm that a service is listening where you expect (8006 on `pve01`, 445 on `ct-files01`, 5432 on `ct-db01`, UDP 51820 on `ct-wg01`) and to see who is connected.
+
+**Syntax.**
+
+```text
+ss [-t] [-u] [-l] [-n] [-p] [-s] [state <state>] [<filter>]
+```
+
+**Practical examples.**
+
+```bash
+ss -tlnp                                   # listening TCP, numeric, process
+ss -ulnp                                   # listening UDP
+ss -tn state established '( sport = :8006 )'   # who is on the web UI
+pct exec 202 -- ss -tlnp                   # inside ct-db01: port 5432
+pct exec 203 -- ss -ulnp                   # inside ct-wg01: UDP 51820
+ss -s                                      # summary counts
+```
+
+**Expected result.** On `pve01`, `ss -tlnp` shows `pveproxy` on `*:8006`, `sshd` on port 22, and on a cluster node the Corosync and related ports. Each line shows the local address and port, the peer, and (with `-p`) the owning process.
+
+**Required privileges.** Any user can list sockets. Root is needed to see the process (`-p`) for sockets owned by other users.
+
+**Safety considerations.** Read-only. A service listening on `0.0.0.0` or `*` accepts connections on every interface. Check whether that is intended, and restrict it with the service's configuration or the firewall (Chapter 22).
+
+## 47.22 `zpool` — manage ZFS storage pools
+
+**Purpose.** `zpool` creates, inspects, maintains and repairs ZFS pools such as HT Lab's mirror `tank`. It works at the level of physical disks and virtual devices (vdevs).
+
+**Syntax.**
+
+```text
+zpool status [-x] [-v] [<pool>]
+zpool list [-v]
+zpool iostat [-v] [<pool>] [<interval>]
+zpool scrub [-s] <pool>
+zpool create [-o ashift=12] <pool> mirror <dev1> <dev2>
+zpool replace <pool> <old-dev> <new-dev>
+zpool import [<pool>] | export <pool>
+zpool history <pool>
+zpool destroy <pool>
+```
+
+::: warning
+**Destructive subcommands.** `zpool create` erases the listed disks. `zpool destroy tank` destroys the pool and every dataset, zvol and VM disk in it, without asking for confirmation. **Check first:** `zpool status`, `zfs list -r tank`, `pvesm status` (is `tank-zfs` in use?) and current backups. **Recovery:** only from backup. A destroyed pool can sometimes be re-imported with `zpool import -D` if no data has been overwritten since, but do not rely on it.
+:::
+
+**Practical examples.**
+
+```bash
+zpool status -x                       # "all pools are healthy" if fine
+zpool status tank                     # vdev tree, errors, last scrub
+zpool list                            # size, allocated, free, health
+zpool iostat -v tank 5                # per-disk I/O every 5 seconds
+zpool scrub tank                      # verify every block's checksum
+zpool replace tank /dev/disk/by-id/ata-<FAILED-DISK> \
+  /dev/disk/by-id/ata-<NEW-DISK>
+zpool history tank | tail
+```
+
+**Expected result.** `zpool status tank` shows `state: ONLINE`, a `mirror-0` vdev with two disks, and zero READ, WRITE and CKSUM errors. After a scrub, the `scan:` line reports how much was repaired (ideally `0B`) and when it finished. During a replace, the pool is `DEGRADED` and shows resilver progress until the new disk has been filled.
+
+**Required privileges.** Root.
+
+**Safety considerations.** Read the warning above before using `create` or `destroy`. In addition:
+
+- `zpool replace` with the wrong disk name can replace the *healthy* half of a mirror. Confirm serial numbers with `lsblk -o NAME,SERIAL` and `ls -l /dev/disk/by-id/`.
+- Scrubs are safe but I/O-intensive. HT Lab schedules them monthly (Debian's ZFS packages ship a monthly scrub job).
+- `zpool export` makes the pool unavailable to Proxmox VE until it is imported again. Stop the guests that use it first.
+
+## 47.23 `zfs` — manage ZFS datasets, volumes and snapshots
+
+**Purpose.** `zfs` manages what lives *inside* a pool: datasets (file systems such as `tank/shared`), zvols (block devices that Proxmox VE uses for VM disks, such as `tank/vm-110-disk-0`), properties such as compression, and snapshots.
+
+**Syntax.**
+
+```text
+zfs list [-t filesystem|volume|snapshot|all] [-r] [-o <props>] [<name>]
+zfs create [-o <prop>=<value>] <pool>/<dataset>
+zfs get | set <property>[=<value>] <name>
+zfs snapshot [-r] <name>@<snapname>
+zfs rollback [-r] <name>@<snapname>
+zfs send [-i <snap>] <name>@<snap> | zfs receive <target>
+zfs destroy [-r] <name>[@<snapname>]
+```
+
+::: warning
+**Destructive examples below.** `zfs rollback` discards changes made after the snapshot, and `zfs destroy` deletes snapshots or datasets. **Check first:** `zfs list -t snapshot -r tank/shared`, and `zfs destroy -nv <name>` for a dry run. **Recovery:** only from another snapshot copy or a backup.
+:::
+
+**Practical examples.**
+
+```bash
+zfs list -r tank
+zfs list -t snapshot -r tank/shared
+zfs create tank/shared
+zfs get compression,compressratio tank
+zfs set compression=lz4 tank
+zfs snapshot tank/shared@before-migration
+zfs rollback tank/shared@before-migration
+zfs send tank/shared@before-migration | \
+  ssh root@192.168.10.11 zfs receive tank/shared-copy
+zfs destroy tank/shared@before-migration
+```
+
+**Expected result.** `zfs list` shows name, used, available, referenced and mount point. Proxmox VE's guest disks appear as `tank/vm-<vmid>-disk-<n>` (zvols, no mount point) or `tank/subvol-<vmid>-disk-<n>` (container file systems). `get` prints property, value and source (`local`, `default`, `inherited`).
+
+**Required privileges.** Root.
+
+**Safety considerations.**
+
+- **Destructive:** `zfs destroy` deletes datasets or snapshots immediately. `-r` also deletes all children. Use `zfs destroy -nv <name>` (dry run, verbose) first to see what would go.
+- **Destructive:** `zfs rollback` discards all changes since the snapshot. It refuses to skip over newer snapshots unless you add `-r`, which destroys those newer snapshots.
+- Do not create, roll back or destroy snapshots of Proxmox-managed guest volumes directly. Use `qm snapshot` and `pct snapshot`, so that the guest configuration stays consistent.
+- `zfs receive` into an existing dataset can overwrite it. Receive into a new name until you are confident.
+
+## 47.24 `lvs` — display LVM logical volumes
+
+**Purpose.** `lvs` lists Logical Volume Manager (LVM) logical volumes. On a default Proxmox VE installation, it shows the root and swap volumes, the thin pool `data` behind the `local-lvm` storage, and one thin volume per guest disk. It is the right tool for checking how full the thin pool really is.
+
+**Syntax.**
+
+```text
+lvs [-a] [-o <fields>] [<vg>[/<lv>]]
+```
+
+**Practical examples.**
+
+```bash
+lvs                                 # all logical volumes
+lvs pve                             # volumes in the 'pve' group
+lvs -a pve                          # include hidden metadata volumes
+lvs -o lv_name,lv_size,data_percent,metadata_percent pve/data
+```
+
+**Expected result.** Rows such as `root`, `swap` and `data` (attribute `twi-aotz--`, a thin pool) and `vm-100-disk-1`, `vm-202-disk-0` and so on (thin volumes in pool `data`). For the thin pool, the `Data%` and `Meta%` columns show real usage. Act well before either reaches 100%.
+
+**Required privileges.** Root.
+
+**Safety considerations.** `lvs` is read-only. Its siblings `lvremove`, `lvresize` and `lvconvert` change volumes.
+
+::: warning
+**Destructive related commands.** `lvremove pve/vm-100-disk-1` deletes a guest disk without Proxmox VE knowing, and leaves a broken VM configuration behind. **Check first:** never remove guest volumes with LVM tools. Use `qm destroy`, `qm disk unlink` or `pvesm free`. **Recovery:** only from backup. A thin pool that reaches 100% data or metadata can corrupt guest file systems, so monitor it and extend it (Chapter 10) before that happens.
+:::
+
+## 47.25 `vgs` — display LVM volume groups
+
+**Purpose.** `vgs` summarises volume groups, the pools of disk space from which logical volumes are carved. On HT Lab, the volume group `pve` lives on the NVMe system disk.
+
+**Syntax.**
+
+```text
+vgs [-o <fields>] [<vg>]
+```
+
+**Practical examples.**
+
+```bash
+vgs
+vgs -o vg_name,vg_size,vg_free,pv_count,lv_count pve
+```
+
+**Expected result.** One row per volume group, with the number of physical volumes (`#PV`), logical volumes (`#LV`), total size (`VSize`) and unallocated space (`VFree`). On a default install, `VFree` is small, because the installer gives most of the space to the `data` thin pool.
+
+**Required privileges.** Root.
+
+**Safety considerations.** Read-only. **Destructive related commands:** `vgremove` deletes a volume group and every volume in it, and `vgreduce` removes a disk from it. Never run them against `pve`.
+
+## 47.26 `pvs` — display LVM physical volumes
+
+**Purpose.** `pvs` lists physical volumes (PVs), the disks or partitions that LVM uses. It answers "which disk is the `pve` volume group on?"
+
+**Syntax.**
+
+```text
+pvs [-o <fields>] [<device>]
+```
+
+**Practical examples.**
+
+```bash
+pvs
+pvs -o pv_name,vg_name,pv_size,pv_free
+```
+
+**Expected result.** A row such as `/dev/nvme0n1p3` in volume group `pve`, with its size and free space. Disks used by ZFS or as plain ext4 (`data-hdd`) do not appear.
+
+**Required privileges.** Root.
+
+**Safety considerations.** Read-only. **Destructive related command:** `pvremove` wipes the LVM label from a disk. `pvcreate` on a disk that holds data overwrites its start. Check with `lsblk -f` first.
+
+## 47.27 `smartctl` — disk health (S.M.A.R.T.)
+
+**Purpose.** `smartctl` (from the `smartmontools` package, installed with Proxmox VE) reads a disk's Self-Monitoring, Analysis and Reporting Technology (S.M.A.R.T.) data and runs its built-in self-tests. Use it to predict disk failure before ZFS or LVM reports errors.
+
+**Syntax.**
+
+```text
+smartctl -H | -a | -x <device>
+smartctl -t short | long <device>
+smartctl -l selftest <device>
+smartctl -d sat -a <device>      # USB-attached SATA disks
+```
+
+**Practical examples.**
+
+```bash
+smartctl -H /dev/sda                    # overall health: PASSED/FAILED
+smartctl -a /dev/sda                    # all attributes and logs
+smartctl -a /dev/nvme0                  # NVMe health log
+smartctl -t short /dev/sdb              # start a ~2-minute self-test
+smartctl -l selftest /dev/sdb           # read self-test results
+```
+
+**Expected result.** `-H` prints the overall self-assessment, which should read `PASSED` (or `OK` for NVMe). `-a` lists attributes. For HDDs, watch *Reallocated_Sector_Ct*, *Current_Pending_Sector* and *Offline_Uncorrectable*, which should be zero. For NVMe, watch *Percentage Used*, *Media and Data Integrity Errors* and *Available Spare*. The web interface shows a summary under **Node → Disks → Show S.M.A.R.T. values**.
+
+**Required privileges.** Root.
+
+**Safety considerations.** Reading values and short or long self-tests are non-destructive, although long tests slow the disk for hours. A `PASSED` result does not guarantee health. Rising error counts mean "replace soon", whatever the overall verdict. Avoid vendor-specific options you do not understand, as some firmware commands can affect data.
+
+## 47.28 Quick-reference table
+
+| Task | Command | Notes |
+|---|---|---|
+| List VMs / containers | `qm list` / `pct list` | Per node |
+| Show guest config | `qm config 100` / `pct config 201` | Read-only |
+| Start / clean shutdown | `qm start 100` / `qm shutdown 100` | `pct` equivalents |
+| Hard stop | `qm stop 100` | Last resort |
+| Shell in a container | `pct enter 202` | Root inside CT |
+| Snapshot / roll back | `qm snapshot 100 pre-upgrade` / `qm rollback 100 pre-upgrade` | Rollback destructive |
+| Clone from template | `qm clone 9000 110 --name vm-docker01 --full 1` | |
+| Grow a disk | `qm disk resize 110 scsi0 +16G` | Grow only |
+| Delete a guest | `qm destroy 190 --purge 1` | **Destructive** |
+| Storage status | `pvesm status` | Usage per storage |
+| List backups | `pvesm list nas-nfs --content backup` | |
+| One-off backup | `vzdump 201 --storage nas-nfs --mode snapshot --compress zstd` | |
+| Restore VM | `qmrestore <archive> 9110 --storage local-lvm --unique 1` | Test ID |
+| Restore CT | `pct restore 9201 <archive> --storage local-lvm` | Test ID |
+| Live-migrate VM | `qm migrate 100 pve02 --online --with-local-disks` | Cluster |
+| Migrate CT | `pct migrate 200 pve02 --restart` | Brief outage |
+| Cluster health | `pvecm status` | Quorate: Yes |
+| HA status | `ha-manager status` | |
+| Versions | `pveversion -v` | For support |
+| API query | `pvesh get /cluster/resources --type vm` | |
+| Add user / grant role | `pveum user add` / `pveum acl modify` | Least privilege |
+| Container templates | `pveam update` / `pveam download local <tpl>` | |
+| Service status | `systemctl status pveproxy` | |
+| Recent errors | `journalctl -b -p err` | |
+| Disks | `lsblk -o NAME,SIZE,MODEL,SERIAL` | Before any wipe |
+| Free space | `df -h` / `du -sh <dir>` | Not for thin pools |
+| Thin pool usage | `lvs pve/data` | Data% / Meta% |
+| LVM groups / disks | `vgs` / `pvs` | |
+| ZFS health | `zpool status -x` | |
+| ZFS datasets | `zfs list -r tank` | |
+| Copy files | `rsync -aHAX --numeric-ids <src>/ <dst>/` | `--delete` destructive |
+| Remote shell | `ssh root@192.168.10.10` | Via LAN/VPN only |
+| Addresses / routes | `ip -br addr` / `ip route` | Non-persistent changes |
+| Listening ports | `ss -tlnp` | |
+| Disk health | `smartctl -a /dev/sda` | |
+
+Table 47.1 — Quick reference for everyday HT Lab administration
+
+## 47.29 Chapter summary
+
+The Proxmox VE command-line tools follow a consistent pattern. `qm` and `pct` act on guests by ID, `pvesm` on storages, `vzdump`, `qmrestore` and `pct restore` on backups, `pvecm` and `ha-manager` on the cluster, and `pveum` on users and permissions. `pvesh` reaches anything else through the API. Around them sit standard Linux tools for disks (`lsblk`, `smartctl`, `zpool`, `zfs`, `lvs`, `vgs`, `pvs`), space (`df`, `du`), networking (`ip`, `ss`, `ssh`), files (`rsync`) and services (`systemctl`, `journalctl`). Run locally as root, the Proxmox VE tools bypass the permission system, so the check-first habit matters even more on the command line than in the web interface. Keep Table 47.1 and the companion cheat sheet beside you, and check `man <command>` whenever an option behaves differently on your version.
+
+## 47.30 Review questions
+
+1. What is the difference between `qm shutdown 100` and `qm stop 100`, and when should you use each?
+2. Why does `df -h` not tell you how full `local-lvm` is, and which command does?
+3. What does `--purge 1` add to `qm destroy` or `pct destroy`?
+4. Which `vzdump` option deletes old backups according to a retention policy, and how can you preview what `pvesm prune-backups` would remove?
+5. Why should you restore a backup with `--unique 1`, or to a 9100+ ID on `vmbr1`, when testing?
+6. What risk does `pvecm expected 1` introduce?
+7. You run `pvesh` as root on `pve01`. Which permissions apply, and how is that different from calling the API as `htadmin@pve`?
+8. What two precautions should you take before running `rsync --delete`?
+9. Why should ZFS commands use `/dev/disk/by-id/` paths instead of `/dev/sdX`?
+10. Which `smartctl` attributes suggest that an HDD should be replaced soon?

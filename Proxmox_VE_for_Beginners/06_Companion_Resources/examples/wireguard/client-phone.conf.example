@@ -1,0 +1,27 @@
+# =====================================================================
+# HT Lab - WireGuard client configuration: phone (10.10.10.3)
+# Book: Proxmox VE for Beginners, Chapter 23
+# Import on Android/iOS by QR code, generated on ct-wg01 with:
+#   qrencode -t ansiutf8 < /etc/wireguard/clients/phone.conf
+# WARNING: the QR code contains the private key - show it privately and
+# delete phone.conf and phone.key from ct-wg01 afterwards.
+# =====================================================================
+
+[Interface]
+# The phone's own private key (clients/phone.key).
+PrivateKey = <PHONE-PRIVATE-KEY>
+# The phone's VPN address (single address).
+Address = 10.10.10.3/32
+# Use the HT Lab router for DNS while the tunnel is active.
+DNS = 192.168.10.1
+
+[Peer]
+# ct-wg01's PUBLIC key.
+PublicKey = <SERVER-PUBLIC-KEY>
+# PresharedKey = <PHONE-PRESHARED-KEY>
+# Router public address (or DDNS name) and forwarded UDP port.
+Endpoint = 203.0.113.10:51820
+# Split tunnel: VPN subnet + HT Lab LAN only.
+AllowedIPs = 10.10.10.0/24, 192.168.10.0/24
+# Mobile networks drop idle UDP mappings quickly; keep them alive.
+PersistentKeepalive = 25

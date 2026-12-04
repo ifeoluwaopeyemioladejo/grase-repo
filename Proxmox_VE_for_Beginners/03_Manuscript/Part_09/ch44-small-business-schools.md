@@ -295,6 +295,10 @@ Pick one of the three fictional organisations (or a real organisation you know, 
 4. Write a one-page backup policy using HT Lab's schedule as a model.
 5. In HT Lab, create a resource pool `pool-dev`, add `ct-debian01` (200), create a test user `devtest@pve` (set a password with `pveum passwd devtest@pve`) and grant it `PVEVMUser` on `/pool/pool-dev`, as in Section 44.6. Log in as that user in a private browser window and confirm it sees only that container (Figure 44.4). Remove the test user afterwards with `pveum user delete devtest@pve`.
 
+::: warning
+**Deleting users and permissions.** `pveum user delete` removes the account and its permission entries immediately. *Check first:* run `pveum user list` and confirm you are deleting `devtest@pve`, not `htadmin@pve`. *Recovery:* recreate the user and re-add its permissions; keep `root@pam` available so you can never lock yourself out.
+:::
+
 ::: {.screenshot id="fig-44-04"}
 **Figure 44.4 —** Resource tree as seen by devtest@pve: only CT 200 visible.
 *Capture:* Private browser window logged in as devtest@pve, Server View showing only ct-debian01.

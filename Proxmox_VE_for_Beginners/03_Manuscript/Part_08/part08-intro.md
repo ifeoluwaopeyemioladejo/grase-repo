@@ -10,7 +10,7 @@ The five chapters in this part are:
 - **Chapter 37 — Monitoring and Troubleshooting.** The built-in graphs, logs and task history, disk health monitoring with SMART, the handful of Linux commands that answer most questions, external metric servers, and a repeatable method for working through any fault.
 - **Chapter 38 — Securing Your Proxmox Environment.** Accounts and authentication realms, role-based access control, two-factor authentication, SSH and API token hygiene, network isolation, certificates for an internal host name, protecting backups, and a production security checklist.
 - **Chapter 39 — Updates, Upgrades and Routine Maintenance.** A safe update routine, kernel updates and reboots, major version upgrades, configuration backups, maintenance windows, and a calendar of daily, weekly, monthly and quarterly tasks.
-- **Chapter 40 — Common Proxmox Problems and Solutions.** Twenty-two problems that beginners meet again and again, each with symptoms, likely causes, diagnostic commands, a safe fix and a way to confirm the fix worked.
+- **Chapter 40 — Common Proxmox Problems and Solutions.** Nineteen problems that beginners meet again and again, each with symptoms, likely causes, diagnostic commands, a safe fix and a way to confirm the fix worked.
 
 None of these chapters adds a new service to HT Lab. Instead, they make every existing service more dependable. You will finish this part with a host that is sized deliberately, watched continuously, locked down sensibly and maintained on a schedule — and with a companion maintenance checklist, a security audit checklist and a read-only health-check script that you can keep using long after you finish the book.
 

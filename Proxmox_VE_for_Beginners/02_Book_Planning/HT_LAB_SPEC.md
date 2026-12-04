@@ -105,3 +105,11 @@ Bridges: `vmbr0` (VLAN-aware, on eno1, management IP 192.168.10.10/24), `vmbr1` 
 ## 8. Migration scenario (Ch 33–34)
 
 Old host **pve-old** (192.168.10.9, Proxmox VE 8.4) → new host **pve01**. Migrate ct-files01 (201) and its 1.2 TB bind-mounted data at `/mnt/data/shared` on the old host to `/tank/shared` on pve01 using rsync over SSH. Unprivileged container ID mapping offset 100000.
+
+## 9. Additional names introduced in later chapters (optional exercises)
+
+- Nested cluster lab (Ch 41–42): VMs 141 `pve01-nested`, 142 `pve02-nested`, 143 `pve03-nested` on `vmbr1`, addresses 10.99.0.10/.11/.13.
+- Example clone/test VMs: 120 `vm-test120`, 121 (temporary, deleted after the exercise).
+- RBAC example (Ch 38/44): resource pool `pool-dev`, user `devtest@pve`.
+- Ceph example networks (Ch 43): public 10.1.0.0/24, cluster 10.2.0.0/24 (dedicated links; not part of the basic lab).
+- Temporary LVM-thin practice storage `thin-test` (Ch 10, removed afterwards).

@@ -192,7 +192,7 @@ Proxmox VE refers to every place it can store data by a **storage ID**. Each sto
 Table 4.6 — HT Lab storage plan
 
 ::: note
-**Disks for `data-hdd` and `tank`.** The reference `pve01` has two 2 TB hard disks. Chapter 10 uses a second disk to demonstrate ext4 directory storage (`data-hdd`), and Chapter 11 builds the ZFS mirror `tank` from two disks. If you have only two HDDs, decide now whether you will add a third disk for `data-hdd` or practise on one HDD first and later wipe it for the ZFS mirror. Reusing a disk erases everything on it, so never place your only copy of any data on `data-hdd` if you plan to reuse it.
+**Disks for `data-hdd` and `tank`.** The reference `pve01` has two 2 TB hard disks for the ZFS mirror `tank` (Chapter 11). Chapter 10 creates `data-hdd` on a further disk (a spare 1 TB HDD in the book's examples). If you have only two HDDs, decide now whether you will add a third disk or follow Chapter 10's two-disk route, which uses one HDD for `data-hdd` temporarily and removes it before `tank` is built. Reusing a disk erases everything on it, so never place your only copy of any data on a disk you plan to reuse.
 :::
 
 **Capacity check.** Add up the guest disks from Tables 4.4 and 4.5:
@@ -252,8 +252,8 @@ Now compare the totals with the host:
 
 - Guests: 20 GB.
 - Proxmox VE host: allow about 2 GB.
-- ZFS cache for `tank`: plan around 3 GB (with the default limit of about 10 per cent of memory on new installations; see Chapter 11).
-- **Planned total: about 25 GB**, leaving roughly 7 GB (about 22 per cent) of headroom.
+- ZFS cache for `tank`: plan 4 GB (Chapter 11 sets the ZFS cache limit on `pve01` to 4 GiB).
+- **Planned total: about 26 GB**, leaving roughly 6 GB (about 19 per cent) of headroom.
 
 That headroom matters: it covers backups, updates, short peaks and the next guest you decide to add.
 
@@ -356,5 +356,5 @@ With your own version of these worksheets complete, you are ready to prepare for
 6. Which ports does the HT Lab router forward, and to which guests? Which port is never forwarded?
 7. Explain the 3-2-1 backup principle and how HT Lab applies it.
 8. Why does the PostgreSQL dump in `ct-db01` run before the nightly guest backup?
-9. Using Table 4.8, calculate the memory headroom on a 32 GB host after allowing 2 GB for the host and 3 GB for the ZFS cache.
+9. Using Table 4.8, calculate the memory headroom on a 32 GB host after allowing 2 GB for the host and 4 GB for the ZFS cache.
 10. Why should planning spreadsheets never contain passwords?

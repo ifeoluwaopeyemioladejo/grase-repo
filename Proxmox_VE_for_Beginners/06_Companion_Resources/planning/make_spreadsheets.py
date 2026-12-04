@@ -149,7 +149,7 @@ def server_planning():
         ("Host logical CPUs (threads)", 12),
         ("Host RAM (GB)", 32),
         ("Host reserve RAM (GB)", 2),
-        ("ZFS ARC allowance (GB)", 3),
+        ("ZFS ARC allowance (GB)", 4),
     ]
     for i, (k, v) in enumerate(params, start=5):
         ws.cell(row=i, column=1, value=k).border = BOX
@@ -459,9 +459,11 @@ def storage_planning():
     r = rows(ws, r, [
         ("pve01", "nvme0n1", "NVMe SSD", 500, "n/a",
          "Check TBW; consumer OK for lab", "Proxmox VE, local, local-lvm"),
-        ("pve01", "sda", "SATA HDD", 2000, "CMR", "n/a",
-         "ZFS mirror tank (also data-hdd demo in Ch 10)"),
-        ("pve01", "sdb", "SATA HDD", 2000, "CMR", "n/a", "ZFS mirror tank"),
+        ("pve01", "sda", "SATA HDD", 2000, "CMR", "n/a", "ZFS mirror tank"),
+        ("pve01", "sdb", "SATA HDD", 2000, "CMR", "n/a",
+         "ZFS mirror tank (LVM-thin practice first in Ch 10)"),
+        ("pve01", "sdc", "SATA HDD", 1000, "Either (not for ZFS if SMR)",
+         "n/a", "data-hdd ext4 directory (Ch 10)"),
     ])
     r = section(ws, r, "Your disks")
     blank(ws, r, len(cols), 10)
@@ -480,8 +482,8 @@ def storage_planning():
          None, None, "6"),
         ("local-lvm", "LVM-thin pve/data", "VM disks, CT volumes", 380,
          244, "6"),
-        ("data-hdd", "Directory /mnt/data-hdd (ext4)", "Backups, ISO", None,
-         None, "10"),
+        ("data-hdd", "Directory /mnt/data-hdd (ext4, 1 TB sdc)",
+         "Backups, ISO", 900, None, "10"),
         ("tank-zfs", "ZFS pool tank (mirror 2 x 2 TB)",
          "VM disks, CT volumes", 1800, None, "11"),
         ("nas-nfs", "NFS nas01:/srv/nfs/proxmox", "Backups, ISO", None, None,

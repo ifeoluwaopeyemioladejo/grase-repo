@@ -1,0 +1,78 @@
+# =====================================================================
+# HT Lab — Traefik v3 STATIC configuration (/etc/traefik/traefik.yml)
+# Book: Proxmox VE for Beginners, Chapter 27
+# Changes here require: docker compose restart traefik
+# =====================================================================
+
+global:
+  # Do not phone home
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+log:
+  # DEBUG while troubleshooting, INFO normally
+  level: INFO
+
+accessLog:
+  # Written to ./logs on the host via the bind mount
+  filePath: /var/log/traefik/access.log
+
+api:
+  # Dashboard off. If enabled, protect it with lan-vpn-only AND
+  # authentication; never expose it publicly.
+  dashboard: false
+
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      # Redirect every HTTP request to HTTPS
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+    http:
+      # Default certificate resolver for all HTTPS routers
+      tls:
+        certResolver: le
+      # Applied to every HTTPS router (defined in dynamic/)
+      middlewares:
+        - security-headers@file
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    # Only containers labelled traefik.enable=true are routed
+    exposedByDefault: false
+    # Reach backends over the shared "proxy" network
+    network: proxy
+  file:
+    # Middlewares and non-Docker routes
+    directory: /etc/traefik/dynamic
+    # Reload automatically when files change
+    watch: true
+
+certificatesResolvers:
+  # HTTP-01 challenge (needs TCP 80 forwarded to 192.168.10.110)
+  le:
+    acme:
+      # Use a monitored address; Let's Encrypt may send notices
+      email: alerts@example.com
+      storage: /letsencrypt/acme.json
+      # STAGING while testing. Remove this line for production and
+      # clear acme.json (see Section 27.12.1).
+      caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+      httpChallenge:
+        entryPoint: web
+
+  # Optional DNS-01 challenge (wildcards, no inbound port needed).
+  # Uncomment, set provider code and supply the token via .env.
+  # le-dns:
+  #   acme:
+  #     email: alerts@example.com
+  #     storage: /letsencrypt/acme.json
+  #     caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+  #     dnsChallenge:
+  #       provider: <DNS_PROVIDER_CODE>

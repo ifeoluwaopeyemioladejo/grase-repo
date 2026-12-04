@@ -1,0 +1,101 @@
+# =====================================================================
+# HT Lab — Samba configuration for ct-files01 (CT 201, 192.168.10.201)
+# Book: Proxmox VE for Beginners, Chapter 24
+# Install as /etc/samba/smb.conf, then run `testparm` and
+# `systemctl restart smbd`. All names and addresses are fictional
+# HT Lab values; adapt them to your own network.
+# =====================================================================
+
+[global]
+   # Workgroup name; only cosmetic for a standalone server
+   workgroup = WORKGROUP
+   # Description shown to clients
+   server string = HT Lab file server (ct-files01)
+   # Own user database; not a member of an Active Directory domain
+   server role = standalone server
+
+   # --- Protocol security -------------------------------------------
+   # Refuse SMB1 and the earliest SMB2 dialect. Raise to SMB3 if all
+   # clients are Windows 10/11, current macOS or current Linux.
+   server min protocol = SMB2_10
+   # No legacy NetBIOS name service; clients connect by IP or DNS name
+   disable netbios = yes
+   # Listen only on the modern SMB port (TCP 445)
+   smb ports = 445
+
+   # --- Network access control --------------------------------------
+   # Loopback, HT Lab LAN and the WireGuard VPN subnet only
+   hosts allow = 127.0.0.1 192.168.10.0/24 10.10.10.0/24
+   # Everything else is refused
+   hosts deny = 0.0.0.0/0
+
+   # --- Authentication ----------------------------------------------
+   # Users authenticate with their own Samba password (smbpasswd -a)
+   security = user
+   # Local password database (/var/lib/samba/private/passdb.tdb)
+   passdb backend = tdbsam
+   # Never turn failed logons into anonymous guest access
+   map to guest = never
+
+   # --- No printing in this container -------------------------------
+   load printers = no
+   printing = bsd
+   printcap name = /dev/null
+   disable spoolss = yes
+
+   # --- Logging -----------------------------------------------------
+   # One log per client machine name (%m)
+   log file = /var/log/samba/log.%m
+   # Rotate logs at about 1000 KB
+   max log size = 1000
+   logging = file
+
+# ---------------------------------------------------------------------
+# General working area for everyone in Linux group htstaff.
+# Directory: chown root:htstaff, chmod 2770 (setgid).
+# ---------------------------------------------------------------------
+[shared]
+   comment = HT Lab shared files
+   # mp0 mount point inside the container (Chapter 18)
+   path = /srv/samba/shared
+   # Only members of group htstaff may connect (@ = Linux group)
+   valid users = @htstaff
+   # Writing allowed (Linux permissions still apply)
+   read only = no
+   # New files/dirs belong to htstaff regardless of creator
+   force group = htstaff
+   # New files: rw for owner and group, nothing for others
+   create mask = 0660
+   # New directories: rwx owner+group, setgid kept for inheritance
+   directory mask = 2770
+   # Hide folders the user cannot open (e.g. finance for non-members)
+   hide unreadable = yes
+
+# ---------------------------------------------------------------------
+# Restricted finance area, inside the shared tree so it is on mp0.
+# Directory: chown root:htfinance, chmod 2770 (setgid).
+# ---------------------------------------------------------------------
+[finance]
+   comment = Finance (restricted)
+   path = /srv/samba/shared/finance
+   valid users = @htfinance
+   read only = no
+   force group = htfinance
+   create mask = 0660
+   directory mask = 2770
+
+# ---------------------------------------------------------------------
+# Read-only documents for all staff; only htadmin may write.
+# Directory: chown htadmin:htstaff, chmod 2775.
+# ---------------------------------------------------------------------
+[public]
+   comment = Read-only documents
+   path = /srv/samba/public
+   valid users = @htstaff htadmin
+   # Read-only for everyone ...
+   read only = yes
+   # ... except the users listed here
+   write list = htadmin
+   force group = htstaff
+   create mask = 0664
+   directory mask = 2775

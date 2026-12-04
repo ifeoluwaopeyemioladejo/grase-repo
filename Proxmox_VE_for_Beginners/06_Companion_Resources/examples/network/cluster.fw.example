@@ -1,0 +1,89 @@
+# =====================================================================
+# HT Lab - Proxmox VE datacenter firewall: /etc/pve/firewall/cluster.fw
+# Book: Proxmox VE for Beginners, Chapter 22 (VPN entries: Chapter 23)
+#
+# Prefer creating these objects in the GUI (Datacenter -> Firewall).
+# If you edit the file directly, back up /etc/pve/firewall first and
+# check the result with:  pve-firewall compile | less
+#
+# Lock-out recovery from the physical console:
+#   set "enable: 0" below (firewall off within seconds), or, with the
+#   legacy backend, run "pve-firewall stop" (removes ALL rules - the host
+#   is unprotected until you start it again).
+#
+# Comments: the Proxmox parser accepts "# comment" after an entry, and
+# GUI-created comments appear that way. Whole-line comments like these
+# are for this example; the GUI may not preserve them if it rewrites the
+# file. Fictional HT Lab values only.
+# =====================================================================
+
+[OPTIONS]
+# Master switch for the whole datacenter firewall (0 = off, default)
+enable: 1
+# Unmatched inbound traffic to hosts is dropped
+policy_in: DROP
+# Hosts may initiate any outbound connection
+policy_out: ACCEPT
+
+[ALIASES]
+lan_net 192.168.10.0/24 # HT Lab management LAN
+vpn_net 10.10.10.0/24 # WireGuard clients via ct-wg01 (Ch 23)
+router 192.168.10.1 # Router / default gateway
+
+# "management" is a reserved IP set name: its members may reach the
+# built-in management services (8006 GUI, 22 SSH, 5900-5999 VNC,
+# 3128 SPICE) even with policy_in DROP.
+[IPSET management] # Hosts allowed to manage Proxmox
+192.168.10.0/24
+10.10.10.0/24 # WireGuard clients (added in Ch 23)
+
+# Rules for host (node) traffic on every node. Explicit allows for
+# management - they duplicate the built-in rules on purpose so access
+# never depends on a single mechanism.
+[RULES]
+IN ACCEPT -source +management -p tcp -dport 8006 -log nolog # GUI
+IN SSH(ACCEPT) -source +management -log nolog # SSH admin
+IN Ping(ACCEPT) -source +management -log nolog # ICMP echo
+
+# Security groups - referenced from guest files as "GROUP <name>"
+[group admin] # SSH and ping from management hosts
+IN SSH(ACCEPT) -source +management -log nolog
+IN Ping(ACCEPT) -source +management -log nolog
+
+[group fileserver] # SMB for ct-files01 (201)
+IN SMB(ACCEPT) -source lan_net -log nolog
+IN SMB(ACCEPT) -source vpn_net -log nolog
+
+[group webserver] # HTTP/HTTPS for vm-docker01 (110)
+IN HTTP(ACCEPT) -log nolog
+IN HTTPS(ACCEPT) -log nolog
+
+# ---------------------------------------------------------------------
+# Matching guest files (examples):
+#
+# /etc/pve/firewall/201.fw  (ct-files01)
+#   [OPTIONS]
+#   enable: 1
+#   policy_in: DROP
+#   [RULES]
+#   GROUP admin
+#   GROUP fileserver
+#
+# /etc/pve/firewall/202.fw  (ct-db01)
+#   [OPTIONS]
+#   enable: 1
+#   [RULES]
+#   GROUP admin
+#   IN ACCEPT -source 192.168.10.110 -p tcp -dport 5432 -log nolog
+#
+# /etc/pve/firewall/203.fw  (ct-wg01)
+#   [OPTIONS]
+#   enable: 1
+#   policy_in: DROP
+#   [RULES]
+#   GROUP admin
+#   IN ACCEPT -p udp -dport 51820 -log nolog # WireGuard
+#
+# Remember: guest rules apply only if the guest firewall is enabled AND
+# the guest NIC has firewall=1.
+# ---------------------------------------------------------------------

@@ -1,0 +1,54 @@
+# =====================================================================
+# HT Lab — Traefik v3 reverse proxy (vm-docker01, /opt/stacks/traefik)
+# Book: Proxmox VE for Beginners, Chapter 27
+# Before first start:
+#   docker network create proxy
+#   mkdir -p dynamic letsencrypt logs
+#   touch letsencrypt/acme.json && chmod 600 letsencrypt/acme.json
+#   cp ../.env.example .env && chmod 600 .env   (only if using DNS-01)
+# NEVER add a route to Proxmox VE (8006) or PBS (8007).
+# =====================================================================
+
+services:
+  traefik:
+    # Pin a v3 minor series; check Traefik release notes before
+    # moving to a newer one.
+    image: traefik:v3.6
+    container_name: traefik
+    restart: unless-stopped
+
+    # Processes in the container cannot gain extra privileges
+    security_opt:
+      - no-new-privileges:true
+
+    # The ONLY published ports on vm-docker01
+    ports:
+      - "80:80"     # HTTP: ACME HTTP-01 challenge + redirect to HTTPS
+      - "443:443"   # HTTPS: all real traffic
+
+    volumes:
+      # Docker provider reads container labels. ":ro" protects the
+      # socket file only; the API is still fully usable. For more
+      # protection use a socket proxy (see Section 27.8).
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Static configuration
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      # Dynamic configuration (middlewares, file-based routes)
+      - ./dynamic:/etc/traefik/dynamic:ro
+      # Certificates and private keys (acme.json, mode 600) - back up!
+      - ./letsencrypt:/letsencrypt
+      # Access log
+      - ./logs:/var/log/traefik
+
+    environment:
+      TZ: Europe/London
+      # DNS-01 only: your provider's token variable, value from .env.
+      # Variable names are provider-specific; see Traefik/lego docs.
+      # <PROVIDER_TOKEN_VARIABLE>: ${DNS_API_TOKEN}
+
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,62 @@
+# =====================================================================
+# HT Lab — static website stack (vm-docker01, /opt/stacks/website)
+# Book: Proxmox VE for Beginners, Chapters 26 and 27
+# Expects in the same directory:
+#   html/               website files (index.html, style.css, 404.html)
+#   nginx/default.conf  nginx server block (see Section 26.5)
+# Requires the external Docker network "proxy" (docker network create
+# proxy) and the Traefik stack from Chapter 27.
+# =====================================================================
+
+services:
+  web:
+    # Pin to an exact version from Docker Hub once tested,
+    # e.g. nginx:<VERSION>-alpine, and update deliberately.
+    image: nginx:stable-alpine
+    # Fixed, readable container name (also used by Uptime Kuma's
+    # internal monitor http://website/healthz)
+    container_name: website
+    # Start with Docker unless stopped on purpose
+    restart: unless-stopped
+
+    # Chapter 26 internal testing only. Remove once Traefik routes the
+    # site; published ports bypass firewalls inside the VM.
+    # ports:
+    #   - "8080:80"
+
+    volumes:
+      # Website content, read-only inside the container
+      - ./html:/usr/share/nginx/html:ro
+      # nginx configuration, read-only
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+    environment:
+      TZ: Europe/London
+
+    # Docker marks the container unhealthy after 3 failed checks
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+    # Traefik reaches the container over this network
+    networks:
+      - proxy
+
+    labels:
+      # Opt in (Traefik uses exposedByDefault: false)
+      - "traefik.enable=true"
+      # Match requests for the public host name (note the backticks)
+      - "traefik.http.routers.www.rule=Host(`www.example.com`)"
+      # HTTPS entrypoint only; port 80 is redirected by Traefik
+      - "traefik.http.routers.www.entrypoints=websecure"
+      # Obtain a Let's Encrypt certificate via resolver "le"
+      - "traefik.http.routers.www.tls.certresolver=le"
+      # Container port nginx listens on
+      - "traefik.http.services.www.loadbalancer.server.port=80"
+
+networks:
+  proxy:
+    # Created once by hand; shared by all proxied stacks
+    external: true

@@ -1,0 +1,44 @@
+# =====================================================================
+# HT Lab — Uptime Kuma monitoring (vm-docker01, /opt/stacks/uptime-kuma)
+# Book: Proxmox VE for Beginners, Chapter 29
+# Reached only via Traefik at https://status.example.com, restricted
+# to LAN and VPN by the lan-vpn-only middleware.
+# Create the admin account IMMEDIATELY after first start.
+# =====================================================================
+
+services:
+  uptime-kuma:
+    # Major version 2 series; read release notes before upgrading
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+
+    volumes:
+      # Monitors, history and settings - include in backups
+      - uptime-kuma-data:/app/data
+
+    environment:
+      TZ: Europe/London
+
+    # No "ports:" section: the web UI (3001) is reachable only via
+    # Traefik on the proxy network.
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.status.rule=Host(`status.example.com`)"
+      - "traefik.http.routers.status.entrypoints=websecure"
+      - "traefik.http.routers.status.tls.certresolver=le"
+      # LAN/VPN only (defined in traefik/dynamic/middlewares.yml)
+      - "traefik.http.routers.status.middlewares=lan-vpn-only@file"
+      # Uptime Kuma listens on port 3001 inside the container
+      - "traefik.http.services.status.loadbalancer.server.port=3001"
+
+volumes:
+  # Docker-managed volume (appears as uptime-kuma_uptime-kuma-data)
+  uptime-kuma-data:
+
+networks:
+  proxy:
+    external: true

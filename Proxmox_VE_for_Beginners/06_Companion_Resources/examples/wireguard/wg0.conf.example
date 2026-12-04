@@ -1,0 +1,49 @@
+# =====================================================================
+# HT Lab - WireGuard server configuration for ct-wg01 (CT 203)
+# Book: Proxmox VE for Beginners, Chapter 23
+# Install as: /etc/wireguard/wg0.conf   (permissions 600, owner root)
+# Start with: systemctl enable --now wg-quick@wg0
+#
+# All addresses are fictional HT Lab values. Replace every <PLACEHOLDER>
+# with the contents of the matching key file. Never publish real keys.
+# =====================================================================
+
+[Interface]
+# VPN-side address of ct-wg01. /24 tells the kernel that the whole
+# 10.10.10.0/24 VPN subnet is reachable through wg0.
+Address = 10.10.10.1/24
+
+# UDP port WireGuard listens on. The router forwards
+# 203.0.113.10:51820/UDP -> 192.168.10.203:51820/UDP to this port.
+ListenPort = 51820
+
+# Server private key: paste the contents of /etc/wireguard/server.key.
+# It never leaves this container.
+PrivateKey = <SERVER-PRIVATE-KEY>
+
+# Optional: lower the tunnel MTU if clients on PPPoE or mobile links see
+# stalled web pages (default is 1420). Uncomment to use.
+# MTU = 1380
+
+# NAT and filtering are handled by /etc/nftables.conf (Chapter 23,
+# Section 23.8), not by PostUp/PostDown lines, so the rules survive
+# independently of the tunnel.
+
+[Peer]
+# Admin laptop (client-laptop.conf.example)
+# Paste the contents of clients/laptop.pub - the PUBLIC key.
+PublicKey = <LAPTOP-PUBLIC-KEY>
+# Optional extra symmetric key (generate with: wg genpsk)
+# PresharedKey = <LAPTOP-PRESHARED-KEY>
+# Exactly one address per peer (/32). Packets from this key with any
+# other source address are dropped.
+AllowedIPs = 10.10.10.2/32
+
+[Peer]
+# Phone (client-phone.conf.example)
+PublicKey = <PHONE-PUBLIC-KEY>
+# PresharedKey = <PHONE-PRESHARED-KEY>
+AllowedIPs = 10.10.10.3/32
+
+# To revoke a device: delete its [Peer] block, then run
+#   systemctl restart wg-quick@wg0

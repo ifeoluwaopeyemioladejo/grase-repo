@@ -100,6 +100,11 @@ qm set 101 --cpulimit 3
 qm config 101 | grep -E 'cores|sockets|cpulimit|cpuunits'
 ```
 
+::: {.screenshot id="fig-36-02"}
+**Figure 36.2 —** Processors dialog for vm-win11 with Advanced ticked, showing Type, CPU units and CPU limit.
+*Capture:* vm-win11 (101) → Hardware → Processors → Edit, Advanced checkbox ticked, CPU limit 3 entered. Cancel without saving if not doing the exercise.
+:::
+
 ::: note
 CPU units only matter when there is contention. Raising `cpuunits` on `ct-db01` (202) protects database response times when the Windows VM starts a large update, but makes no difference on a quiet evening.
 :::
@@ -292,8 +297,8 @@ The `avg10`, `avg60` and `avg300` figures are percentages of time stalled over t
 Pressure graphs were added in Proxmox VE 9. History for them begins when a node starts running 9.x, so a host upgraded from 8.x will show empty pressure graphs for earlier dates. Proxmox staff have noted that IO pressure for a guest can occasionally be over-reported due to a QEMU accounting issue fixed in later packages; keep your host updated before drawing conclusions from unusual IO pressure readings.
 :::
 
-::: {.screenshot id="fig-36-02"}
-**Figure 36.2 —** Node Summary for pve01 showing CPU usage and CPU pressure graphs.
+::: {.screenshot id="fig-36-03"}
+**Figure 36.3 —** Node Summary for pve01 showing CPU usage and CPU pressure graphs.
 *Capture:* Datacenter → pve01 → Summary, timeframe "Day (average)", scrolled so the CPU usage and the pressure graphs are visible. No sensitive data.
 :::
 
@@ -305,8 +310,8 @@ On the host, signs of memory shortage are rising swap usage, KSM sharing becomin
 
 The node Summary shows **IO delay**, the percentage of CPU time spent waiting for storage. Brief spikes during backups are normal. A sustained IO delay of more than a few percent while guests are in normal use means the storage cannot keep up — very often an HDD pool hosting VM disks. The IO pressure graph gives a direct view of the same problem.
 
-::: {.screenshot id="fig-36-03"}
-**Figure 36.3 —** pve01 Summary during the nightly backup window showing an IO delay spike.
+::: {.screenshot id="fig-36-04"}
+**Figure 36.4 —** pve01 Summary during the nightly backup window showing an IO delay spike.
 *Capture:* Datacenter → pve01 → Summary, timeframe "Day (maximum)", around 01:00 when the PBS backup job runs. Highlight the IO delay graph.
 :::
 
@@ -325,8 +330,8 @@ You will now compare what HT Lab has allocated with what `pve01` physically has.
 3. For each guest, open **Summary** and change the timeframe selector (top right) to **Week (maximum)**. Record peak CPU and memory usage.
 4. Return to the node Summary, switch to **Week (maximum)**, and note peak CPU usage, IO delay, memory usage and the pressure graphs.
 
-::: {.screenshot id="fig-36-04"}
-**Figure 36.4 —** Datacenter search view listing HT Lab guests with CPU and memory columns.
+::: {.screenshot id="fig-36-05"}
+**Figure 36.5 —** Datacenter search view listing HT Lab guests with CPU and memory columns.
 *Capture:* Datacenter → Search, all seven guests (100, 101, 110, 200–203) visible, sorted by memory. Template 9000 may appear; that is expected.
 :::
 

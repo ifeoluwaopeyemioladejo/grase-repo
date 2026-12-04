@@ -147,6 +147,11 @@ Rebooting `pve01` stops every guest. Plan it:
 4. **Make sure VMs shut down cleanly.** VMs with the QEMU guest agent installed and enabled shut down gracefully; Windows VMs without it may need longer timeouts.
 5. **Tell your users**, even if "users" means your family.
 
+::: {.screenshot id="fig-39-03"}
+**Figure 39.3 —** Start/Shutdown order dialog for ct-db01 with order 2 and a start-up delay.
+*Capture:* ct-db01 (202) → Options → Start/Shutdown order → Edit, order 2, Startup delay 30 seconds.
+:::
+
 Then reboot from **pve01 → Reboot** in the web interface, or:
 
 ```bash
@@ -291,8 +296,8 @@ Table 39.2 brings together the routine tasks from Chapters 30–39. The companio
 
 Table 39.2 — HT Lab maintenance schedule
 
-::: {.screenshot id="fig-39-03"}
-**Figure 39.3 —** Datacenter → Backup job list showing the 01:00 PBS job and 03:00 NFS job with next run times.
+::: {.screenshot id="fig-39-04"}
+**Figure 39.4 —** Datacenter → Backup job list showing the 01:00 PBS job and 03:00 NFS job with next run times.
 *Capture:* Datacenter → Backup, both HT Lab jobs visible. Used here to show the maintenance window is clear of backup times.
 :::
 
