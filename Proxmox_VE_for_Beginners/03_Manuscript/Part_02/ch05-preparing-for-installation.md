@@ -17,7 +17,7 @@ By the end of this chapter you will be able to:
 
 **Prerequisites**
 
-- Chapter 3 — you have chosen the hardware for pve01 (the reference machine has a 6–8 core CPU, 32 GB RAM, a 500 GB NVMe drive and two 2 TB SATA hard disks).
+- Chapter 3 — you have chosen the hardware for pve01 (the reference machine has a 6–8 core CPU, 32 GB RAM, a 500 GB NVMe drive, two 2 TB SATA hard disks and a spare 1 TB disk).
 - Chapter 4 — you have the HT Lab address plan: network `192.168.10.0/24`, router and gateway `192.168.10.1`, DHCP pool `192.168.10.150`–`192.168.10.199`.
 - An administrator workstation (`admin-pc`) with internet access, and a USB flash drive of at least 8 GB that contains nothing you want to keep.
 - A monitor and keyboard you can connect to pve01 for the installation.
@@ -293,13 +293,14 @@ The Proxmox VE installer **removes all existing data on the disks you select** a
 
 ### 5.7.1 Decide the target disk
 
-In HT Lab, the operating system and the `local` and `local-lvm` storage live on the **500 GB NVMe** drive. The two 2 TB hard disks are reserved for Part 3 (Chapters 10 and 11). Write down the distinguishing details of each disk — model, size and type — so that you can recognise them on the installer's disk list:
+In HT Lab, the operating system and the `local` and `local-lvm` storage live on the **500 GB NVMe** drive. The hard disks (two 2 TB and the spare 1 TB) are reserved for Part 3 (Chapters 10 and 11). Write down the distinguishing details of each disk — model, size and type — so that you can recognise them on the installer's disk list:
 
 | Disk | Size | Use in HT Lab |
 |---|---|---|
 | NVMe SSD | 500 GB | Proxmox VE OS, `local`, `local-lvm` |
 | SATA HDD 1 | 2 TB | Part 3 storage (keep untouched) |
 | SATA HDD 2 | 2 TB | Part 3 storage (keep untouched) |
+| SATA HDD 3 (spare) | 1 TB | Part 3 `data-hdd` (keep untouched) |
 
 Table 5.3 — pve01 disk plan
 
@@ -400,7 +401,7 @@ Table 5.5 — Preparation troubleshooting
 2. Verify the checksum using the method for your workstation's operating system. Take a screenshot of the matching result for your lab notes.
 3. Write the ISO to a USB stick with Etcher or Rufus (DD mode). Label the stick.
 4. Enter pve01's firmware setup. Enable UEFI-only boot, VT-x/AMD-V, VT-d/AMD-Vi and AHCI. Record the original values first in case you need to revert them.
-5. Unplug the two hard disks (or note their models and sizes) so only the NVMe drive is a candidate for installation.
+5. Unplug the hard disks (or note their models and sizes) so only the NVMe drive is a candidate for installation.
 6. Confirm `192.168.10.10` is outside the DHCP pool and does not respond to ping.
 7. Complete Table 5.4 and keep it with the stick.
 
