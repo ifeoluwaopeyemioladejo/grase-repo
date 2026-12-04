@@ -193,7 +193,7 @@ Click **Next**.
 The **Administration Password and Email Address** screen (Figure 6.6) sets the password for the Linux superuser, `root`, and the address that receives system notifications.
 
 - **Password / Confirm:** the installer requires at least 8 characters; Proxmox recommends at least 12 with a mix of upper and lower case, digits and symbols, and no dictionary words, keyboard patterns or personal details. In this book the password is shown as `<STRONG-PASSWORD>`; use a long, unique password and store it in a password manager. This account can do *anything* on pve01.
-- **Email:** `alerts@example.com` in HT Lab. Use a real mailbox you read; the installer will not accept the placeholder `mail@example.invalid`. This address is attached to the `root@pam` user and receives notifications such as package updates and failed jobs. Chapter 8 configures how those emails are actually delivered.
+- **Email:** `alerts@example.com` in HT Lab. Use a real mailbox you read, and do not leave the installer's placeholder address (such as `mail@example.invalid`) in place. This address is attached to the `root@pam` user and receives notifications such as package updates and failed jobs. Chapter 8 configures how those emails are actually delivered.
 
 ::: {.screenshot id="fig-06-06"}
 **Figure 6.6 —** Administration password and email screen (password fields masked, email alerts@example.com).
@@ -283,12 +283,12 @@ Click **Install**. A progress bar appears (Figure 6.10) while the installer form
 When it finishes, the installer reports success and shows the web address it expects you to use. If automatic reboot is ticked, it restarts after a few seconds. **Remove the USB stick as the machine restarts** — otherwise the firmware may boot the installer again.
 
 ::: version
-**Proxmox VE 8.x difference.** The 8.x installers offered the same file systems (ext4, XFS, ZFS, Btrfs as a technology preview) and the same graphical and terminal UI modes. The network screen's Advanced Options (interface name pinning, management bond and management VLAN) are 9.x additions. The 8.x installer also documented a minimum root size requirement for `maxroot`, which 9.x replaced with the defaults shown in Table 6.3. Proxmox VE 8 reached end of life in August 2026; install 9.x for any new host.
+**Proxmox VE 8.x difference.** The 8.x installers offered the same file systems (ext4, XFS, ZFS, Btrfs as a technology preview) and the same graphical and terminal UI modes. The network screen's Advanced Options (interface name pinning, management bond and management VLAN) are 9.x additions; check the release notes of your ISO. Proxmox VE 8 reached end of life in August 2026; install 9.x for any new host.
 :::
 
 ## 6.10 First boot
 
-After the reboot, the boot loader menu appears briefly (Figure 6.11) and starts the default "Proxmox VE GNU/Linux" entry. On UEFI systems with Secure Boot enabled, Proxmox uses GRUB with a signed shim; on some UEFI installations without Secure Boot it uses `systemd-boot`, which looks plainer. Either is normal.
+After the reboot, the boot loader menu appears briefly (Figure 6.11) and starts the default "Proxmox VE GNU/Linux" entry. An ext4 install such as pve01 always uses GRUB (with a signed shim when Secure Boot is on); only ZFS-root installations on UEFI without Secure Boot use the plainer `systemd-boot`. Either is normal.
 
 ::: {.screenshot id="fig-06-11"}
 **Figure 6.11 —** Boot loader menu on pve01's first boot.

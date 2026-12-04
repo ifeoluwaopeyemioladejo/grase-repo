@@ -125,7 +125,7 @@ Do not forget the host itself. Proxmox VE's own services, the kernel, network bu
 
 ### 36.4.2 Ballooning
 
-The **balloon device** is a paravirtualised driver inside a VM that can "inflate" to take memory away from the guest and hand it back to the host, or "deflate" to return it. In the VM's Memory settings, ticking *Ballooning Device* (on by default) and setting *Minimum memory* lower than *Memory* enables automatic ballooning: when host memory usage rises past a threshold (80% at the time of writing, per the Proxmox VE administration guide), the host gradually reclaims memory from VMs down towards their minimum.
+The **balloon device** is a paravirtualised driver inside a VM that can "inflate" to take memory away from the guest and hand it back to the host, or "deflate" to return it. In the VM's Memory settings, ticking *Ballooning Device* (on by default) and setting *Minimum memory* lower than *Memory* enables automatic ballooning: when host memory usage rises past a target (80% by default, configurable in the node's options), the host gradually reclaims memory from VMs down towards their minimum.
 
 Ballooning needs the balloon driver in the guest. Debian and most Linux distributions include it; Windows needs the VirtIO drivers and balloon service installed (Chapter 14). Ballooning is a safety valve, not free memory: a guest squeezed to its minimum will page to its own swap and slow down. Set minimums at a level the guest can genuinely live with.
 

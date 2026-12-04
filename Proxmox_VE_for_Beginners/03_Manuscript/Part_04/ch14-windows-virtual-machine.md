@@ -238,7 +238,7 @@ Afterwards, open **Device Manager** and confirm there are no devices with a yell
 On pve01, check the agent:
 
 ```bash
-qm agent 101 ping
+qm guest cmd 101 ping
 qm guest cmd 101 network-get-interfaces
 ```
 
@@ -303,17 +303,17 @@ From admin-pc, connect with the Remote Desktop client to `192.168.10.101`.
 
 ## 14.9 Secure Boot certificate updates (2023 certificates)
 
-Secure Boot relies on certificates stored in the EFI disk. Microsoft's original 2011 Secure Boot certificates expire during 2026 and have been replaced by **2023** certificates (the "Microsoft UEFI CA 2023" and "Windows UEFI CA 2023" families). Guests need the new certificates to keep receiving updated boot components.
+Secure Boot relies on certificates stored in the EFI disk. Microsoft's original 2011 Secure Boot certificates expire during 2026 and have been replaced by **2023** certificates (the "Microsoft UEFI CA 2023", "Windows UEFI CA 2023" and "Microsoft Corporation KEK 2K CA 2023" certificates). Guests need the new certificates to keep receiving updated boot components.
 
-Proxmox VE 9.2 added the ability to enrol the Microsoft and Windows UEFI 2023 certificates into a VM's EFI disk through the web interface and the API. In practice:
+During the Proxmox VE 9.1 and 9.2 releases, Proxmox VE gained the ability to enrol these 2023 certificates into a VM's EFI disk from the command line, the API and the web interface. In practice:
 
-- **New VMs** created on a current Proxmox VE 9 release with **Pre-Enroll keys** receive the 2023 certificates when the EFI disk is created. In the configuration this is recorded as an `ms-cert` marker on `efidisk0`.
-- **Existing VMs** created before the update can have the certificates enrolled afterwards. Select the VM's **EFI Disk** in **Hardware** and use the option to enrol the updated certificates, or use `qm enroll-efi-keys <vmid>` from the shell. Shut the VM down first.
+- **New VMs** created on a current Proxmox VE 9 release with **Pre-Enroll keys** receive the 2023 certificates when the EFI disk is created. In the configuration this is recorded as `ms-cert=2023k` on `efidisk0`.
+- **Existing VMs** created before the update can have the certificates enrolled afterwards. Select the VM's **EFI Disk** in **Hardware** and choose **Disk Action → Enroll Updated Certificates**, or use `qm enroll-efi-keys <vmid>` from the shell. Shut the VM down first.
 
 Because this area changed during the Proxmox VE 9 series, check the current Proxmox VE release notes and the `qm` manual page on your host (`man qm`, search for `efidisk` and `enroll-efi-keys`) for the exact option names and behaviour before you act.
 
 ::: warning
-**Change to boot firmware.** Altering Secure Boot keys on an existing VM can stop it booting if done incorrectly. Check first: take a backup of vm-win11 (Chapter 31) or at least a snapshot (Chapter 15). Recovery: restore the backup, or roll back the snapshot.
+**Change to boot firmware.** Altering Secure Boot keys on an existing VM can stop it booting if done incorrectly. Enrolling new keys can also make an active BitLocker ask for its recovery key at the next boot. Check first: have the BitLocker recovery key to hand and take a backup of vm-win11 (Chapter 31) or at least a snapshot (Chapter 15). Recovery: restore the backup, or roll back the snapshot.
 :::
 
 Inside Windows, you can check which certificates are present with PowerShell as administrator. The following returns `True` if the Windows UEFI CA 2023 certificate is in the allowed database:
@@ -360,7 +360,7 @@ Table 14.3 — Troubleshooting vm-win11
 1. Download the Windows 11 ISO from Microsoft and upload it to `local`; download the stable `virtio-win.iso` to `local`.
 2. Create vm-win11 (ID 101): q35, OVMF with EFI disk and pre-enrolled keys, TPM v2.0, VirtIO SCSI single, 80 GB disk with discard/IO thread/SSD, 4 cores, 8192 MiB, VirtIO network on vmbr0.
 3. Install Windows 11 Pro, loading `vioscsi` and `NetKVM` during setup.
-4. Install `virtio-win-guest-tools.exe`; confirm `qm agent 101 ping` succeeds.
+4. Install `virtio-win-guest-tools.exe`; confirm `qm guest cmd 101 ping` succeeds.
 5. Set the static address 192.168.10.101/24.
 6. Enable RDP with NLA and restrict the firewall rule to 192.168.10.0/24 and 10.10.10.0/24.
 7. Remove both ISOs from the VM and record vm-win11 in your HT Lab inventory, including the licence used.
@@ -370,7 +370,7 @@ Table 14.3 — Troubleshooting vm-win11
 - [ ] VM 101 uses q35, OVMF, an EFI disk with pre-enrolled keys and a TPM v2.0 state volume.
 - [ ] Windows 11 Pro is installed and activated, or scheduled for activation with a valid licence.
 - [ ] Device Manager shows no unknown devices.
-- [ ] `qm agent 101 ping` succeeds and the Summary shows 192.168.10.101.
+- [ ] `qm guest cmd 101 ping` succeeds and the Summary shows 192.168.10.101.
 - [ ] Shutdown from the Proxmox interface shuts Windows down cleanly.
 - [ ] RDP works from admin-pc; NLA is on; scope is limited to LAN and VPN subnets.
 - [ ] No router port-forward exists for TCP 3389.

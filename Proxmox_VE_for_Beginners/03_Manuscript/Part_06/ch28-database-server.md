@@ -234,7 +234,7 @@ Table 28.1 — Firewall rules for ct-db01
 Then open **Firewall › Options**, set **Input Policy** to `DROP` and set **Firewall** to `Yes`. Confirm the container's `net0` has its firewall option enabled (you ticked it at creation).
 
 ::: {.screenshot id="fig-28-02"}
-**Figure 28.2 —** ct-db01 firewall rules allowing PostgreSQL from vm-docker01 only and SSH from the LAN.
+**Figure 28.2 —** ct-db01 firewall: security group admin plus PostgreSQL from vm-docker01 only.
 *Capture:* 202 (ct-db01) › Firewall: security-group entry admin plus IN ACCEPT tcp 5432 from 192.168.10.110 with comment; Options panel shows Input Policy DROP.
 :::
 
