@@ -214,7 +214,7 @@ Snapshots are implemented by the storage, so not every storage supports them:
 | ZFS (`tank-zfs`) | Yes |
 | Directory/NFS/SMB with qcow2 disks | Yes |
 | Directory/NFS/SMB with raw disks | No |
-| Plain (thick) LVM | Check your version's documentation; historically no |
+| Plain (thick) LVM | Since Proxmox VE 9, only with the `snapshot-as-volume-chain` storage option (new disks) |
 
 Table 15.2 — Snapshot support by storage (summary; check the storage table in the Proxmox VE documentation for your version)
 

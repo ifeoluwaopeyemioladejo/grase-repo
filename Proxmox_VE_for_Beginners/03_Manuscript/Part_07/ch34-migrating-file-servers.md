@@ -432,7 +432,7 @@ Keep `tank/shared@before-final` until you are certain, then destroy the migratio
 
 ## 34.13 The companion script
 
-`06_Companion_Resources/scripts/rsync-migrate.sh` wraps the commands in this chapter. It runs a **dry run by default**, refuses to start unless you type the destination path again to confirm, checks that the destination is a mounted filesystem, refuses `--delete` unless you request it explicitly, and writes timestamped logs. Read it before use; it is a teaching aid, not a replacement for understanding the steps.
+`06_Companion_Resources/scripts/rsync-migrate.sh` wraps the commands in this chapter. It runs a **dry run by default**, refuses to copy (`--execute`) unless you type the destination path again to confirm, offers a `--verify` checksum comparison, checks that the destination is a mounted filesystem, refuses `--delete` unless you request it explicitly, and writes timestamped logs. Read it before use; it is a teaching aid, not a replacement for understanding the steps.
 
 ## 34.14 Security and safety considerations
 

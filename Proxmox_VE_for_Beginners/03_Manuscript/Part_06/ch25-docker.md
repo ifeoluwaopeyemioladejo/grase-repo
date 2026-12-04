@@ -113,7 +113,7 @@ First remove any conflicting packages that might have arrived from Debian's arch
 
 ```bash
 sudo apt remove docker.io docker-compose docker-doc \
-  podman-docker containerd runc
+  docker-buildx podman-docker containerd runc
 ```
 
 Install the prerequisites and Docker's signing key:
@@ -135,6 +135,7 @@ Types: deb
 URIs: https://download.docker.com/linux/debian
 Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
 Components: stable
+Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 ```
@@ -315,7 +316,7 @@ docker image prune
 
 `pull` downloads newer images for the tags in the file; `up -d` recreates only the containers whose image or configuration changed; `image prune` removes old, unused images to reclaim disk space (it asks for confirmation).
 
-**Pin your tags.** A tag such as `latest` can jump to a new major version overnight and break your service. Prefer a specific major or minor version (`traefik:v3.6`, `louislam/uptime-kuma:2`, or an exact release such as `nginx:1.x.y-alpine` where *x.y* is the version shown on Docker Hub). Upgrading then becomes a deliberate act: read the release notes, change the tag, pull, and start.
+**Pin your tags.** A tag such as `latest` can jump to a new major version overnight and break your service. Prefer a specific major or minor version (`traefik:v3.8`, `louislam/uptime-kuma:2`, or an exact release such as `nginx:1.x.y-alpine` where *x.y* is the version shown on Docker Hub). Upgrading then becomes a deliberate act: read the release notes, change the tag, pull, and start.
 
 ::: tip
 Take a Proxmox snapshot of vm-docker01 before significant updates (Chapter 15): **110 › Snapshots › Take Snapshot**, or `qm snapshot 110 pre-update-$(date +%F)`. If the update misbehaves, roll back in seconds — then delete the snapshot once you are happy, because long-lived snapshots consume space and slow the disk.

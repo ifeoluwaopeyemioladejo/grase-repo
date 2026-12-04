@@ -196,7 +196,7 @@ Create `/opt/stacks/traefik/compose.yaml`:
 ```yaml
 services:
   traefik:
-    image: traefik:v3.6
+    image: traefik:v3.8
     container_name: traefik
     restart: unless-stopped
     security_opt:
@@ -220,7 +220,7 @@ networks:
     external: true
 ```
 
-- **`image: traefik:v3.6`** pins Traefik to a v3 minor series; patch releases arrive with `docker compose pull`. Check Traefik's release notes for the current series before you deploy, and move to newer minors deliberately.
+- **`image: traefik:v3.8`** pins Traefik to a v3 minor series; patch releases arrive with `docker compose pull`. Check Traefik's release notes for the current series before you deploy, and move to newer minors deliberately.
 - **Only Traefik publishes ports** — 80 and 443.
 - **`no-new-privileges`** stops processes in the container from gaining extra privileges.
 - **`networks: proxy` with `external: true`** joins the network you created by hand, so other stacks can join it too.

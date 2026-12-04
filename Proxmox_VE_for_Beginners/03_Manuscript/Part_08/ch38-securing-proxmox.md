@@ -132,10 +132,10 @@ Two-factor authentication requires something you know (the password) plus someth
 :::
 
 ::: warning
-**You can lock yourself out.** If you lose the TOTP device and have no recovery keys, you cannot log in to the web interface as that user. Before enabling TFA on `root@pam`, confirm you can still log in on the host's physical console or by SSH as root, because those paths do not use Proxmox VE's TFA. If locked out, a root shell can remove a user's TFA entries (see `pveum user tfa delete` in the current documentation) and you can then re-enrol.
+**You can lock yourself out.** If you lose the TOTP device and have no recovery keys, you cannot log in to the web interface as that user. Before enabling TFA on `root@pam`, confirm you can still log in on the host's physical console or by SSH as root, because those paths do not use Proxmox VE's TFA. If locked out, a root shell can remove a user's TFA entries with `pveum user tfa delete <userid>` (all entries, or one with `--id`) and you can then re-enrol. After too many failed attempts, `pveum user tfa unlock <userid>` lifts the lock.
 :::
 
-Realms can also be configured to **require** TFA for all their users. Proxmox forum reports indicate that realm-enforced TFA has interacted badly with WebAuthn in some versions; if you use realm enforcement, test logins for every factor type before relying on it.
+Realms can also be configured to **require** TFA for all their users, using TOTP or YubiKey OTP. If a realm enforces YubiKey OTP, its users cannot use TOTP or WebAuthn instead, so test logins for every factor type before relying on realm enforcement.
 
 ## 38.6 SSH keys and hardening
 
@@ -286,7 +286,7 @@ Unpatched software is one of the most common ways in. Chapter 39 sets out the up
 
 Ransomware operators target backups first. If an attacker who controls `pve01` can also delete everything on `pbs01`, you do not really have backups. Design so that compromising the host does not compromise the backups:
 
-- **Separate credentials.** The `pbs01-store1` storage entry on `pve01` should use a dedicated PBS user or API token, not `root@pam` on PBS. Give it only the role needed to create backups (on PBS, `DatastoreBackup` on the datastore). Check the PBS documentation for which roles allow pruning or deleting snapshots, and keep those away from the credential stored on `pve01`. Let PBS's own prune and garbage-collection jobs, configured on `pbs01`, manage retention.
+- **Separate credentials.** The `pbs01-store1` storage entry on `pve01` should use a dedicated PBS user or API token, not `root@pam` on PBS. Give it only the role needed to create backups (on PBS, `DatastoreBackup` on the datastore), which can back up and restore its own backups but not prune or delete them. `DatastorePowerUser` (prunes its own backups), `DatastoreAdmin` and `Admin` can remove snapshots; keep those away from the credential stored on `pve01`. Let PBS's own prune and garbage-collection jobs, configured on `pbs01`, manage retention.
 - **Client-side encryption.** Enabling encryption on the PBS storage means data is encrypted on `pve01` before it leaves. Keep a copy of the encryption key (and its paper backup) **off** the host; without it, encrypted backups cannot be restored.
 - **A copy the host cannot reach.** The off-site PBS from Chapter 32 should *pull* from `pbs01` using its own credentials, so neither `pve01` nor `pbs01` holds credentials that can delete the off-site copy.
 - **Protect important snapshots.** PBS can mark individual backup snapshots as *protected* so that prune jobs do not remove them.

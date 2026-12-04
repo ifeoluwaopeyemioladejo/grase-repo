@@ -147,10 +147,10 @@ shared between nodes.
 **Proxmox VE 9 — snapshots on thick LVM.** Proxmox VE 9.0 introduced
 snapshots for thick LVM storage, implemented as *volume chains* (each
 snapshot becomes a separate volume, and the running disk continues in a new
-one). It is enabled per storage and applies only to disks created after it is
-switched on. At the time of writing the Proxmox documentation describes it as
-a **technology preview**, which means it is not supported for production use
-under a subscription. HT Lab does not use thick LVM, so you will not need it;
+one). It is enabled per storage (option `snapshot-as-volume-chain`) and
+applies only to disks created after it is switched on. It started as a
+technology preview; shortly before the 9.3 release Proxmox declared it ready
+for production use. HT Lab does not use thick LVM, so you will not need it;
 check the current storage documentation before relying on it.
 :::
 
@@ -246,6 +246,10 @@ Table 9.2 lists the content types.
 
 Table 9.2 — Proxmox VE content types
 
+Proxmox VE 9.3 also offers finer-grained guest types (`vm-vol`, `vm-state`,
+`ct-vol`) for advanced layouts; `images` and `rootdir` include them, and are
+all HT Lab needs.
+
 A few practical rules follow from Section 9.3:
 
 - `iso`, `vztmpl`, `backup`, `snippets` and `import` need **file-level**
@@ -294,7 +298,7 @@ VE administration guide.
 | Storage type | Snapshots | Thin provisioning | Notes |
 |---|---|---|---|
 | Directory, NFS, SMB/CIFS | With qcow2 | qcow2 / sparse raw | Format-dependent |
-| LVM (thick) | Tech preview (PVE 9) | No | Volume-chain snapshots |
+| LVM (thick) | Yes, if enabled (PVE 9) | No | Volume-chain snapshots |
 | LVM-thin | Yes | Yes | Local only |
 | ZFS (`zfspool`) | Yes | Yes (`sparse`) | Local; replication |
 | Ceph RBD | Yes | Yes | Shared, 3+ nodes |
@@ -420,9 +424,9 @@ expected.
 Example output of `pvesm status` (illustrative — your values will differ):
 
 ```text
-Name             Type     Status           Total            Used       Available        %
-local             dir     active        98497780         4521332        88926732    4.59%
-local-lvm     lvmthin     active       365772800               0       365772800    0.00%
+Name            Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local            dir     active        98497780         4521332        88926732    4.59%
+local-lvm    lvmthin     active       365772800               0       365772800    0.00%
 ```
 
 The sizes are in kibibytes (KiB). `active` means Proxmox can reach the
@@ -579,7 +583,7 @@ a backing location and a list of allowed content. File-level storages
 mixes both. Shared storages appear identically on every node, which matters
 once you build a cluster. Snapshot and thin-provisioning support differ by
 type: LVM-thin, ZFS and Ceph support both natively, file storages rely on
-qcow2, and thick LVM snapshots are a technology preview in Proxmox VE 9.
+qcow2, and thick LVM gains volume-chain snapshots in Proxmox VE 9.
 Everything is defined in `/etc/pve/storage.cfg` and managed with the web
 interface or `pvesm`. HT Lab will add `data-hdd`, `tank-zfs`, `nas-nfs` and
 `nas-smb` in the next three chapters.

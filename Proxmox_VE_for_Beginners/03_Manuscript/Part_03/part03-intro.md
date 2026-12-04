@@ -33,6 +33,6 @@ that tells you what it destroys, how to check that you have the right disk,
 and what recovery is possible. Read those boxes every time, even when the
 command looks familiar.
 
-When you finish Part Three, pve01's storage will match Table 4 in the HT Lab
-specification (except `pbs01-store1`, which arrives in Chapter 32), and Part
+When you finish Part Three, pve01's storage will match the HT Lab storage plan in
+Table 4.6 (except `pbs01-store1`, which arrives in Chapter 32), and Part
 Four can begin creating virtual machines and containers on it.

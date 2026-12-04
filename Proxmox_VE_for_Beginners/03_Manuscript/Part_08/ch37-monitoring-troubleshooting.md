@@ -79,7 +79,7 @@ A UPID (unique process ID) is the long identifier shown for each task, such as `
 
 ### 37.3.2 The system log
 
-Under **Datacenter → pve01 → System → Syslog**, the web interface shows the host's system journal, newest at the bottom, with a time range filter. It includes messages from the kernel, Proxmox VE services, SSH logins, storage, networking and the cluster file system.
+Under **Datacenter → pve01 → System → System Log** (labelled *Syslog* in older releases), the web interface shows the host's system journal, with filters for time range, priority and unit. It includes messages from the kernel, Proxmox VE services, SSH logins, storage, networking and the cluster file system.
 
 The command-line equivalent is `journalctl`, the reader for the systemd journal. Useful forms are:
 
@@ -298,7 +298,7 @@ pvesh get /nodes/pve01/status   # node status from the API
 
 ## 37.6 External metric servers
 
-The built-in RRD graphs are excellent for a single host but have limits: coarse long-term data, no custom dashboards, and no alerting rules. Proxmox VE can additionally send its statistics to an **external metric server**. Configure it under **Datacenter → Metric Server → Add**, where the supported types include **Graphite** and **InfluxDB**; newer releases may list further types, so check the drop-down in your version. The definitions are stored in `/etc/pve/status.cfg`.
+The built-in RRD graphs are excellent for a single host but have limits: coarse long-term data, no custom dashboards, and no alerting rules. Proxmox VE can additionally send its statistics to an **external metric server**. Configure it under **Datacenter → Metric Server → Add**, where the supported types are **Graphite**, **InfluxDB** and, since Proxmox VE 9.0, **OpenTelemetry**. The definitions are stored in `/etc/pve/status.cfg`.
 
 - **Graphite** receives data over UDP (or TCP) on port 2003 by default.
 - **InfluxDB** can receive over UDP or, with InfluxDB 2.x-style servers, over HTTP(S) using an organisation, bucket and API token.
@@ -348,7 +348,7 @@ Do this on `pve01` now, then make it a weekly habit.
 2. Open **Datacenter → Storage** (or each storage's Summary) and note usage of `local-lvm`, `tank-zfs` and `pbs01-store1`.
 3. Open **pve01 → Disks** and confirm every disk shows *PASSED*.
 4. Open **pve01 → Task History**, filter on status *Errors*, and investigate any failures from the past week, especially backup tasks.
-5. Open **pve01 → System → Syslog** and scroll through the last day looking for repeated warnings.
+5. Open **pve01 → System → System Log** and scroll through the last day looking for repeated warnings.
 
 **On the command line:**
 
@@ -368,7 +368,7 @@ The companion script `06_Companion_Resources/scripts/health-check.sh` runs these
 
 ## 37.9 Security and safety considerations
 
-- **Logs contain sensitive information** — usernames, IP addresses, sometimes paths and share names. Restrict who can read them; the *Syslog* view requires `Sys.Syslog` privileges.
+- **Logs contain sensitive information** — usernames, IP addresses, sometimes paths and share names. Restrict who can read them; the *System Log* view requires `Sys.Syslog` privileges.
 - **Diagnostic commands are read-only; fixes are not.** Separate the two mentally. Take a backup or snapshot before changing a guest.
 - **Failed login messages** in the journal (`journalctl -u pveproxy`, `journalctl -u ssh`) can be the first sign of an attack. Chapter 38 covers this.
 - **Do not paste full logs into public forums** without removing hostnames, IP addresses and tokens.
@@ -390,7 +390,7 @@ The companion script `06_Companion_Resources/scripts/health-check.sh` runs these
 |---|---|---|
 | Graphs blank or with gaps | `pvestatd` stopped, or host was off | `systemctl status pvestatd`; restart it; gaps for downtime are normal |
 | Pressure graphs empty for older dates | Data only collected since upgrading to 9.x | Expected; wait for history to accumulate |
-| Syslog view empty or errors | Journal service problem or permissions | `systemctl status systemd-journald`; check user privileges |
+| System Log view empty or errors | Journal service problem or permissions | `systemctl status systemd-journald`; check user privileges |
 | `smartctl` reports "Unknown USB bridge" | Disk in a USB enclosure | Try `smartctl -d sat -a /dev/sdX`; prefer internal SATA |
 | No smartd emails | Mail delivery not configured, or smartd stopped | Test with `-M test`; check Chapter 8 notifications |
 | `journalctl -b -1` says no such boot | Journal not persistent | Enable persistent journal (Chapter 40) |
@@ -413,7 +413,7 @@ Table 37.2 — Monitoring troubleshooting
 - [ ] I can switch node and guest graphs between timeframes and average/maximum.
 - [ ] I can find the pressure graphs on the node Summary.
 - [ ] I can open a task's full output from the task panel and Task History.
-- [ ] I can view the Syslog in the GUI and filter the journal with `-u`, `-b`, `-p` and `--since`.
+- [ ] I can view the System Log in the GUI and filter the journal with `-u`, `-b`, `-p` and `--since`.
 - [ ] `systemctl --failed` on `pve01` shows no failed units.
 - [ ] All disks show S.M.A.R.T. *PASSED* and I have recorded baseline attribute values.
 - [ ] smartd is running and a test email reached `alerts@example.com`.
