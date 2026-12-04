@@ -219,15 +219,15 @@ If PostgreSQL fails to start, read `/var/log/postgresql/postgresql-17-main.log`;
 `pg_hba.conf` is the database's own defence. The Proxmox firewall adds a second, independent layer: packets from anywhere other than vm-docker01 never reach PostgreSQL at all.
 
 ::: warning
-**Firewall change.** Enabling the firewall on ct-db01 with an input policy of DROP blocks *everything* you have not explicitly allowed, including SSH. *Check first:* add the SSH rule below before enabling the firewall or changing the policy. *Recover:* the **Console** tab for CT 202 in the Proxmox web interface does not depend on the guest firewall; alternatively, untick **Enable** under **202 › Firewall › Options**.
+**Firewall change.** Enabling the firewall on ct-db01 with an input policy of DROP blocks *everything* you have not explicitly allowed, including SSH. *Check first:* add the `admin` group below before enabling the firewall or changing the policy. *Recover:* the **Console** tab for CT 202 in the Proxmox web interface does not depend on the guest firewall; alternatively, untick **Enable** under **202 › Firewall › Options**.
 :::
 
-In the web interface, select **202 (ct-db01) › Firewall** and add two incoming rules:
+Chapter 22 (Section 22.7.2) planned this rule set and asked you to apply it once ct-db01 existed. In the web interface, select **202 (ct-db01) › Firewall**, use **Insert: Security Group** to add the `admin` group (SSH and ping from `+management`), then **Add** one incoming rule for PostgreSQL:
 
-| Direction | Action | Protocol | Dest. port | Source |
+| Direction | Action | Protocol / macro | Dest. port | Source |
 |---|---|---|---|---|
+| in | (group) | `GROUP admin` | 22, ping | `+management` |
 | in | ACCEPT | tcp | 5432 | 192.168.10.110 |
-| in | ACCEPT | tcp | 22 | 192.168.10.0/24 |
 
 Table 28.1 — Firewall rules for ct-db01
 
@@ -235,7 +235,7 @@ Then open **Firewall › Options**, set **Input Policy** to `DROP` and set **Fir
 
 ::: {.screenshot id="fig-28-02"}
 **Figure 28.2 —** ct-db01 firewall rules allowing PostgreSQL from vm-docker01 only and SSH from the LAN.
-*Capture:* 202 (ct-db01) › Firewall: two IN ACCEPT rules (tcp 5432 from 192.168.10.110; tcp 22 from 192.168.10.0/24) with comments; Options panel shows Input Policy DROP.
+*Capture:* 202 (ct-db01) › Firewall: security-group entry admin plus IN ACCEPT tcp 5432 from 192.168.10.110 with comment; Options panel shows Input Policy DROP.
 :::
 
 The same configuration as a file on pve01, `/etc/pve/firewall/202.fw`:
@@ -246,11 +246,11 @@ enable: 1
 policy_in: DROP
 
 [RULES]
-IN ACCEPT -source 192.168.10.110 -p tcp -dport 5432 # docker01 -> PostgreSQL
-IN SSH(ACCEPT) -source 192.168.10.0/24 # admin SSH from LAN
+GROUP admin
+IN ACCEPT -source 192.168.10.110 -p tcp -dport 5432 -log nolog # docker01 -> PostgreSQL
 ```
 
-If you administer from the VPN and ct-wg01 does not masquerade (Chapter 23), add an SSH rule for 10.10.10.0/24 as well. Never forward port 5432 from the router.
+With the masquerade option recommended in Chapter 23, VPN administrators arrive from 192.168.10.203 and are covered by `+management`; if you chose routing without masquerade, make sure 10.10.10.0/24 is in the `management` IP set, as Chapter 23 described. Never forward port 5432 from the router.
 
 ## 28.9 Testing from vm-docker01
 

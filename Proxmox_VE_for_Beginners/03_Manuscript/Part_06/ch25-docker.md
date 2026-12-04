@@ -352,15 +352,15 @@ Practical defences:
 
 - **Publish only what must be reachable.** Behind Traefik, application containers publish *no* ports; only Traefik publishes 80 and 443.
 - **Bind to a specific address** when a port is only for local use: `"127.0.0.1:8080:80"` makes it reachable only from the VM itself.
-- **Filter outside the VM.** The Proxmox VE firewall (Chapter 22) filters traffic at the VM's virtual network interface on the host, *before* it enters the VM, so Docker's rules inside cannot bypass it. HT Lab enables the Proxmox firewall on VM 110 and allows only TCP 22 from the management network and VPN, plus TCP 80 and 443.
+- **Filter outside the VM.** The Proxmox VE firewall (Chapter 22) filters traffic at the VM's virtual network interface on the host, *before* it enters the VM, so Docker's rules inside cannot bypass it. In Chapter 22 you gave VM 110 the security groups `admin` (SSH and ping from `+management`) and `webserver` (HTTP and HTTPS), with input policy DROP — nothing else reaches the VM, whatever Docker publishes inside it.
 
 ::: {.screenshot id="fig-25-05"}
-**Figure 25.5 —** Proxmox firewall rules for vm-docker01 allowing SSH from LAN/VPN and HTTP/HTTPS.
-*Capture:* 110 (vm-docker01) › Firewall showing IN ACCEPT rules for tcp/22 (192.168.10.0/24, 10.10.10.0/24) and tcp/80, tcp/443; Options shows firewall enabled and input policy DROP.
+**Figure 25.5 —** Proxmox firewall rules for vm-docker01: security groups admin and webserver.
+*Capture:* 110 (vm-docker01) › Firewall showing the security-group entries admin and webserver; Options shows firewall enabled and input policy DROP.
 :::
 
 ::: warning
-**Firewall change.** Setting input policy DROP on VM 110 without an SSH rule will cut your SSH session. *Check first:* add and enable the SSH rule before changing the policy. *Recover:* use the VM's noVNC console from the Proxmox web interface, or disable the VM firewall under **110 › Firewall › Options**.
+**Firewall change.** Setting input policy DROP on VM 110 without the `admin` group (or another SSH rule) will cut your SSH session. *Check first:* insert and enable the `admin` and `webserver` groups before enabling the firewall or changing the policy. *Recover:* use the VM's noVNC console from the Proxmox web interface, or disable the VM firewall under **110 › Firewall › Options**.
 :::
 
 ### 25.11.3 Other good habits
@@ -425,7 +425,7 @@ HT Lab therefore uses a VM. If you experiment with Docker in LXC, do it in a tes
 5. Create `/opt/stacks/hello`, run nginx on port 8080 and view it from your admin PC.
 6. Add UFW inside the VM (`sudo apt install ufw`), allow only SSH, enable it, and confirm port 8080 is *still* reachable from your admin PC. Explain why. Then disable UFW again (`sudo ufw disable`) — HT Lab relies on the Proxmox firewall.
 7. Change the published port to `127.0.0.1:8080:80`, recreate the stack and confirm the page is no longer reachable from your admin PC but still works with `curl` on the VM.
-8. Enable the Proxmox firewall on VM 110 with rules for SSH (LAN and VPN) and TCP 80/443.
+8. Confirm the Proxmox firewall on VM 110 has the `admin` and `webserver` security groups from Chapter 22 and is enabled.
 9. Tear down the `hello` stack with `docker compose down`.
 
 ## 25.15 Verification checklist
@@ -436,7 +436,7 @@ HT Lab therefore uses a VM. If you experiment with Docker in LXC, do it in a tes
 - [ ] `/etc/docker/daemon.json` sets log rotation.
 - [ ] Only trusted administrators are in the `docker` group.
 - [ ] `/opt/stacks` exists and is owned by `htadmin`.
-- [ ] The Proxmox firewall on VM 110 allows only SSH (LAN/VPN) and TCP 80/443.
+- [ ] The Proxmox firewall on VM 110 is enabled with the `admin` and `webserver` groups only.
 - [ ] No test stacks remain running.
 
 ## 25.16 Chapter summary

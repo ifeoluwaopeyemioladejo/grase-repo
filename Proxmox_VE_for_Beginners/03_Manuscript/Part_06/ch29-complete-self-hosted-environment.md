@@ -201,7 +201,7 @@ Some practical points:
 - For the public HTTPS monitors, enable **certificate expiry notification** so you are warned if Traefik's renewal ever fails.
 - The **internal website monitor** works because Uptime Kuma and the website container share the `proxy` network and resolve each other by container name. If the public monitor fails but the internal one succeeds, the problem is in Traefik, DNS or the router — a fast way to narrow down a fault.
 - Monitoring Proxmox's web interface from inside the LAN is fine; this is a probe from a trusted host, not exposure. It still never passes through Traefik.
-- The **ping** monitors need the guest firewalls to accept ICMP echo requests from 192.168.10.110. Add a rule (macro **Ping**) on the relevant guests if required.
+- The **ping** monitors need the guest firewalls to accept ICMP echo requests from 192.168.10.110. The `admin` security group from Chapter 22 already allows ping from `+management` (192.168.10.0/24), which includes vm-docker01; devices outside the Proxmox firewall, such as the router and nas01, have their own settings.
 - Intervals of 60 seconds are plenty for HT Lab.
 
 ::: {.screenshot id="fig-29-06"}
@@ -226,6 +226,7 @@ Part Seven implements HT Lab's backups in detail. Here you record *what* must be
 |---|---|---|---|
 | All guests (100–203) | vzdump, snapshot mode | Daily 01:00 | pbs01-store1 (keep 7 daily, 4 weekly, 6 monthly) |
 | ct-files01, ct-db01 | vzdump, zstd | Sunday 03:00 | nas-nfs (keep last 4) |
+| File-share data `/tank/shared` (bind mount, not in vzdump) | ZFS snapshots + `proxmox-backup-client` file-level backup | Snapshots several times daily; backup nightly | pve01 (snapshots); pbs01 |
 | PostgreSQL `htapp` | `pg_dump -Fc` + globals | Daily 00:30 | ct-db01 `/var/backups/postgresql` (14 days) |
 | Docker stacks | `/opt/stacks` (Compose files, config, `acme.json`) | With VM 110 daily; plus Git (no secrets) | pbs01; Git repository |
 | Docker volumes | Uptime Kuma data | With VM 110 daily | pbs01 |
@@ -234,7 +235,7 @@ Part Seven implements HT Lab's backups in detail. Here you record *what* must be
 
 Table 29.4 — HT Lab backup overview
 
-Note the ordering: database dumps at 00:30 finish before the 01:00 guest backups, so each night's ct-db01 backup contains a fresh, application-consistent dump. ct-files01's share data is included only because mp0's **Backup** option is enabled (Section 24.12). Figure 29.7 previews the backup architecture you will build.
+Note the ordering: database dumps at 00:30 finish before the 01:00 guest backups, so each night's ct-db01 backup contains a fresh, application-consistent dump. ct-files01's share data is the important exception: it lives in the bind-mounted host dataset `/tank/shared`, which vzdump never includes, so it has its own row and its own host-side protection (Section 24.12, Chapters 31–32). Figure 29.7 previews the backup architecture you will build.
 
 ![Figure 29.7 — HT Lab backup architecture (built in Part Seven)](../../05_Diagrams/svg/d16-backup-architecture.svg){#fig-29-07}
 
@@ -314,7 +315,7 @@ Walk through this list once the environment is complete, and again after any maj
 - Forgetting to add new services to Tables 29.1, 29.2 and 29.3.
 - Adding a "quick" port forward for troubleshooting and leaving it open.
 - Storing documentation only on the server it describes.
-- Assuming the guest backups include application data that is actually on a bind mount or a different host.
+- Assuming the guest backups include application data that is actually on a bind mount (such as `/tank/shared`) or a different host.
 
 ## 29.10 Troubleshooting with the whole picture
 
