@@ -587,7 +587,7 @@ qm destroy 190 --purge 1
 
    ```bash
    qm clone 9000 191 --name vm-tpl-test
-   qm set 191 --ipconfig0 ip=192.168.10.191/24,gw=192.168.10.1
+   qm set 191 --ipconfig0 ip=192.168.10.131/24,gw=192.168.10.1
    qm start 191
    ```
 
@@ -597,12 +597,12 @@ qm destroy 190 --purge 1
 :::
 
 ::: note
-The address `192.168.10.191` is a temporary practice address outside the router's DHCP pool. It is released when you destroy VM 191 in the clean-up step.
+The address `192.168.10.131` is a temporary practice address outside the router's DHCP pool. It is released when you destroy VM 191 in the clean-up step.
 :::
 
 ### Expected results
 
-VM 9000 shows a template icon and cannot be started. Clone 191 boots in well under a minute, and `ssh htadmin@192.168.10.191` works with your key and no password. Its disk is a thin linked clone (named like `base-9000-disk-0/vm-191-disk-0` on `local-lvm`).
+VM 9000 shows a template icon and cannot be started. Clone 191 boots in well under a minute, and `ssh htadmin@192.168.10.131` works with your key and no password. Its disk is a thin linked clone (named like `base-9000-disk-0/vm-191-disk-0` on `local-lvm`).
 
 ### Troubleshooting
 
@@ -614,7 +614,7 @@ VM 9000 shows a template icon and cannot be started. Clone 191 boots in well und
 
 - [ ] `qm config 9000 | grep template` prints `template: 1`.
 - [ ] `qm config 191` shows a disk that references `base-9000`.
-- [ ] `ssh htadmin@192.168.10.191 hostname` prints `vm-tpl-test`.
+- [ ] `ssh htadmin@192.168.10.131 hostname` prints `vm-tpl-test`.
 
 ### Clean-up / rollback
 
@@ -694,7 +694,7 @@ Keep both storages for later projects. To undo Part A: `pvesm remove data-hdd`, 
 
 **Learning objectives:** connect `pve01` to the NFS export and SMB/CIFS share on `nas01`, as storages `nas-nfs` and `nas-smb`, for backups and ISO images.
 
-**Required equipment:** `nas01` (192.168.10.20) exporting `/srv/nfs/proxmox` over the Network File System (NFS) and sharing `proxmox` over Server Message Block (SMB), plus a dedicated SMB account (`<SMB-USER>`).
+**Required equipment:** `nas01` (192.168.10.20) exporting `/srv/nfs/proxmox` over the Network File System (NFS) and sharing `proxmox` over Server Message Block (SMB), plus a dedicated SMB account (`pvebackup`).
 
 **Prerequisites:** Projects 1–2; Chapter 12 (network storage), which also shows the server-side configuration of `nas01`.
 
@@ -707,18 +707,18 @@ Keep both storages for later projects. To undo Part A: `pvesm remove data-hdd`, 
 
    ```bash
    pvesm scan nfs 192.168.10.20
-   pvesm scan cifs 192.168.10.20 --username <SMB-USER> \
+   pvesm scan cifs 192.168.10.20 --username pvebackup \
      --password '<STRONG-PASSWORD>'
    ```
 
-3. **GUI:** **Datacenter → Storage → Add → NFS**. ID `nas-nfs`, server `192.168.10.20`, export `/srv/nfs/proxmox`, content *VZDump backup file* and *ISO image*. Then **Add → SMB/CIFS**. ID `nas-smb`, server `192.168.10.20`, username `<SMB-USER>`, password, share `proxmox`, the same content types.
+3. **GUI:** **Datacenter → Storage → Add → NFS**. ID `nas-nfs`, server `192.168.10.20`, export `/srv/nfs/proxmox`, content *VZDump backup file* and *ISO image*. Then **Add → SMB/CIFS**. ID `nas-smb`, server `192.168.10.20`, username `pvebackup`, password, share `proxmox`, the same content types.
 4. **CLI equivalent:**
 
    ```bash
    pvesm add nfs nas-nfs --server 192.168.10.20 \
      --export /srv/nfs/proxmox --content backup,iso
    pvesm add cifs nas-smb --server 192.168.10.20 --share proxmox \
-     --username <SMB-USER> --password '<STRONG-PASSWORD>' \
+     --username pvebackup --password '<STRONG-PASSWORD>' \
      --content backup,iso
    ```
 
@@ -737,7 +737,7 @@ Both storages appear under `pve01` with a usage bar. They are mounted at `/mnt/p
 
 - **Export list empty:** the NFS server is not running, or a firewall between the hosts blocks it. Test with `showmount -e 192.168.10.20` (from the `nfs-common` package).
 - **"Permission denied" writing backups to NFS:** root squashing maps `root` to `nobody`. Adjust the export as Chapter 12 explains.
-- **SMB "mount error(13)":** wrong credentials or domain. Try `smbclient -L //192.168.10.20 -U <SMB-USER>`.
+- **SMB "mount error(13)":** wrong credentials or domain. Try `smbclient -L //192.168.10.20 -U pvebackup`.
 - **Storage shows a grey question mark:** the NAS is unreachable. Check `ping 192.168.10.20` and `pvesm status`.
 
 ### Verification
@@ -1307,7 +1307,7 @@ Keep `ct-db01`. To remove a test dump, delete it from `/var/backups/postgresql`.
 
    ```bash
    pvesm add pbs pbs01-store1 --server 192.168.10.12 --datastore store1 \
-     --username <BACKUP-USER>@pbs --fingerprint <PBS-FINGERPRINT> \
+     --username pbs-backup@pbs --fingerprint <PBS-FINGERPRINT> \
      --password '<STRONG-PASSWORD>' --content backup
    ```
 

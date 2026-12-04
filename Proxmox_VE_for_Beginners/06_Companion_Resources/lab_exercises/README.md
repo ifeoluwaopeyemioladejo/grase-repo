@@ -47,5 +47,5 @@ All values are fictional HT Lab values (management network 192.168.10.0/24, host
 | Item | Value | Removed in |
 |---|---|---|
 | Practice clone | VM 190 `vm-clone-test`, 10.99.0.190 on vmbr1 | Project 7 clean-up |
-| Template test clone | VM 191 `vm-tpl-test`, 192.168.10.191 | Project 8 clean-up |
+| Template test clone | VM 191 `vm-tpl-test`, 192.168.10.131 | Project 8 clean-up |
 | Restore test copy | CT 9200 `ct-restore-test`, 10.99.0.200 on vmbr1 | Project 18 clean-up |

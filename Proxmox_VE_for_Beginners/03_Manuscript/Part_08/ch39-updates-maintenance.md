@@ -148,8 +148,8 @@ Rebooting `pve01` stops every guest. Plan it:
 5. **Tell your users**, even if "users" means your family.
 
 ::: {.screenshot id="fig-39-03"}
-**Figure 39.3 —** Start/Shutdown order dialog for ct-db01 with order 2 and a start-up delay.
-*Capture:* ct-db01 (202) → Options → Start/Shutdown order → Edit, order 2, Startup delay 30 seconds.
+**Figure 39.3 —** Start/Shutdown order dialog for ct-db01 with order 1 and a start-up delay.
+*Capture:* ct-db01 (202) → Options → Start/Shutdown order → Edit, order 1, Startup delay 30 seconds.
 :::
 
 Then reboot from **pve01 → Reboot** in the web interface, or:

@@ -71,7 +71,7 @@ systemctl restart pvedaemon pveproxy
 
 - If `/` is full, free space first (Section 40.8).
 - If you suspect the firewall, test from another device on `192.168.10.0/24`. If you have locked yourself out with a firewall rule, see the warning below.
-- At the login screen, choose the correct **Realm**: `Linux PAM` for `root`, `Proxmox VE authentication server` for `htadmin`.
+- At the login screen, choose the correct **Realm**: `Linux PAM standard authentication` for `root`, `Proxmox VE authentication server` for `htadmin`.
 
 ::: warning
 **Disabling the firewall removes all host and guest protection until re-enabled.** Use this only from the physical console when you are locked out: `pve-firewall stop`. Check first with `pve-firewall status`. Fix the offending rule in **Datacenter → Firewall** (or in `/etc/pve/firewall/cluster.fw`), then re-enable with `pve-firewall start` and confirm with `pve-firewall status`. Note that Proxmox VE's firewall normally keeps ports 8006 and 22 open from the local network by default; a lockout usually comes from a custom rule or changed management IP set.
@@ -615,7 +615,7 @@ smartctl -a /dev/nvme0 | grep -i temp
 
 Also check the server's firmware event log (in the BIOS/UEFI setup or remote management interface) and any UPS logs.
 
-**Safe solution.** Clean dust and check fans; reseat or replace a suspect PSU; run a memory test (the Proxmox VE installer ISO boot menu includes a memory test option on many systems, or use a dedicated tool) if you see kernel panics; add a UPS with a shutdown daemon if power is unreliable.
+**Safe solution.** Clean dust and check fans; reseat or replace a suspect PSU; run a memory test (the Proxmox VE installer ISO offers *Advanced Options → Test Memory (memtest86+)*, with Secure Boot turned off, or use a dedicated tool) if you see kernel panics; add a UPS with a shutdown daemon if power is unreliable.
 
 **Verify.** Uptime grows normally over the following weeks; temperatures under load remain within the hardware's specification; the persistent journal is recording boots.
 

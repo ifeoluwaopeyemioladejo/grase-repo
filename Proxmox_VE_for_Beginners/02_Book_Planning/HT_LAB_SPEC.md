@@ -115,7 +115,7 @@ Old host **pve-old** (192.168.10.9, Proxmox VE 8.4) → new host **pve01**. Migr
 - Temporary LVM-thin practice storage `thin-test` (Ch 10, removed afterwards).
 - Share permissions (Ch 18, 24, 34): group **`htshare`**, GID 10000 inside ct-files01 (= host GID 110000); `/tank/shared` owned on the host by 100000:110000, mode 2770 (setgid).
 - Guest start-up order (Ch 15): order 1 → 203, 202; order 2 → 100, 200, 201; order 3 → 110, 101.
-- Temporary/practice IDs: 120–121 test VMs (192.168.10.120–.121), 190–191 project VMs, 210 and 250 practice containers (192.168.10.210, .250), 9200 restore-test copies. All deleted after their exercises.
+- Temporary/practice IDs: 120–121 test VMs (192.168.10.120–.121), 190–191 project VMs (192.168.10.130–.131), 210 and 250 practice containers (192.168.10.210, .250), 9200 restore-test copies. All deleted after their exercises.
 - Because ct-files01's share is a **bind mount**, vzdump does not back it up: `tank/shared` is protected separately (ZFS snapshots + file-level backup to PBS with proxmox-backup-client, Ch 31–32).
 - PBS user `pbs-backup@pbs` (token `pve01`); SMB storage user `pvebackup`; cluster name `htlab`.
 - Part 7 additions: imported test VM 120 `vm-imported01` (Ch 35, reuses test ID 120 after Ch 15's test VM is deleted); off-site PBS `pbs-offsite` (user `sync-reader@pbs`, datastore `offsite1`); ESXi import storage `esxi-old`; nightly file-level backup of `/tank/shared` to PBS at 02:30 (backup-id `pve01-shared`).

@@ -254,7 +254,7 @@ iface vmbr1 inet static
 In the real file, keep each `post-up`/`post-down` command on one line. They are wrapped here only to fit the page. Guests on `vmbr1` then use address 10.99.0.x/24, gateway 10.99.0.1, and a DNS server such as 192.168.10.1.
 
 ::: warning
-**NAT removes the isolation.** With masquerading enabled, guests on `vmbr1` can reach the LAN 192.168.10.0/24, including pve01's web interface and ct-files01, as well as the internet. **Do not use the NAT variant for restore tests**, where a restored guest might start jobs that write to production systems. **Check first:** confirm what is on vmbr1 with `bridge link show vmbr1`. **Recover:** restore the isolated stanza from Section 20.7.2 and run `ifreload -a`. Setting `ip_forward` this way also turns routing on for the whole host until reboot. The conntrack-zone lines come from the official example, and you should re-check them against the current Administration Guide for your version.
+**NAT removes the isolation.** With masquerading enabled, guests on `vmbr1` can reach the LAN 192.168.10.0/24, including pve01's web interface and ct-files01, as well as the internet. **Do not use the NAT variant for restore tests**, where a restored guest might start jobs that write to production systems. **Check first:** confirm what is on vmbr1 with `bridge link show vmbr1`. **Recover:** restore the isolated stanza from Section 20.7.2 and run `ifreload -a`. Setting `ip_forward` this way also turns routing on for the whole host until reboot. The conntrack-zone lines are taken from the Administration Guide's masquerading example, which applies to the iptables-based firewall.
 :::
 
 ## 20.8 Connecting VMs and containers to a bridge

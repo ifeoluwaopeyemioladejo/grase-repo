@@ -84,7 +84,7 @@ qm disk import 100 /root/disk.qcow2 local-lvm
 qm migrate 100 pve02 --online --with-local-disks \
   --targetstorage local-lvm
 qm guest cmd 100 network-get-interfaces   # needs qemu-guest-agent
-qm terminal 9000                          # serial console (Ctrl+O exits)
+qm terminal 110                           # serial console (Ctrl+O exits)
 qm unlock 100                             # clear a stale lock
 qm destroy 190 --purge 1
 ```
@@ -197,7 +197,7 @@ pvesm add nfs nas-nfs --server 192.168.10.20 \
   --export /srv/nfs/proxmox --content backup,iso
 pvesm add zfspool tank-zfs --pool tank --content images,rootdir
 pvesm set nas-nfs --disable 1              # temporarily disable
-pvesm path local-lvm:vm-100-disk-1         # map volume ID to device path
+pvesm path local-lvm:vm-100-disk-0         # map volume ID to device path
 pvesm prune-backups nas-nfs --vmid 201 --keep-last 4 --dry-run 1
 pvesm free nas-nfs:backup/vzdump-lxc-200-<TIMESTAMP>.tar.zst
 pvesm remove nas-smb
@@ -239,7 +239,7 @@ pvecm updatecerts
 
 ```bash
 # On pve01: create the cluster using the corosync network on eno2
-pvecm create <CLUSTER-NAME> --link0 10.0.0.10
+pvecm create htlab --link0 10.0.0.10
 # On pve02: join through pve01, using pve02's own corosync address
 pvecm add 192.168.10.10 --link0 10.0.0.11
 pvecm status                    # quorum information and member list
@@ -452,7 +452,7 @@ pveum acl list
 
 ```text
 pveam update
-pveam available [--section system|turnkeylinux]
+pveam available [--section system|turnkeylinux|mail]
 pveam download <storage> <template>
 pveam list <storage>
 pveam remove <template-volume-id>
@@ -490,6 +490,7 @@ ha-manager remove <sid>
 ha-manager migrate | relocate <sid> <node>
 ha-manager rules add | set | remove | list | config ...
 ha-manager crm-command node-maintenance enable | disable <node>
+ha-manager crm-command disarm-ha freeze|ignore  /  arm-ha
 ```
 
 A service ID (`sid`) is the guest type and ID, for example `vm:110` or `ct:202`.
@@ -512,7 +513,7 @@ ha-manager remove vm:110
 
 **Expected result.** `status` lists the quorum state, the current cluster resource manager (CRM) master, each node's local resource manager (LRM) state, and each service with its node and state (`started`, `stopped`, `fence`, `recovery` and so on). Configuration commands return silently, and changes appear in `status` within a few seconds.
 
-**Required privileges.** Root. API equivalents: `Sys.Console` and `Sys.Modify` for HA configuration, plus `VM.PowerMgmt` on the guests.
+**Required privileges.** Root. API equivalents: `Sys.Console` on `/` for HA configuration and commands, `Sys.Audit` to view status and configuration.
 
 **Safety considerations.**
 

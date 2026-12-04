@@ -208,6 +208,7 @@ Notes make the backup list readable. The template may contain these variables, f
 - `{{vmid}}` — the guest ID
 - `{{node}}` — the host, such as `pve01`
 - `{{cluster}}` — the cluster name, if any
+- `{{uid}}` — the guest's unique identity (new in Proxmox VE 9.3; older nodes in a cluster refuse jobs that use it)
 
 A template like `{{guestname}} on {{node}} ({{vmid}})` produces notes such as "ct-files01 on pve01 (201)".
 
@@ -224,7 +225,7 @@ Preview what a policy would remove before trusting it:
 
 ```bash
 pvesm prune-backups data-hdd --vmid 201 \
-  --prune-backups keep-last=3 --dry-run
+  --keep-last 3 --dry-run 1
 ```
 
 The output lists each backup with `keep` or `remove`. In the web interface, the storage's **Backups** view has a **Prune group** button that shows the same preview.
@@ -233,7 +234,7 @@ The output lists each backup with `keep` or `remove`. In the web interface, the 
 **Pruning deletes backups.** Running `pvesm prune-backups` without `--dry-run`, or tightening a job's retention, permanently removes older archives on the next run. Always run with `--dry-run` first and read every `remove` line. There is no undo; protect any backup you must keep (Section 31.8) before changing retention.
 :::
 
-The older `maxfiles` option is deprecated in favour of `prune-backups`; if you meet it in an older guide, translate it to `keep-last`.
+The older `maxfiles` option was deprecated in Proxmox VE 7 and has been dropped in Proxmox VE 9; if you meet it in an older guide, translate it to `keep-last`.
 
 ## 31.8 Protected backups
 
@@ -319,7 +320,7 @@ A backup that fails silently is worse than none, because you believe you are pro
 
 1. In **Datacenter → Notifications**, confirm a target that delivers to `alerts@example.com` exists (Chapter 8).
 2. Check that a matcher sends backup events (type `vzdump`) to that target. The default matcher sends everything to the default target.
-3. In each backup job's **General** tab, leave **Notification mode** using the notification system (the default). A legacy mode that emails a fixed address directly still exists but may be removed in a future release.
+3. In each backup job's **Notifications** tab, leave **Use global notification settings** selected (the default). The legacy option, **Use sendmail to send an email (legacy)**, emails fixed recipients directly but may be removed in a future release.
 4. Test: send a test notification from the target and confirm it arrives.
 
 ::: note
@@ -371,7 +372,7 @@ A restored `ct-files01` has the same hostname and static IP (192.168.10.201) as 
 ### 31.13.2 Restoring a container in the web interface
 
 1. Select **Datacenter → pve01 → nas-nfs** (or `data-hdd`) → **Backups**, and pick the newest archive for 201.
-2. Click **Restore**. Set **CT** (the target ID) to `9201`, **Storage** to `tank-zfs`. Tick **Unprivileged container** to keep it unprivileged. Leave **Start after restore** unticked.
+2. Click **Restore**. Set **CT** (the target ID) to `9201`, **Storage** to `tank-zfs`. Leave **Privilege Level** at **From Backup** (the backup is unprivileged). Leave **Start after restore** unticked.
 3. Click **Restore** and wait for the task to finish.
 4. Select the new CT 9201 → **Options**: set **Start at boot** to No.
 5. **Resources**: `mp0` is the bind mount of `/tank/shared` — the *live* share. Select it and **Remove** it before the first start (this removes only the configuration entry, not the host data). Bind-mount entries can only be changed by `root@pam`; if the button is unavailable, use the command line below.
@@ -380,7 +381,7 @@ A restored `ct-files01` has the same hostname and static IP (192.168.10.201) as 
 
 ::: {.screenshot id="fig-31-07"}
 **Figure 31.7 —** Restore dialog for a container backup to ID 9201.
-*Capture:* Storage nas-nfs → Backups → select vzdump-lxc-201 → Restore. CT 9201, Storage tank-zfs, Unprivileged container ticked, Start after restore unticked.
+*Capture:* Storage nas-nfs → Backups → select vzdump-lxc-201 → Restore. CT 9201, Storage tank-zfs, Privilege Level "From Backup", Start after restore unticked.
 :::
 
 ::: {.screenshot id="fig-31-08"}

@@ -104,7 +104,7 @@ Ceph moves a lot of data between nodes: every write is sent to three OSDs on thr
 - **Keep corosync separate.** Ceph recovery traffic must never share the corosync link; a saturated link delays corosync tokens, which can break quorum and — with HA — fence nodes.
 - **Redundancy:** bonded links to two switches remove the network as a single point of failure in production.
 
-For an HT Lab example design, Ceph's public network could use the STORAGE VLAN 40 (192.168.40.0/24) with a separate, dedicated cluster network on additional NICs, while corosync stays on `eno2` 10.0.0.0/24. Your real addressing will depend on how many network ports your nodes have.
+For an HT Lab example design, Ceph's public network could use 10.1.0.0/24 with a separate cluster network on 10.2.0.0/24, both on dedicated NICs, while corosync stays on `eno2` 10.0.0.0/24. Your real addressing will depend on how many network ports your nodes have.
 
 ## 43.7 Hardware requirements
 
@@ -113,7 +113,7 @@ For an HT Lab example design, Ceph's public network could use the STORAGE VLAN 4
 | Nodes | 3 | 3 minimum; 4+ preferred for self-healing |
 | Network | 1 GbE (slow, lab only) | 10 GbE or faster, redundant, separate Ceph and corosync |
 | OSD disks | Any spare disk per node | Enterprise SSD/NVMe with power-loss protection (PLP) |
-| RAM | 4 GB extra per node in nested lab | Host + guests + about 4–5 GiB per OSD + MON/MGR |
+| RAM | 4 GB extra per node in nested lab | Host + guests + at least 8 GiB per OSD (recommended) + MON/MGR |
 | CPU | 2 vCPUs per nested node | Sufficient cores for guests plus OSD processing |
 | Disk controller | — | HBA or IT-mode controller; no hardware RAID beneath OSDs |
 
@@ -125,10 +125,10 @@ Table 43.1 — Ceph hardware guidance (summary; check current Proxmox recommenda
 
 ## 43.8 Ceph in Proxmox VE 9.3
 
-Proxmox VE packages and tests Ceph releases in its own repositories. In Proxmox VE 9.3 the default and stable Ceph release is **Ceph Tentacle (20.2)**. The newer **Ceph Umbrella (21.2)** is also offered, but as a technology preview — not for production. Ceph has its own repositories with enterprise and no-subscription variants, just like Proxmox VE itself; the installation wizard configures them.
+Proxmox VE packages and tests Ceph releases in its own repositories. In Proxmox VE 9.3 the default and stable Ceph release is **Ceph Tentacle (20.2)**. The newer **Ceph Umbrella (21.2)** is supported as an opt-in choice since late 2026; Tentacle remains the default for new setups. Ceph has its own repositories with enterprise and no-subscription variants, just like Proxmox VE itself; the installation wizard configures them.
 
 ::: version
-**Earlier versions.** Proxmox VE 9.0 shipped with Ceph Squid (19.2) as its default, and Proxmox VE 8.x used Reef and Squid. Upgrading Ceph is a separate, documented procedure from upgrading Proxmox VE. Always read the official upgrade guide for the specific Ceph release pair before upgrading.
+**Earlier versions.** Proxmox VE 9.0 shipped with Ceph Squid (19.2) as its default (Tentacle became the default during the 9.1 cycle), and Proxmox VE 8.x used Reef and Squid. Upgrading Ceph is a separate, documented procedure from upgrading Proxmox VE. Always read the official upgrade guide for the specific Ceph release pair before upgrading.
 :::
 
 ### 43.8.1 Overview of the GUI installation wizard
@@ -171,7 +171,7 @@ The `pveceph` tool wraps common tasks; `ceph` is the native Ceph command. A typi
 pveceph install --repository no-subscription
 
 # on the first node: initial configuration with the public network
-pveceph init --network 192.168.40.0/24
+pveceph init --network 10.1.0.0/24 --cluster-network 10.2.0.0/24
 
 # on each node: create a monitor and a manager
 pveceph mon create

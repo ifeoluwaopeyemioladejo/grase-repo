@@ -142,7 +142,7 @@ Earlier versions of Proxmox VE used **HA groups** to say which nodes a resource 
 
 ### 42.5.1 Failback
 
-By default a node affinity rule has **failback** enabled: when a higher-priority node returns after a failure, the resource migrates back to it automatically. That is usually what you want in a small cluster, but a failback causes a short migration of its own. If you would rather move guests back at a quiet time, disable failback for that rule.
+By default each HA resource has **failback** enabled: when a higher-priority node in its node affinity rule returns after a failure, the resource migrates back to it automatically. That is usually what you want in a small cluster, but a failback causes a short migration of its own. If you would rather move guests back at a quiet time, disable failback on the resource (`ha-manager set vm:110 --failback 0`).
 
 ## 42.6 Walkthrough: making vm-docker01 highly available
 
@@ -183,7 +183,7 @@ pvesr status
 
 ### 42.6.4 Create a node affinity rule — GUI
 
-1. In **Datacenter → HA → Affinity Rules** (the exact label may vary slightly by minor version), add a **Node Affinity** rule.
+1. In **Datacenter → HA → Affinity Rules**, add a **Node Affinity** rule.
 2. Name it `prefer-pve01`. Resources: `vm:110`. Nodes: `pve01` priority 2, `pve02` priority 1. Leave *strict* off, so that the guest may run on `pve03` if both preferred nodes are unavailable.
 3. Save.
 
@@ -216,7 +216,7 @@ service vm:110 (pve01, started)
 
 An LRM shows `idle` when it currently has no HA resources to manage.
 
-A resource affinity rule to keep two hypothetical redundant web VMs apart would look like this (check `man ha-manager` for the options in your version):
+A resource affinity rule to keep two hypothetical redundant web VMs apart would look like this:
 
 ```bash
 ha-manager rules add resource-affinity keep-web-apart \

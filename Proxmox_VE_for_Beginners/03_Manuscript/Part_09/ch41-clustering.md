@@ -67,7 +67,7 @@ Proxmox VE supports clusters well beyond the size of any small business; the pra
 
 **Corosync** is the open-source group communication engine that nodes use to know who is alive and to deliver cluster messages in a guaranteed order. Proxmox VE uses corosync version 3, which sends its traffic through the **Kronosnet** (knet) transport. Kronosnet supports several independent network **links** per node and fails over between them automatically, which is how a cluster can survive the loss of one network path.
 
-Corosync is not heavy on bandwidth, but it is **very sensitive to latency and jitter**. Every node sends regular "I am alive" tokens; if a token does not come back in time, the cluster assumes something is wrong and may reconfigure membership. The official guidance is that cluster nodes need a reliable, LAN-quality network; the figure commonly quoted from the Proxmox documentation and staff is a round-trip latency **under 5 milliseconds** between all nodes, and in practice well-run clusters see far less (often below 1 ms). This is why:
+Corosync is not heavy on bandwidth, but it is **very sensitive to latency and jitter**. Every node sends regular "I am alive" tokens; if a token does not come back in time, the cluster assumes something is wrong and may reconfigure membership. The Proxmox VE administration guide requires a reliable network with latencies **under 5 milliseconds** (LAN performance) between all nodes; above around 10 ms, operation becomes unlikely with more than three nodes. In practice, well-run clusters see far less (often below 1 ms). This is why:
 
 - stretching a cluster between two buildings over a slow or shared link is a bad idea;
 - corosync should **not** share a busy link with backups, storage traffic or live migration, which can saturate the link and delay tokens;
@@ -110,7 +110,7 @@ The QDevice:
 
 - runs on a separate host — a small Debian machine, a Raspberry Pi-class device or a VM on *another* system (never a guest on the cluster it arbitrates, because it would vanish with the node that hosts it);
 - does **not** need to run Proxmox VE and does not store guests;
-- communicates over TCP (port 5403 by default), so it is less latency-sensitive than corosync itself, but it should still be on a reliable local network;
+- communicates over TCP (port 5403 by default) and, unlike corosync, is not bound by the low-latency requirement — it can even run outside the cluster's LAN, although a reliable connection is still wise;
 - is mainly recommended for clusters with an **even** number of nodes. The Proxmox documentation advises against a QDevice on odd-numbered clusters unless you fully understand the trade-offs, because in that configuration the QDevice's vote behaviour can make the cluster less, not more, tolerant in some failure combinations.
 
 In HT Lab the `pve03` position (192.168.10.13) doubles as the QDevice host if you have only two full Proxmox VE nodes.
@@ -426,9 +426,9 @@ The nested lab runs on the isolated bridge `vmbr1` (10.99.0.0/24, no physical po
 
 | VM ID | VM name | Hostname inside | Address on vmbr1 |
 |---|---|---|---|
-| 141 | vm-npve01 | pve01.nested.htlab.internal | 10.99.0.10/24 |
-| 142 | vm-npve02 | pve02.nested.htlab.internal | 10.99.0.11/24 |
-| 143 | vm-npve03 | pve03.nested.htlab.internal | 10.99.0.13/24 |
+| 141 | pve01-nested | pve01.nested.htlab.internal | 10.99.0.10/24 |
+| 142 | pve02-nested | pve02.nested.htlab.internal | 10.99.0.11/24 |
+| 143 | pve03-nested | pve03.nested.htlab.internal | 10.99.0.13/24 |
 
 Table 41.4 — Nested practice cluster (separate domain, isolated bridge)
 

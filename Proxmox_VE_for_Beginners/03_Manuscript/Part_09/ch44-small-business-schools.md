@@ -142,7 +142,7 @@ The CLI equivalents use `pveum` (Chapter 8):
 pveum pool add pool-dev --comment "Developer test guests"
 pveum pool modify pool-dev --vms 200
 pveum user add devtest@pve --comment "Temporary test account" \
-  --expire 0
+  --expire $(date -d '+30 days' +%s)   # account expires in 30 days
 pveum acl modify /pool/pool-dev --users devtest@pve --roles PVEVMUser
 pveum user permissions devtest@pve
 ```

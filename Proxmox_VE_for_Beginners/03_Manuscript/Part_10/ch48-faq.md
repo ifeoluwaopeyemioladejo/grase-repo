@@ -55,7 +55,7 @@ Only during installation and for emergencies. Once Proxmox VE is installed, you 
 
 ### 48.2.6 I see a security warning in my browser when I open the web interface. Is something wrong?
 
-No. Proxmox VE generates a self-signed certificate during installation, so your browser cannot verify it against a public certificate authority and warns you. The connection is still encrypted. Check that the address is exactly your host's address and port 8006, then accept the warning for your lab. Later you can replace the certificate: Proxmox VE has a built-in ACME client that can obtain a certificate from Let's Encrypt using a DNS challenge, or you can upload a certificate from an internal certificate authority. Do not expose port 8006 to the internet merely to make an HTTP challenge work. Chapter 7 explains the first login and Chapter 38 covers certificates.
+No. Proxmox VE generates a self-signed certificate during installation, so your browser cannot verify it against a public certificate authority and warns you. The connection is still encrypted. Check that the address is exactly your host's address and port 8006, then accept the warning for your lab. Later you can replace the certificate: Proxmox VE has a built-in ACME client that can obtain a certificate from Let's Encrypt (the DNS challenge suits a lab, because the HTTP challenge needs port 80 on the node reachable from the internet), or you can upload a certificate from an internal certificate authority. Never expose the host to the internet merely to make an HTTP challenge work. Chapter 7 explains the first login and Chapter 38 covers certificates.
 
 ### 48.2.7 What should I do first after installation?
 
@@ -113,7 +113,7 @@ Not to start. A single 1 Gigabit Ethernet (GbE) port is enough for a home or sma
 
 ### 48.3.9 Does Proxmox VE run on ARM computers such as the Raspberry Pi?
 
-Officially, no. Proxmox VE is built and supported for 64-bit x86 (amd64) processors only. Community projects have ported it to ARM64 boards, and you will see enthusiasts running them, but they are unofficial, may lag behind security updates and cannot receive Proxmox support. A Raspberry Pi is, however, a reasonable choice for a supporting role, such as a Corosync QDevice that provides a tie-breaking vote for a two-node cluster (Chapter 41), because the QDevice software is a normal Debian package rather than Proxmox VE itself. For the main HT Lab host, use x86 hardware.
+Not on a Raspberry Pi. Since Proxmox VE 9.2 there is native 64-bit ARM (arm64) support, but it is fully supported only on specific server platforms (NVIDIA Grace Hopper and Vera), best-effort on other UEFI/ACPI-based ARMv9-A hardware, and device-tree-only single-board computers such as the Raspberry Pi are not supported. A Raspberry Pi is, however, a reasonable choice for a supporting role, such as a Corosync QDevice that provides a tie-breaking vote for a two-node cluster (Chapter 41), because the QDevice software is a normal Debian package rather than Proxmox VE itself. For the main HT Lab host, use x86 hardware.
 
 ### 48.3.10 What uninterruptible power supply (UPS) should I use and how do I make the host shut down cleanly?
 
@@ -135,7 +135,7 @@ Most Wi-Fi access points only accept frames from the one MAC address that authen
 
 ### 48.4.4 My second network card has a different name from the book. Is that a problem?
 
-No. Linux names interfaces according to where the hardware sits (for example `enp1s0`, `eno1` or `enp0s31f6`), so names differ between machines. This book uses `eno1` and `eno2` as examples; substitute your own names, which you can list with `ip -br link`. Names can occasionally change after firmware updates, a kernel upgrade or adding a new card, which breaks a configuration that refers to the old name. Proxmox VE 9 offers tooling to pin interface names so that they stay stable; check the current network documentation for how to use it before relying on it. Chapter 19 and Chapter 20 explain interface naming.
+No. Linux names interfaces according to where the hardware sits (for example `enp1s0`, `eno1` or `enp0s31f6`), so names differ between machines. This book uses `eno1` and `eno2` as examples; substitute your own names, which you can list with `ip -br link`. Names can occasionally change after firmware updates, a kernel upgrade or adding a new card, which breaks a configuration that refers to the old name. Proxmox VE 9 provides the `pve-network-interface-pinning` tool to pin interface names so that they stay stable; read the network documentation before using it. Chapter 19 and Chapter 20 explain interface naming.
 
 ### 48.4.5 Should my guests use DHCP or static addresses?
 
@@ -295,7 +295,7 @@ Start it in the foreground with debug logging so that you can see the error: `pc
 
 ### 48.8.1 Should I run Docker in an LXC container or a VM?
 
-The Proxmox documentation recommends running application containers such as Docker inside a QEMU virtual machine. A VM gives Docker its own kernel, full isolation from the host and the ability to live-migrate, and Proxmox VE updates cannot break it. Docker inside an LXC container works for many homelab users and uses less RAM, but it requires the "nesting" feature (and sometimes "keyctl"), relies on the host kernel's interaction between two container systems, and has broken after updates in the past; Proxmox VE 9.0's release notes listed a known issue with nested containerisation. HT Lab runs Docker in `vm-docker01` (Chapter 25) for exactly these reasons.
+The Proxmox documentation recommends running application containers such as Docker inside a QEMU virtual machine. A VM gives Docker its own kernel, full isolation from the host and the ability to live-migrate, and Proxmox VE updates cannot break it. Docker inside an LXC container works for many homelab users and uses less RAM, but it requires the "nesting" feature (and sometimes "keyctl"), relies on the host kernel's interaction between two container systems, and has broken after updates in the past (check the release notes' known issues before upgrading). HT Lab runs Docker in `vm-docker01` (Chapter 25) for exactly these reasons.
 
 ### 48.8.2 Can I install Docker directly on the Proxmox VE host?
 

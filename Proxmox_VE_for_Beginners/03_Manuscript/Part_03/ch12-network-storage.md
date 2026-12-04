@@ -333,9 +333,8 @@ a separate file under the private, root-only part of the cluster file system:
 ls -l /etc/pve/priv/storage/
 ```
 
-On current releases you should see `nas-smb.pw`. (Very old versions used
-`/etc/pve/priv/<storage-id>.cred`; you may still meet that name in old
-guides.) Do not copy this file into notes, tickets or screenshots. To change
+On current releases you should see `nas-smb.pw`. (Old guides may mention a `.cred` file
+instead; current releases use `.pw`.) Do not copy this file into notes, tickets or screenshots. To change
 the password later, use **Edit** on the storage in the web interface, or
 `pvesm set nas-smb --password`, then check that the storage is `active`.
 
@@ -511,8 +510,8 @@ In Proxmox you typically add the iSCSI target as an `iscsi` storage (with
 LUN so Proxmox can carve VM disks out of it. Because every node can see the
 LUN, the resulting LVM storage can be shared — which is how many businesses
 run Proxmox on an existing SAN (Storage Area Network). The trade-offs for a
-beginner: thick LVM on iSCSI has no native snapshots (Proxmox VE 9 offers
-volume-chain snapshots as a technology preview, see Section 9.4.2), it cannot
+beginner: thick LVM on iSCSI has no native snapshots (Proxmox VE 9 adds
+optional volume-chain snapshots, see Section 9.4.2), it cannot
 hold ISOs or backups, and it needs a fast, ideally dedicated, network.
 
 HT Lab does not use iSCSI. If you want to experiment, Debian's `targetcli-fb`
