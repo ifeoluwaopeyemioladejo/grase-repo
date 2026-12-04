@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">HT Lab backup architecture (3-2-1)</text>
+<rect x="40" y="70" width="260" height="200" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="170.0" y="93.0" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 guests</text>
+<rect x="60" y="110" width="220" height="32" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="170.0" y="130.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">100 · 101 · 110</text>
+<rect x="60" y="148" width="220" height="32" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="170.0" y="168.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">200 · 201</text>
+<rect x="60" y="186" width="220" height="32" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="170.0" y="206.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">202 (+ pg_dump)</text>
+<rect x="60" y="224" width="220" height="32" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="170.0" y="244.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">203</text>
+<rect x="380" y="60" width="260" height="110" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="510.0" y="101.5" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pbs01 · datastore store1</text>
+<text x="510.0" y="120.2" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">daily 01:00 · dedup</text>
+<text x="510.0" y="139.0" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">verify · prune · GC</text>
+<line x1="300" y1="120" x2="378" y2="115" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="339.0" y="109.5" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">copy 1</text>
+<rect x="380" y="210" width="260" height="90" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
+<text x="510.0" y="241.5" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">nas01 · nas-nfs</text>
+<text x="510.0" y="260.2" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">weekly vzdump (zstd)</text>
+<text x="510.0" y="279.0" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">critical guests 201, 202</text>
+<line x1="300" y1="220" x2="378" y2="250" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="339.0" y="251.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">copy 2</text>
+<rect x="720" y="60" width="250" height="110" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="845.0" y="101.5" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Off-site PBS / encrypted copy</text>
+<text x="845.0" y="120.2" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">sync job</text>
+<text x="845.0" y="139.0" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">(different building)</text>
+<line x1="640" y1="115" x2="718" y2="115" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="679.0" y="107.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">copy 3</text>
+<rect x="40" y="330" width="930" height="200" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="50.0" y="350.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">3-2-1 rule applied</text>
+<text x="60.0" y="375.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">• 3 copies: live data on pve01 + pbs01 + off-site/nas01</text>
+<text x="60.0" y="411.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">• 2 different media/devices: pve01 disks, pbs01 disks, NAS</text>
+<text x="60.0" y="447.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">• 1 off-site: remote PBS sync or encrypted external copy</text>
+<text x="60.0" y="483.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">• Plus: monthly restore test to ID 9xxx on isolated vmbr1 — a backup is only proven by a restore</text>
+</svg>

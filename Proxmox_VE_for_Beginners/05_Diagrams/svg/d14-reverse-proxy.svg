@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Reverse proxy: one public entry point, several internal services</text>
+<rect x="40" y="60" width="200" height="60" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="140.0" y="85.9" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Visitors</text>
+<text x="140.0" y="104.6" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">(internet)</text>
+<rect x="300" y="60" width="240" height="60" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
+<text x="420.0" y="85.9" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">router 203.0.113.10</text>
+<text x="420.0" y="104.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">forwards TCP 80, 443 only</text>
+<line x1="240" y1="90" x2="298" y2="90" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="600" y="50" width="360" height="80" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="780.0" y="76.5" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Let's Encrypt (ACME)</text>
+<text x="780.0" y="95.2" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">issues &amp; renews certificates</text>
+<text x="780.0" y="114.0" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">HTTP-01 or DNS-01 challenge</text>
+<rect x="40" y="170" width="920" height="280" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="50.0" y="190.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">vm-docker01 · 192.168.10.110</text>
+<rect x="320" y="200" width="300" height="70" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="470.0" y="230.9" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Traefik v3 :80 → :443</text>
+<text x="470.0" y="249.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">TLS termination · routing by Host</text>
+<line x1="420" y1="120" x2="420" y2="198" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="780" y1="130" x2="600" y2="200" stroke="#12324f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="730.0" y="165.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">certificates</text>
+<line x1="470" y1="270" x2="200" y2="330" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="80" y="330" width="240" height="90" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="200.0" y="371.1" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">www.example.com</text>
+<text x="200.0" y="388.6" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">nginx static site</text>
+<line x1="470" y1="270" x2="490" y2="330" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="370" y="330" width="240" height="90" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="490.0" y="371.1" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">app.example.com</text>
+<text x="490.0" y="388.6" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">sample web app</text>
+<line x1="470" y1="270" x2="780" y2="330" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="660" y="330" width="240" height="90" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="780.0" y="362.4" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">status.example.com</text>
+<text x="780.0" y="379.9" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">Uptime Kuma</text>
+<text x="780.0" y="397.4" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">(LAN/VPN only)</text>
+<rect x="40" y="475" width="920" height="60" rx="8" fill="#fbe3df" stroke="#12324f" stroke-width="1.6"/>
+<text x="500.0" y="509.9" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">NOT routed: Proxmox web UI https://192.168.10.10:8006 — reachable only on LAN or via WireGuard</text>
+</svg>

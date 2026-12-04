@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">How vCPUs and memory map onto a physical host (example: 8 cores/16 threads, 32 GB)</text>
+<text x="250.0" y="65.0" font-size="17" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">CPU</text>
+<rect x="40" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="63.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T0</text>
+<rect x="92" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="115.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T1</text>
+<rect x="144" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="167.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T2</text>
+<rect x="196" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="219.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T3</text>
+<rect x="248" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="271.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T4</text>
+<rect x="300" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="323.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T5</text>
+<rect x="352" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="375.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T6</text>
+<rect x="404" y="80" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="427.0" y="103.5" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T7</text>
+<rect x="40" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="63.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T8</text>
+<rect x="92" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="115.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T9</text>
+<rect x="144" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="167.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T10</text>
+<rect x="196" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="219.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T11</text>
+<rect x="248" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="271.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T12</text>
+<rect x="300" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="323.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T13</text>
+<rect x="352" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="375.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T14</text>
+<rect x="404" y="125" width="46" height="38" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="427.0" y="148.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">T15</text>
+<text x="250.0" y="190.0" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">16 hardware threads (8 cores × 2)</text>
+<rect x="40" y="205" width="410" height="46" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="245.0" y="232.9" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Linux scheduler time-shares threads among all vCPUs</text>
+<rect x="40" y="270" width="160" height="34" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="120.0" y="291.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">vm-win11</text>
+<rect x="210" y="273" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="226.0" y="291.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="248" y="273" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="264.0" y="291.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="286" y="273" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="302.0" y="291.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="324" y="273" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="340.0" y="291.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="40" y="312" width="160" height="34" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="120.0" y="333.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">vm-docker01</text>
+<rect x="210" y="315" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="226.0" y="333.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="248" y="315" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="264.0" y="333.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="286" y="315" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="302.0" y="333.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="324" y="315" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="340.0" y="333.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="40" y="354" width="160" height="34" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="120.0" y="375.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">vm-debian01</text>
+<rect x="210" y="357" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="226.0" y="375.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="248" y="357" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="264.0" y="375.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="40" y="396" width="160" height="34" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="120.0" y="417.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">CTs 200–203</text>
+<rect x="210" y="399" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="226.0" y="417.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="248" y="399" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="264.0" y="417.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="286" y="399" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="302.0" y="417.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="324" y="399" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="340.0" y="417.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="362" y="399" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="378.0" y="417.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<rect x="400" y="399" width="32" height="28" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="416.0" y="417.2" font-size="12" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">v</text>
+<text x="250.0" y="455.0" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">16 vCPUs allocated on 16 threads ≈ 1:1 here,</text>
+<text x="250.0" y="473.0" font-size="13" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">but vCPUs are time slices, not reserved cores.</text>
+<text x="750.0" y="65.0" font-size="17" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Memory (32 GB)</text>
+<rect x="560" y="80" width="380" height="34.5" rx="8" fill="#b9d3e6" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="101.8" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Host OS + services — 3 GB</text>
+<rect x="560" y="116.5" width="380" height="46.0" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="144.1" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">ZFS ARC (capped) — 4 GB</text>
+<rect x="560" y="164.5" width="380" height="92.0" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="215.1" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">vm-win11 — 8 GB</text>
+<rect x="560" y="258.5" width="380" height="69.0" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="297.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">vm-docker01 — 6 GB</text>
+<rect x="560" y="329.5" width="380" height="23.0" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="345.6" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">vm-debian01 — 2 GB</text>
+<rect x="560" y="354.5" width="380" height="46.0" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="382.1" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Containers — 4 GB</text>
+<rect x="560" y="402.5" width="380" height="57.5" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="750.0" y="435.8" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Free headroom — 5 GB</text>
+<text x="750.0" y="480.0" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Ballooning can reclaim unused VM RAM; never plan for 100%.</text>
+</svg>

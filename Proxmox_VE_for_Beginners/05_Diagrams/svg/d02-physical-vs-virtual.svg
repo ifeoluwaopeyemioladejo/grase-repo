@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Server consolidation: three under-used servers become three VMs on one host</text>
+<rect x="40" y="90" width="120" height="200" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="100.0" y="167.1" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">File server</text>
+<text x="100.0" y="185.9" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">~10% CPU</text>
+<text x="100.0" y="204.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">own PSU,</text>
+<text x="100.0" y="223.4" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">OS, disks</text>
+<rect x="175" y="90" width="120" height="200" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="235.0" y="167.1" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Web server</text>
+<text x="235.0" y="185.9" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">~15% CPU</text>
+<text x="235.0" y="204.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">own PSU,</text>
+<text x="235.0" y="223.4" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">OS, disks</text>
+<rect x="310" y="90" width="120" height="200" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="370.0" y="167.1" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Database</text>
+<text x="370.0" y="185.9" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">~20% CPU</text>
+<text x="370.0" y="204.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">own PSU,</text>
+<text x="370.0" y="223.4" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">OS, disks</text>
+<text x="232.0" y="320.0" font-size="15" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Before: 3 physical machines</text>
+<text x="232.0" y="342.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">3× power, space, maintenance</text>
+<line x1="450" y1="190" x2="540" y2="190" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="495.0" y="184.0" font-size="14" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">virtualise</text>
+<rect x="560" y="70" width="400" height="320" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="570.0" y="90.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">pve01 — one physical host</text>
+<rect x="580" y="110" width="115" height="100" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="637.5" y="155.9" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">VM / CT</text>
+<text x="637.5" y="174.6" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">File server</text>
+<rect x="705" y="110" width="115" height="100" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="762.5" y="155.9" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">VM / CT</text>
+<text x="762.5" y="174.6" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Web server</text>
+<rect x="830" y="110" width="115" height="100" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="887.5" y="155.9" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">VM / CT</text>
+<text x="887.5" y="174.6" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Database</text>
+<rect x="580" y="225" width="365" height="55" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="762.5" y="257.8" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Proxmox VE (KVM + LXC)</text>
+<rect x="580" y="295" width="365" height="55" rx="8" fill="#d9dee5" stroke="#12324f" stroke-width="1.6"/>
+<text x="762.5" y="327.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Shared CPU · RAM · storage · NIC</text>
+<text x="760.0" y="420.0" font-size="15" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">After: 1 host, combined load, easier backup and migration</text>
+<text x="760.0" y="445.0" font-size="13" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">Trade-off: the host becomes a single point of failure → plan backups (Part 7)</text>
+</svg>

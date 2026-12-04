@@ -1,0 +1,21 @@
+/* EPUB / Kindle stylesheet: simple, reflowable, reader-font friendly */
+body { line-height: 1.45; }
+h1, h2, h3 { font-family: sans-serif; color: #12324f; page-break-after: avoid; }
+h1 { font-size: 1.6em; margin-top: 1.5em; border-bottom: 2px solid #1f7a7a; }
+h2 { font-size: 1.25em; } h3 { font-size: 1.05em; color: #1f7a7a; }
+pre { font-family: monospace; font-size: 0.78em; white-space: pre-wrap; word-wrap: break-word;
+      background: #f3f5f8; border-left: 3px solid #1f7a7a; padding: 0.5em; }
+code { font-family: monospace; font-size: 0.9em; }
+table { border-collapse: collapse; font-size: 0.85em; width: 100%; }
+th { background: #12324f; color: #fff; padding: 0.3em; text-align: left; }
+td { border-bottom: 1px solid #ccc; padding: 0.3em; vertical-align: top; }
+img { max-width: 100%; }
+figcaption, .caption { font-size: 0.85em; color: #555; text-align: center; }
+div.callout { border-left: 4px solid #12324f; background: #eef3f8; padding: 0.4em 0.7em; margin: 1em 0; }
+div.warning { border-left-color: #a33a2a; background: #fbeae6; }
+div.tip { border-left-color: #1f7a7a; background: #e8f4f1; }
+div.version { border-left-color: #c98a00; background: #fbf3df; }
+div.production { border-left-color: #5b3f86; background: #f1edf7; }
+.box-label { font-weight: bold; text-transform: uppercase; font-size: 0.75em; letter-spacing: 0.08em; }
+div.screenshot { border: 1px dashed #777; padding: 0.5em; margin: 1em 0; text-align: center; font-size: 0.85em; color: #555; }
+.shot-label { color: #a33a2a; font-size: 0.75em; }

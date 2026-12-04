@@ -1,0 +1,164 @@
+# Index terms: "Label|pattern1;pattern2". Case-sensitive literal match. Draft — editorial review required.
+3-2-1 backup rule|3-2-1
+ACME|ACME
+ACL (access control list)|ACL;ACLs
+AllowedIPs|AllowedIPs
+AMD-V|AMD-V
+API tokens|API token;API tokens
+apt full-upgrade|apt full-upgrade
+ARC (ZFS cache)|ARC
+ashift|ashift
+backup modes|snapshot mode;suspend mode;stop mode
+ballooning|ballooning;balloon
+bind mount|bind mount;bind mounts;bind-mounted
+BIOS|BIOS
+bridge, Linux|Linux bridge;vmbr0
+Ceph|Ceph
+certificates, TLS|TLS certificate;certificates
+checksum|checksum;checksums;sha256sum
+chrony|chrony
+cloning|clone;cloning;linked clone;full clone
+cloud-init|cloud-init
+cluster|pvecm;cluster
+Corosync|Corosync;corosync
+CPU type|CPU type
+ct-db01|ct-db01
+ct-debian01|ct-debian01
+ct-files01|ct-files01
+ct-wg01|ct-wg01
+Datacenter view|Datacenter
+deb822 repository format|deb822
+Debian 13 (Trixie)|Trixie
+deduplication|deduplication
+df|df -h
+DHCP|DHCP
+directory storage|directory storage;Directory storage
+disaster recovery|disaster recovery
+DNS|DNS
+DNS-01 challenge|DNS-01
+Docker|Docker
+Docker Compose|docker compose;Docker Compose;compose.yaml
+ECC memory|ECC
+EFI disk|EFI disk
+enterprise repository|pve-enterprise;enterprise repository
+ESXi|ESXi
+firewall|firewall;pve-firewall
+garbage collection|garbage collection
+gateway|gateway
+guest agent, QEMU|qemu-guest-agent;guest agent
+HA (high availability)|high availability;ha-manager
+htadmin|htadmin
+HT Lab|HT Lab
+HTTP-01 challenge|HTTP-01
+Hyper-V|Hyper-V
+hypervisor|hypervisor
+idmap|idmap;lxc.idmap
+IOMMU|IOMMU
+IP set|IP set;ipset
+iSCSI|iSCSI
+ISO image|ISO image;ISO images
+journalctl|journalctl
+KVM|KVM
+Let's Encrypt|Let's Encrypt
+live migration|live migration
+local-lvm|local-lvm
+lsblk|lsblk
+LVM|LVM
+LVM-thin|LVM-thin
+LXC|LXC
+MAC address|MAC address
+MariaDB|MariaDB
+migration|migration;migrate
+mount points (LXC)|mount point;mp0
+NAT|NAT
+nesting (LXC)|nesting
+NFS|NFS
+nginx|nginx;Nginx
+Nginx Proxy Manager|Nginx Proxy Manager
+no-subscription repository|pve-no-subscription;no-subscription
+notifications|notification;notifications
+NUMA|NUMA
+numeric IDs (rsync)|--numeric-ids
+NVMe|NVMe
+OVF / OVA|OVF;OVA
+OVMF (UEFI)|OVMF
+pct|pct
+PBS (Proxmox Backup Server)|Proxmox Backup Server;PBS
+pg_dump|pg_dump
+pg_hba.conf|pg_hba.conf
+port forwarding|port forward;port forwarding
+PostgreSQL|PostgreSQL
+privileged container|privileged container;privileged containers
+Proxmox Datacenter Manager|Datacenter Manager
+prune|prune;prune-backups
+pve01|pve01
+pve02|pve02
+pveam|pveam
+pvesh|pvesh
+pvesm|pvesm
+pveum|pveum
+pveversion|pveversion
+qcow2|qcow2;QCOW2
+qm|qm
+qmrestore|qmrestore
+QDevice|QDevice
+QEMU|QEMU
+quorum|quorum;quorate
+RAID|RAID
+RAIDZ|RAIDZ
+replication (storage)|pvesr;storage replication
+retention|retention
+reverse proxy|reverse proxy
+RPO|RPO
+RTO|RTO
+rsync|rsync
+Samba|Samba;smb.conf
+scrub|scrub
+Secure Boot|Secure Boot
+security groups|security group;security groups
+SMART|SMART;smartctl
+SMB/CIFS|SMB;CIFS
+snapshot|snapshot;snapshots
+SSH|SSH
+SSD|SSD;SSDs
+ss|ss -tulpn
+subnet|subnet;CIDR
+subscription|subscription
+sudo|sudo;sudoers
+swap|swap
+systemctl|systemctl
+tags|tags
+template|template;templates
+TFA (two-factor authentication)|two-factor;TFA;TOTP
+thin provisioning|thin provisioning;thin-provisioned
+Traefik|Traefik
+two-node cluster|two-node
+UEFI|UEFI
+UID/GID mapping|UID mapping;100000
+unprivileged container|unprivileged
+UPS|UPS
+Uptime Kuma|Uptime Kuma
+vCPU|vCPU;vCPUs
+verification jobs|verification job;verify job
+VirtIO|VirtIO
+VirtualBox|VirtualBox
+VLAN|VLAN;VLANs
+vm-debian01|vm-debian01
+vm-docker01|vm-docker01
+vm-win11|vm-win11
+VMware|VMware
+vmbr1|vmbr1
+VMDK|VMDK
+VHDX|VHDX
+volumes (Docker)|Docker volume;volumes
+vTPM|TPM
+VT-x|VT-x
+VT-d|VT-d
+vzdump|vzdump
+watchdog|watchdog;fencing
+Windows 11|Windows 11
+WireGuard|WireGuard
+wg-quick|wg-quick
+ZFS|ZFS
+zpool|zpool
+zfs (command)|zfs list;zfs set;zfs snapshot

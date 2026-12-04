@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">LXC system container versus Docker application container</text>
+<rect x="30" y="55" width="450" height="380" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="40.0" y="75.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">LXC system container (ct-files01)</text>
+<rect x="50" y="90" width="410" height="40" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="255.0" y="115.2" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">systemd (init) — PID 1</text>
+<rect x="50" y="145" width="130" height="45" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="115.0" y="172.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">smbd</text>
+<rect x="190" y="145" width="130" height="45" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="255.0" y="172.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">sshd</text>
+<rect x="330" y="145" width="130" height="45" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="395.0" y="172.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">cron</text>
+<rect x="50" y="200" width="130" height="45" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="115.0" y="227.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">rsyslog</text>
+<rect x="190" y="200" width="130" height="45" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="255.0" y="227.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">apt updates</text>
+<rect x="50" y="265" width="410" height="45" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="255.0" y="292.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Full Debian userspace (managed like a small server)</text>
+<rect x="50" y="325" width="410" height="45" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="255.0" y="352.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Runs directly on the Proxmox host kernel</text>
+<text x="255.0" y="400.0" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">Long-lived, you log in and administer it</text>
+<rect x="520" y="55" width="450" height="380" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="530.0" y="75.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">Docker inside vm-docker01 (VM)</text>
+<rect x="540" y="90" width="130" height="70" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="605.0" y="121.2" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">nginx</text>
+<text x="605.0" y="138.7" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">nginx:stable</text>
+<rect x="680" y="90" width="130" height="70" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="745.0" y="121.2" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">traefik</text>
+<text x="745.0" y="138.7" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">traefik:v3</text>
+<rect x="820" y="90" width="130" height="70" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="885.0" y="121.2" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">uptime-kuma</text>
+<text x="885.0" y="138.7" font-size="12" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">louislam/uptime-kuma</text>
+<rect x="540" y="175" width="410" height="40" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="745.0" y="200.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">One main process per container</text>
+<rect x="540" y="225" width="410" height="40" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="745.0" y="250.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Image layers (read-only) + volume (data)</text>
+<rect x="540" y="275" width="410" height="40" rx="8" fill="#b9d3e6" stroke="#12324f" stroke-width="1.6"/>
+<text x="745.0" y="300.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Docker Engine + Compose</text>
+<rect x="540" y="325" width="410" height="45" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="745.0" y="352.8" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">VM guest kernel (isolated from host)</text>
+<text x="745.0" y="400.0" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">Disposable, rebuilt from images; data lives in volumes</text>
+<text x="500.0" y="462.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Rule of thumb in this book: system services → LXC; Docker stacks → a VM (Chapter 25).</text>
+</svg>

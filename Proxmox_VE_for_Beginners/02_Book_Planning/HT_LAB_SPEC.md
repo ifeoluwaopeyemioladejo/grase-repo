@@ -47,7 +47,7 @@ Version-specific facts MUST be checked against official docs (pve.proxmox.com/wi
 
 Management network: **192.168.10.0/24**, gateway 192.168.10.1, DNS 192.168.10.1 (upstream 1.1.1.1 / 9.9.9.9 as examples).
 
-Reference hardware for pve01 (example only): used business workstation, 6–8 core CPU with VT-x/AMD-V, 32 GB RAM, 500 GB NVMe (OS + local-lvm), 2 × 2 TB SATA HDD (later ZFS mirror `tank`), 1 GbE onboard NIC (`eno1`), optional second NIC.
+Reference hardware for pve01 (example only): used business workstation, 6–8 core CPU with VT-x/AMD-V, 32 GB RAM, 500 GB NVMe (OS + local-lvm), 2 × 2 TB SATA HDD (later ZFS mirror `tank`), 1 × 1 TB spare SATA disk (directory storage `data-hdd`, Ch 10), 1 GbE onboard NIC (`eno1`), optional second NIC.
 
 > NIC naming: the book uses **`eno1`** for the first physical interface and **`eno2`** for the second in examples, and explains that names differ per machine (`enp1s0`, `eno1`, `enp0s31f6`, …). Readers must substitute their own. Proxmox VE 9 offers interface-name pinning (e.g. to `nic0`); mention it only after verifying the current tooling in official docs.
 
@@ -57,7 +57,7 @@ Reference hardware for pve01 (example only): used business workstation, 6–8 co
 |---|---|---|---|
 | `local` | Directory | /var/lib/vz | ISO images, container templates, backups (early chapters only) |
 | `local-lvm` | LVM-thin | pve/data | VM disks, CT volumes |
-| `data-hdd` | Directory | /mnt/data-hdd (ext4 on second disk, Ch 10) | backups, ISOs |
+| `data-hdd` | Directory | /mnt/data-hdd via CLI, or /mnt/pve/data-hdd when created in the GUI (ext4 on the spare 1 TB disk, Ch 10) | backups, ISOs |
 | `tank-zfs` | ZFS pool | pool `tank` (mirror of 2 HDDs, Ch 11) | VM disks, CT volumes |
 | `nas-nfs` | NFS | nas01:/srv/nfs/proxmox | backups, ISOs |
 | `nas-smb` | SMB/CIFS | //nas01/proxmox | backups, ISOs |

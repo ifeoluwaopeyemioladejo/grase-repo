@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Snapshot versus backup</text>
+<rect x="30" y="60" width="450" height="330" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="40.0" y="80.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">Snapshot</text>
+<rect x="60" y="100" width="390" height="70" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="255.0" y="140.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">VM disk on tank-zfs (live data)</text>
+<rect x="60" y="190" width="390" height="60" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="255.0" y="225.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">@pre-upgrade (same pool, same disks)</text>
+<line x1="255" y1="170" x2="255" y2="188" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="255.0" y="285.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">✓ instant, ideal before risky changes</text>
+<text x="255.0" y="310.0" font-size="14" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">✗ lost if the pool or host is lost</text>
+<text x="255.0" y="335.0" font-size="14" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">✗ slows/occupies space if kept long</text>
+<rect x="520" y="60" width="450" height="330" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="530.0" y="80.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="start">Backup</text>
+<rect x="550" y="100" width="180" height="70" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="640.0" y="140.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">pve01 guest</text>
+<rect x="770" y="100" width="180" height="70" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="860.0" y="140.2" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pbs01 datastore</text>
+<line x1="730" y1="135" x2="768" y2="135" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="770" y="190" width="180" height="60" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="860.0" y="225.2" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">off-site copy</text>
+<line x1="860" y1="170" x2="860" y2="188" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="745.0" y="285.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">✓ independent copy on other hardware</text>
+<text x="745.0" y="310.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">✓ survives host failure, deletion, ransomware*</text>
+<text x="745.0" y="335.0" font-size="14" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">✗ takes longer to create and restore</text>
+<text x="500.0" y="430.0" font-size="14" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Use snapshots for short-term rollback; use backups for recovery. *if credentials are separated.</text>
+</svg>

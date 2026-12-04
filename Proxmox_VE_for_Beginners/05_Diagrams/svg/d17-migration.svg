@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Migrating ct-files01 from pve-old to pve01</text>
+<rect x="40" y="70" width="300" height="200" rx="8" fill="#b9d3e6" stroke="#12324f" stroke-width="1.6"/>
+<text x="190.0" y="93.0" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve-old · 192.168.10.9</text>
+<text x="190.0" y="111.8" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">Proxmox VE 8.4</text>
+<rect x="60" y="140" width="260" height="45" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="190.0" y="167.4" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">CT 201 config + rootfs</text>
+<rect x="60" y="200" width="260" height="50" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="190.0" y="221.4" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">/mnt/data/shared</text>
+<text x="190.0" y="237.7" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">1.2 TB bind mount</text>
+<rect x="660" y="70" width="300" height="200" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="810.0" y="93.0" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 · 192.168.10.10</text>
+<text x="810.0" y="111.8" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">Proxmox VE 9.3</text>
+<rect x="680" y="140" width="260" height="45" rx="8" fill="#e6f2ee" stroke="#12324f" stroke-width="1.6"/>
+<text x="810.0" y="167.4" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">CT 201 restored</text>
+<rect x="680" y="200" width="260" height="50" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="810.0" y="221.4" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">/tank/shared</text>
+<text x="810.0" y="237.7" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">(ZFS dataset)</text>
+<line x1="322" y1="162" x2="678" y2="162" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="500.0" y="156.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">① vzdump → copy → pct restore (container only)</text>
+<line x1="322" y1="225" x2="678" y2="225" stroke="#12324f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="500.0" y="243.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">② rsync -aHAX --numeric-ids over SSH (data)</text>
+<text x="60.0" y="320.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">1  Plan: space, IDs, bridges, UID mapping, downtime window</text>
+<text x="60.0" y="353.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">2  Initial rsync while service runs (repeat incrementally)</text>
+<text x="60.0" y="386.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">3  Maintenance window: stop Samba, final rsync, back up CT</text>
+<text x="60.0" y="419.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">4  Restore CT on pve01, point mount to /tank/shared, start</text>
+<text x="60.0" y="452.0" font-size="15" font-weight="normal" font-style="normal" fill="#111" text-anchor="start">5  Verify: counts, checksums, permissions, client access</text>
+<text x="60.0" y="485.0" font-size="15" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="start">Rollback: start the untouched original on pve-old</text>
+</svg>

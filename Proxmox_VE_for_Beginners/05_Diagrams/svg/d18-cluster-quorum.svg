@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Cluster quorum: majority of votes keeps the cluster writable</text>
+<text x="250.0" y="65.0" font-size="16" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Three-node cluster</text>
+<rect x="165" y="80" width="170" height="60" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="250.0" y="114.9" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 · 1 vote</text>
+<rect x="25" y="270" width="170" height="60" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="110.0" y="304.9" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve02 · 1 vote</text>
+<rect x="305" y="270" width="170" height="60" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="390.0" y="304.9" font-size="14" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve03 · 1 vote</text>
+<line x1="250" y1="140" x2="130" y2="270" stroke="#12324f" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="250" y1="140" x2="370" y2="270" stroke="#12324f" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="195" y1="300" x2="305" y2="300" stroke="#12324f" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="250.0" y="375.0" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Total 3 votes → quorum = 2</text>
+<text x="250.0" y="400.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">One node can fail; the other two stay quorate.</text>
+<text x="750.0" y="65.0" font-size="16" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Two nodes + QDevice</text>
+<rect x="580" y="160" width="160" height="60" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="660.0" y="195.2" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 · 1</text>
+<rect x="760" y="160" width="160" height="60" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="840.0" y="195.2" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve02 · 1</text>
+<rect x="660" y="300" width="180" height="70" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="750.0" y="330.9" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">QDevice (qnetd)</text>
+<text x="750.0" y="349.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">external host · 1 vote</text>
+<line x1="660" y1="220" x2="720" y2="298" stroke="#12324f" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="840" y1="220" x2="780" y2="298" stroke="#12324f" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="740" y1="190" x2="758" y2="190" stroke="#12324f" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="750.0" y="400.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Without QDevice: 2 votes, quorum 2 →</text>
+<text x="750.0" y="422.0" font-size="14" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">losing either node blocks changes.</text>
+<text x="500.0" y="500.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Corosync traffic needs a low-latency, reliable network — ideally a dedicated link (10.0.0.0/24 on eno2).</text>
+</svg>

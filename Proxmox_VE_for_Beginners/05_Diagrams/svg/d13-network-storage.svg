@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">Network storage: pve01 using nas01 over the LAN</text>
+<rect x="40" y="120" width="300" height="200" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="190.0" y="143.0" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 · 192.168.10.10</text>
+<rect x="60" y="170" width="260" height="50" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
+<text x="190.0" y="191.4" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">storage nas-nfs</text>
+<text x="190.0" y="207.7" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">/mnt/pve/nas-nfs</text>
+<rect x="60" y="235" width="260" height="50" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
+<text x="190.0" y="256.4" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">storage nas-smb</text>
+<text x="190.0" y="272.7" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">/mnt/pve/nas-smb</text>
+<rect x="660" y="120" width="300" height="200" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="810.0" y="143.0" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">nas01 · 192.168.10.20</text>
+<rect x="680" y="170" width="260" height="50" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="810.0" y="191.4" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">NFS export</text>
+<text x="810.0" y="207.7" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">/srv/nfs/proxmox</text>
+<rect x="680" y="235" width="260" height="50" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="810.0" y="256.4" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">SMB share //nas01/proxmox</text>
+<text x="810.0" y="272.7" font-size="13" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">user pvebackup</text>
+<line x1="322" y1="195" x2="678" y2="195" stroke="#12324f" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<text x="500.0" y="189.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">NFS (TCP 2049) — exports limited to .10–.12</text>
+<line x1="322" y1="260" x2="678" y2="260" stroke="#12324f" stroke-width="2" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<text x="500.0" y="254.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">SMB 3 (TCP 445) — credentials in /etc/pve/priv</text>
+<text x="500.0" y="370.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Typical content: backups and ISO images. If nas01 is offline the storage shows a '?' status</text>
+<text x="500.0" y="395.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">and jobs that need it fail — Chapter 12 shows how to diagnose this.</text>
+</svg>

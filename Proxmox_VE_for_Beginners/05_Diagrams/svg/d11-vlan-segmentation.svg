@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324f"/></marker></defs>
+<text x="500.0" y="28.0" font-size="20" font-weight="bold" font-style="normal" fill="#12324f" text-anchor="middle">VLAN segmentation with a VLAN-aware bridge</text>
+<rect x="370" y="50" width="260" height="60" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
+<text x="500.0" y="75.9" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Router / firewall</text>
+<text x="500.0" y="94.6" font-size="13" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">routes between VLANs</text>
+<rect x="370" y="160" width="260" height="50" rx="8" fill="#fdf1d6" stroke="#12324f" stroke-width="1.6"/>
+<text x="500.0" y="190.2" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">Managed switch</text>
+<line x1="500" y1="110" x2="500" y2="158" stroke="#12324f" stroke-width="3"/>
+<text x="610.0" y="134.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">trunk (tagged 10,20,30,60)</text>
+<rect x="250" y="260" width="500" height="55" rx="8" fill="#7fa8c9" stroke="#12324f" stroke-width="1.6"/>
+<text x="500.0" y="292.8" font-size="15" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">pve01 · vmbr0 (VLAN aware) on eno1 — trunk</text>
+<line x1="500" y1="210" x2="500" y2="258" stroke="#12324f" stroke-width="3"/>
+<text x="530.0" y="234.0" font-size="13" font-weight="normal" font-style="normal" fill="#12324f" text-anchor="middle">trunk</text>
+<line x1="500" y1="315" x2="95" y2="370" stroke="#12324f" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="20" y="370" width="150" height="95" rx="8" fill="#b9d3e6" stroke="#12324f" stroke-width="1.6"/>
+<text x="95.0" y="405.8" font-size="13" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">VLAN 10 MGMT</text>
+<text x="95.0" y="422.1" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">192.168.10.0/24</text>
+<text x="95.0" y="438.3" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">pve01, pbs01</text>
+<line x1="500" y1="315" x2="258" y2="370" stroke="#12324f" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="183" y="370" width="150" height="95" rx="8" fill="#ffffff" stroke="#12324f" stroke-width="1.6"/>
+<text x="258.0" y="405.8" font-size="13" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">VLAN 20 SERVERS</text>
+<text x="258.0" y="422.1" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">192.168.20.0/24</text>
+<text x="258.0" y="438.3" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">db, files</text>
+<line x1="500" y1="315" x2="421" y2="370" stroke="#12324f" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="346" y="370" width="150" height="95" rx="8" fill="#f5f7fa" stroke="#12324f" stroke-width="1.6"/>
+<text x="421.0" y="405.8" font-size="13" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">VLAN 30 GUEST</text>
+<text x="421.0" y="422.1" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">192.168.30.0/24</text>
+<text x="421.0" y="438.3" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">test VMs</text>
+<line x1="500" y1="315" x2="584" y2="370" stroke="#12324f" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="509" y="370" width="150" height="95" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="584.0" y="405.8" font-size="13" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">VLAN 40 STORAGE</text>
+<text x="584.0" y="422.1" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">192.168.40.0/24</text>
+<text x="584.0" y="438.3" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">NFS/iSCSI</text>
+<line x1="500" y1="315" x2="747" y2="370" stroke="#12324f" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="672" y="370" width="150" height="95" rx="8" fill="#efe6f5" stroke="#12324f" stroke-width="1.6"/>
+<text x="747.0" y="405.8" font-size="13" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">VLAN 50 BACKUP</text>
+<text x="747.0" y="422.1" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">192.168.50.0/24</text>
+<text x="747.0" y="438.3" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">PBS sync</text>
+<line x1="500" y1="315" x2="910" y2="370" stroke="#12324f" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="835" y="370" width="150" height="95" rx="8" fill="#fbe3df" stroke="#12324f" stroke-width="1.6"/>
+<text x="910.0" y="405.8" font-size="13" font-weight="bold" font-style="normal" fill="#111" text-anchor="middle">VLAN 60 DMZ</text>
+<text x="910.0" y="422.1" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">192.168.60.0/24</text>
+<text x="910.0" y="438.3" font-size="11" font-weight="normal" font-style="italic" fill="#111" text-anchor="middle">reverse proxy</text>
+<text x="500.0" y="500.0" font-size="14" font-weight="normal" font-style="normal" fill="#111" text-anchor="middle">Each guest NIC gets a VLAN tag (e.g. tag=20); the switch port to pve01 carries all tags.</text>
+<text x="500.0" y="525.0" font-size="14" font-weight="normal" font-style="normal" fill="#a33a2a" text-anchor="middle">Inter-VLAN traffic must pass the firewall — that is where segmentation is enforced.</text>
+</svg>
