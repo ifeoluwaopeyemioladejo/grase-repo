@@ -1,0 +1,698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>Oyo Farmland – boundary, coconut, plantain and oil palm plan (APPROXIMATE position)</name><open>1</open>
+<description><![CDATA[<b>Approximate placement.</b> Shape, side lengths and bearings come from the GEO WORLD CONSULT survey drawing (area 10.55 acres, 42,695 m²). The drawing has no coordinates, so corner PL1 was placed at the GNSS tripod position (average of photos 4–7, 7.842000, 4.059667). Expect the position to be off by several metres or more. Do not use for legal boundaries. Replace with certified beacon coordinates when available.]]></description>
+<Style id="bnd"><LineStyle><color>ff1e26b3</color><width>3</width></LineStyle><PolyStyle><color>2e3a8c1f</color></PolyStyle></Style>
+<Style id="buf"><LineStyle><color>00000000</color><width>0</width></LineStyle><PolyStyle><color>66f7ebdc</color></PolyStyle></Style>
+<Style id="pl"><LineStyle><color>ff3a8c1f</color><width>1.5</width></LineStyle></Style>
+<Style id="tree"><IconStyle><color>ff3a8c1f</color><scale>0.55</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LabelStyle><scale>0</scale></LabelStyle></Style>
+<Style id="plt"><IconStyle><color>ff00c8e6</color><scale>0.45</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LabelStyle><scale>0</scale></LabelStyle></Style>
+<Style id="palm"><IconStyle><color>ff1a40a0</color><scale>0.5</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LabelStyle><scale>0</scale></LabelStyle></Style>
+<Style id="fr"><LineStyle><color>ff2a5a8a</color><width>1.5</width></LineStyle><PolyStyle><color>8098cbeb</color></PolyStyle></Style>
+<Style id="rr"><LineStyle><color>ffb06f2a</color><width>1.5</width></LineStyle><PolyStyle><color>80eecda9</color></PolyStyle></Style>
+<Style id="pb"><LineStyle><color>ff3c64c8</color><width>1.5</width></LineStyle><PolyStyle><color>00000000</color></PolyStyle></Style>
+<Style id="bea"><IconStyle><color>ffffffff</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle></Style>
+<Style id="gps"><IconStyle><color>ff00a5ff</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/orange-circle.png</href></Icon></IconStyle><LabelStyle><scale>0.7</scale></LabelStyle></Style>
+<Style id="gate"><LineStyle><color>ff000000</color><width>5</width></LineStyle></Style>
+<Placemark><name>Boundary – 10.55 acres</name><description>Perimeter 916.86 m · area 42,695 m² (4.27 ha)</description><styleUrl>#bnd</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>4.0596667,7.8420000,0 4.0586223,7.8423046,0 4.0593418,7.8449668,0 4.0606953,7.8449232,0 4.0596667,7.8420000,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Stream buffer (12.5 m) – no planting</name><styleUrl>#buf</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>4.0593418,7.8449668,0 4.0606953,7.8449232,0 4.0606322,7.8448122,0 4.0593348,7.8448540,0 4.0593418,7.8449668,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Coconut planting line</name><description>2.5 m inside boundary; 12.5 m on the stream side</description><styleUrl>#pl</styleUrl><LineString><coordinates>4.0596525,7.8420277,0 4.0586500,7.8423200,0 4.0593348,7.8448540,0 4.0606322,7.8448122,0 4.0596525,7.8420277,0</coordinates></LineString></Placemark>
+<Placemark><name>12 m gate</name><styleUrl>#gate</styleUrl><LineString><coordinates>4.0591967,7.8421371,0 4.0590923,7.8421675,0</coordinates></LineString></Placemark>
+<Folder><name>Beacons (4)</name>
+<Placemark><name>PL1</name><description>Approx. 7.842000, 4.059667</description><styleUrl>#bea</styleUrl><Point><coordinates>4.0596667,7.8420000,0</coordinates></Point></Placemark>
+<Placemark><name>PL2</name><description>Approx. 7.842305, 4.058622</description><styleUrl>#bea</styleUrl><Point><coordinates>4.0586223,7.8423046,0</coordinates></Point></Placemark>
+<Placemark><name>PL3</name><description>Approx. 7.844967, 4.059342</description><styleUrl>#bea</styleUrl><Point><coordinates>4.0593418,7.8449668,0</coordinates></Point></Placemark>
+<Placemark><name>SC/OY EU1466PH</name><description>Approx. 7.844923, 4.060695</description><styleUrl>#bea</styleUrl><Point><coordinates>4.0606953,7.8449232,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Coconut trees (104)</name>
+<Placemark><name>T1</name><description>South (road) side · 0.0 m along planting line · 7.842028, 4.059652</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0596525,7.8420277,0</coordinates></Point></Placemark>
+<Placemark><name>T2</name><description>South (road) side · 9.5 m along planting line · 7.842052, 4.059570</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0595696,7.8420519,0</coordinates></Point></Placemark>
+<Placemark><name>T3</name><description>South (road) side · 19.0 m along planting line · 7.842076, 4.059487</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0594868,7.8420760,0</coordinates></Point></Placemark>
+<Placemark><name>T4</name><description>South (road) side · 28.6 m along planting line · 7.842100, 4.059404</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0594039,7.8421002,0</coordinates></Point></Placemark>
+<Placemark><name>T5</name><description>South (road) side · 38.1 m along planting line · 7.842124, 4.059321</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0593211,7.8421243,0</coordinates></Point></Placemark>
+<Placemark><name>T6</name><description>South (road) side · 47.6 m along planting line · 7.842149, 4.059238</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592383,7.8421485,0</coordinates></Point></Placemark>
+<Placemark><name>T7</name><description>South (road) side · 67.6 m along planting line · 7.842199, 4.059064</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0590642,7.8421993,0</coordinates></Point></Placemark>
+<Placemark><name>T8</name><description>South (road) side · 77.1 m along planting line · 7.842223, 4.058981</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0589814,7.8422234,0</coordinates></Point></Placemark>
+<Placemark><name>T9</name><description>South (road) side · 86.6 m along planting line · 7.842248, 4.058899</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588985,7.8422476,0</coordinates></Point></Placemark>
+<Placemark><name>T10</name><description>South (road) side · 96.2 m along planting line · 7.842272, 4.058816</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588157,7.8422717,0</coordinates></Point></Placemark>
+<Placemark><name>T11</name><description>South (road) side · 105.7 m along planting line · 7.842296, 4.058733</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0587328,7.8422959,0</coordinates></Point></Placemark>
+<Placemark><name>T12</name><description>South (road) side · 115.2 m along planting line · 7.842320, 4.058650</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0586500,7.8423200,0</coordinates></Point></Placemark>
+<Placemark><name>T13</name><description>West side · 8.1 m along planting line · 7.842390, 4.058669</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0586690,7.8423904,0</coordinates></Point></Placemark>
+<Placemark><name>T14</name><description>West side · 16.1 m along planting line · 7.842461, 4.058688</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0586880,7.8424608,0</coordinates></Point></Placemark>
+<Placemark><name>T15</name><description>West side · 24.2 m along planting line · 7.842531, 4.058707</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0587070,7.8425312,0</coordinates></Point></Placemark>
+<Placemark><name>T16</name><description>West side · 32.2 m along planting line · 7.842602, 4.058726</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0587261,7.8426016,0</coordinates></Point></Placemark>
+<Placemark><name>T17</name><description>West side · 40.3 m along planting line · 7.842672, 4.058745</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0587451,7.8426720,0</coordinates></Point></Placemark>
+<Placemark><name>T18</name><description>West side · 48.4 m along planting line · 7.842742, 4.058764</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0587641,7.8427424,0</coordinates></Point></Placemark>
+<Placemark><name>T19</name><description>West side · 56.4 m along planting line · 7.842813, 4.058783</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0587831,7.8428128,0</coordinates></Point></Placemark>
+<Placemark><name>T20</name><description>West side · 64.5 m along planting line · 7.842883, 4.058802</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588022,7.8428831,0</coordinates></Point></Placemark>
+<Placemark><name>T21</name><description>West side · 72.6 m along planting line · 7.842954, 4.058821</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588212,7.8429535,0</coordinates></Point></Placemark>
+<Placemark><name>T22</name><description>West side · 80.6 m along planting line · 7.843024, 4.058840</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588402,7.8430239,0</coordinates></Point></Placemark>
+<Placemark><name>T23</name><description>West side · 88.7 m along planting line · 7.843094, 4.058859</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588592,7.8430943,0</coordinates></Point></Placemark>
+<Placemark><name>T24</name><description>West side · 96.7 m along planting line · 7.843165, 4.058878</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588783,7.8431647,0</coordinates></Point></Placemark>
+<Placemark><name>T25</name><description>West side · 104.8 m along planting line · 7.843235, 4.058897</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0588973,7.8432351,0</coordinates></Point></Placemark>
+<Placemark><name>T26</name><description>West side · 112.9 m along planting line · 7.843305, 4.058916</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0589163,7.8433055,0</coordinates></Point></Placemark>
+<Placemark><name>T27</name><description>West side · 120.9 m along planting line · 7.843376, 4.058935</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0589353,7.8433759,0</coordinates></Point></Placemark>
+<Placemark><name>T28</name><description>West side · 129.0 m along planting line · 7.843446, 4.058954</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0589543,7.8434462,0</coordinates></Point></Placemark>
+<Placemark><name>T29</name><description>West side · 137.1 m along planting line · 7.843517, 4.058973</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0589734,7.8435166,0</coordinates></Point></Placemark>
+<Placemark><name>T30</name><description>West side · 145.1 m along planting line · 7.843587, 4.058992</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0589924,7.8435870,0</coordinates></Point></Placemark>
+<Placemark><name>T31</name><description>West side · 153.2 m along planting line · 7.843657, 4.059011</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0590114,7.8436574,0</coordinates></Point></Placemark>
+<Placemark><name>T32</name><description>West side · 161.2 m along planting line · 7.843728, 4.059030</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0590304,7.8437278,0</coordinates></Point></Placemark>
+<Placemark><name>T33</name><description>West side · 169.3 m along planting line · 7.843798, 4.059049</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0590495,7.8437982,0</coordinates></Point></Placemark>
+<Placemark><name>T34</name><description>West side · 177.4 m along planting line · 7.843869, 4.059068</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0590685,7.8438686,0</coordinates></Point></Placemark>
+<Placemark><name>T35</name><description>West side · 185.4 m along planting line · 7.843939, 4.059088</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0590875,7.8439389,0</coordinates></Point></Placemark>
+<Placemark><name>T36</name><description>West side · 193.5 m along planting line · 7.844009, 4.059107</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0591065,7.8440093,0</coordinates></Point></Placemark>
+<Placemark><name>T37</name><description>West side · 201.6 m along planting line · 7.844080, 4.059126</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0591256,7.8440797,0</coordinates></Point></Placemark>
+<Placemark><name>T38</name><description>West side · 209.6 m along planting line · 7.844150, 4.059145</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0591446,7.8441501,0</coordinates></Point></Placemark>
+<Placemark><name>T39</name><description>West side · 217.7 m along planting line · 7.844220, 4.059164</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0591636,7.8442205,0</coordinates></Point></Placemark>
+<Placemark><name>T40</name><description>West side · 225.7 m along planting line · 7.844291, 4.059183</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0591826,7.8442909,0</coordinates></Point></Placemark>
+<Placemark><name>T41</name><description>West side · 233.8 m along planting line · 7.844361, 4.059202</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592016,7.8443613,0</coordinates></Point></Placemark>
+<Placemark><name>T42</name><description>West side · 241.9 m along planting line · 7.844432, 4.059221</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592207,7.8444317,0</coordinates></Point></Placemark>
+<Placemark><name>T43</name><description>West side · 249.9 m along planting line · 7.844502, 4.059240</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592397,7.8445020,0</coordinates></Point></Placemark>
+<Placemark><name>T44</name><description>West side · 258.0 m along planting line · 7.844572, 4.059259</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592587,7.8445724,0</coordinates></Point></Placemark>
+<Placemark><name>T45</name><description>West side · 266.1 m along planting line · 7.844643, 4.059278</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592777,7.8446428,0</coordinates></Point></Placemark>
+<Placemark><name>T46</name><description>West side · 274.1 m along planting line · 7.844713, 4.059297</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0592968,7.8447132,0</coordinates></Point></Placemark>
+<Placemark><name>T47</name><description>West side · 282.2 m along planting line · 7.844784, 4.059316</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0593158,7.8447836,0</coordinates></Point></Placemark>
+<Placemark><name>T48</name><description>West side · 290.2 m along planting line · 7.844854, 4.059335</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0593348,7.8448540,0</coordinates></Point></Placemark>
+<Placemark><name>T49</name><description>North (stream) side · 8.4 m along planting line · 7.844852, 4.059411</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0594111,7.8448515,0</coordinates></Point></Placemark>
+<Placemark><name>T50</name><description>North (stream) side · 16.8 m along planting line · 7.844849, 4.059487</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0594874,7.8448491,0</coordinates></Point></Placemark>
+<Placemark><name>T51</name><description>North (stream) side · 25.3 m along planting line · 7.844847, 4.059564</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0595638,7.8448466,0</coordinates></Point></Placemark>
+<Placemark><name>T52</name><description>North (stream) side · 33.7 m along planting line · 7.844844, 4.059640</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0596401,7.8448441,0</coordinates></Point></Placemark>
+<Placemark><name>T53</name><description>North (stream) side · 42.1 m along planting line · 7.844842, 4.059716</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597164,7.8448417,0</coordinates></Point></Placemark>
+<Placemark><name>T54</name><description>North (stream) side · 50.5 m along planting line · 7.844839, 4.059793</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597927,7.8448392,0</coordinates></Point></Placemark>
+<Placemark><name>T55</name><description>North (stream) side · 58.9 m along planting line · 7.844837, 4.059869</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0598690,7.8448368,0</coordinates></Point></Placemark>
+<Placemark><name>T56</name><description>North (stream) side · 67.4 m along planting line · 7.844834, 4.059945</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0599453,7.8448343,0</coordinates></Point></Placemark>
+<Placemark><name>T57</name><description>North (stream) side · 75.8 m along planting line · 7.844832, 4.060022</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0600216,7.8448319,0</coordinates></Point></Placemark>
+<Placemark><name>T58</name><description>North (stream) side · 84.2 m along planting line · 7.844829, 4.060098</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0600980,7.8448294,0</coordinates></Point></Placemark>
+<Placemark><name>T59</name><description>North (stream) side · 92.6 m along planting line · 7.844827, 4.060174</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0601743,7.8448269,0</coordinates></Point></Placemark>
+<Placemark><name>T60</name><description>North (stream) side · 101.0 m along planting line · 7.844824, 4.060251</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0602506,7.8448245,0</coordinates></Point></Placemark>
+<Placemark><name>T61</name><description>North (stream) side · 109.5 m along planting line · 7.844822, 4.060327</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0603269,7.8448220,0</coordinates></Point></Placemark>
+<Placemark><name>T62</name><description>North (stream) side · 117.9 m along planting line · 7.844820, 4.060403</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0604032,7.8448196,0</coordinates></Point></Placemark>
+<Placemark><name>T63</name><description>North (stream) side · 126.3 m along planting line · 7.844817, 4.060480</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0604795,7.8448171,0</coordinates></Point></Placemark>
+<Placemark><name>T64</name><description>North (stream) side · 134.7 m along planting line · 7.844815, 4.060556</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0605558,7.8448147,0</coordinates></Point></Placemark>
+<Placemark><name>T65</name><description>North (stream) side · 143.2 m along planting line · 7.844812, 4.060632</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0606322,7.8448122,0</coordinates></Point></Placemark>
+<Placemark><name>T66</name><description>East side · 8.2 m along planting line · 7.844743, 4.060608</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0606077,7.8447426,0</coordinates></Point></Placemark>
+<Placemark><name>T67</name><description>East side · 16.3 m along planting line · 7.844673, 4.060583</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0605832,7.8446730,0</coordinates></Point></Placemark>
+<Placemark><name>T68</name><description>East side · 24.5 m along planting line · 7.844603, 4.060559</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0605587,7.8446034,0</coordinates></Point></Placemark>
+<Placemark><name>T69</name><description>East side · 32.6 m along planting line · 7.844534, 4.060534</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0605342,7.8445337,0</coordinates></Point></Placemark>
+<Placemark><name>T70</name><description>East side · 40.8 m along planting line · 7.844464, 4.060510</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0605097,7.8444641,0</coordinates></Point></Placemark>
+<Placemark><name>T71</name><description>East side · 49.0 m along planting line · 7.844395, 4.060485</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0604852,7.8443945,0</coordinates></Point></Placemark>
+<Placemark><name>T72</name><description>East side · 57.1 m along planting line · 7.844325, 4.060461</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0604607,7.8443249,0</coordinates></Point></Placemark>
+<Placemark><name>T73</name><description>East side · 65.3 m along planting line · 7.844255, 4.060436</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0604362,7.8442553,0</coordinates></Point></Placemark>
+<Placemark><name>T74</name><description>East side · 73.4 m along planting line · 7.844186, 4.060412</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0604117,7.8441857,0</coordinates></Point></Placemark>
+<Placemark><name>T75</name><description>East side · 81.6 m along planting line · 7.844116, 4.060387</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0603872,7.8441161,0</coordinates></Point></Placemark>
+<Placemark><name>T76</name><description>East side · 89.7 m along planting line · 7.844046, 4.060363</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0603627,7.8440465,0</coordinates></Point></Placemark>
+<Placemark><name>T77</name><description>East side · 97.9 m along planting line · 7.843977, 4.060338</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0603383,7.8439768,0</coordinates></Point></Placemark>
+<Placemark><name>T78</name><description>East side · 106.1 m along planting line · 7.843907, 4.060314</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0603138,7.8439072,0</coordinates></Point></Placemark>
+<Placemark><name>T79</name><description>East side · 114.2 m along planting line · 7.843838, 4.060289</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0602893,7.8438376,0</coordinates></Point></Placemark>
+<Placemark><name>T80</name><description>East side · 122.4 m along planting line · 7.843768, 4.060265</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0602648,7.8437680,0</coordinates></Point></Placemark>
+<Placemark><name>T81</name><description>East side · 130.5 m along planting line · 7.843698, 4.060240</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0602403,7.8436984,0</coordinates></Point></Placemark>
+<Placemark><name>T82</name><description>East side · 138.7 m along planting line · 7.843629, 4.060216</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0602158,7.8436288,0</coordinates></Point></Placemark>
+<Placemark><name>T83</name><description>East side · 146.9 m along planting line · 7.843559, 4.060191</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0601913,7.8435592,0</coordinates></Point></Placemark>
+<Placemark><name>T84</name><description>East side · 155.0 m along planting line · 7.843490, 4.060167</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0601668,7.8434896,0</coordinates></Point></Placemark>
+<Placemark><name>T85</name><description>East side · 163.2 m along planting line · 7.843420, 4.060142</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0601423,7.8434200,0</coordinates></Point></Placemark>
+<Placemark><name>T86</name><description>East side · 171.3 m along planting line · 7.843350, 4.060118</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0601178,7.8433503,0</coordinates></Point></Placemark>
+<Placemark><name>T87</name><description>East side · 179.5 m along planting line · 7.843281, 4.060093</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0600933,7.8432807,0</coordinates></Point></Placemark>
+<Placemark><name>T88</name><description>East side · 187.7 m along planting line · 7.843211, 4.060069</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0600688,7.8432111,0</coordinates></Point></Placemark>
+<Placemark><name>T89</name><description>East side · 195.8 m along planting line · 7.843142, 4.060044</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0600443,7.8431415,0</coordinates></Point></Placemark>
+<Placemark><name>T90</name><description>East side · 204.0 m along planting line · 7.843072, 4.060020</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0600199,7.8430719,0</coordinates></Point></Placemark>
+<Placemark><name>T91</name><description>East side · 212.1 m along planting line · 7.843002, 4.059995</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0599954,7.8430023,0</coordinates></Point></Placemark>
+<Placemark><name>T92</name><description>East side · 220.3 m along planting line · 7.842933, 4.059971</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0599709,7.8429327,0</coordinates></Point></Placemark>
+<Placemark><name>T93</name><description>East side · 228.4 m along planting line · 7.842863, 4.059946</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0599464,7.8428631,0</coordinates></Point></Placemark>
+<Placemark><name>T94</name><description>East side · 236.6 m along planting line · 7.842793, 4.059922</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0599219,7.8427934,0</coordinates></Point></Placemark>
+<Placemark><name>T95</name><description>East side · 244.8 m along planting line · 7.842724, 4.059897</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0598974,7.8427238,0</coordinates></Point></Placemark>
+<Placemark><name>T96</name><description>East side · 252.9 m along planting line · 7.842654, 4.059873</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0598729,7.8426542,0</coordinates></Point></Placemark>
+<Placemark><name>T97</name><description>East side · 261.1 m along planting line · 7.842585, 4.059848</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0598484,7.8425846,0</coordinates></Point></Placemark>
+<Placemark><name>T98</name><description>East side · 269.2 m along planting line · 7.842515, 4.059824</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0598239,7.8425150,0</coordinates></Point></Placemark>
+<Placemark><name>T99</name><description>East side · 277.4 m along planting line · 7.842445, 4.059799</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597994,7.8424454,0</coordinates></Point></Placemark>
+<Placemark><name>T100</name><description>East side · 285.6 m along planting line · 7.842376, 4.059775</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597749,7.8423758,0</coordinates></Point></Placemark>
+<Placemark><name>T101</name><description>East side · 293.7 m along planting line · 7.842306, 4.059750</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597504,7.8423062,0</coordinates></Point></Placemark>
+<Placemark><name>T102</name><description>East side · 301.9 m along planting line · 7.842237, 4.059726</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597260,7.8422365,0</coordinates></Point></Placemark>
+<Placemark><name>T103</name><description>East side · 310.0 m along planting line · 7.842167, 4.059701</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0597015,7.8421669,0</coordinates></Point></Placemark>
+<Placemark><name>T104</name><description>East side · 318.2 m along planting line · 7.842097, 4.059677</description><styleUrl>#tree</styleUrl><Point><coordinates>4.0596770,7.8420973,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Plantain (103) – halfway between coconuts</name>
+<Placemark><name>P1</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842040, 4.059611</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0596111,7.8420398,0</coordinates></Point></Placemark>
+<Placemark><name>P2</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842064, 4.059528</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0595282,7.8420639,0</coordinates></Point></Placemark>
+<Placemark><name>P3</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842088, 4.059445</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0594454,7.8420881,0</coordinates></Point></Placemark>
+<Placemark><name>P4</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842112, 4.059363</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0593625,7.8421123,0</coordinates></Point></Placemark>
+<Placemark><name>P5</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842136, 4.059280</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0592797,7.8421364,0</coordinates></Point></Placemark>
+<Placemark><name>P6</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842211, 4.059023</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590228,7.8422113,0</coordinates></Point></Placemark>
+<Placemark><name>P7</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842235, 4.058940</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0589399,7.8422355,0</coordinates></Point></Placemark>
+<Placemark><name>P8</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842260, 4.058857</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0588571,7.8422597,0</coordinates></Point></Placemark>
+<Placemark><name>P9</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842284, 4.058774</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0587742,7.8422838,0</coordinates></Point></Placemark>
+<Placemark><name>P10</name><description>Plantain · 4.8 m from each neighbouring coconut · 7.842308, 4.058691</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0586914,7.8423080,0</coordinates></Point></Placemark>
+<Placemark><name>P11</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842355, 4.058659</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0586595,7.8423552,0</coordinates></Point></Placemark>
+<Placemark><name>P12</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842426, 4.058679</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0586785,7.8424256,0</coordinates></Point></Placemark>
+<Placemark><name>P13</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842496, 4.058698</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0586975,7.8424960,0</coordinates></Point></Placemark>
+<Placemark><name>P14</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842566, 4.058717</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0587166,7.8425664,0</coordinates></Point></Placemark>
+<Placemark><name>P15</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842637, 4.058736</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0587356,7.8426368,0</coordinates></Point></Placemark>
+<Placemark><name>P16</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842707, 4.058755</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0587546,7.8427072,0</coordinates></Point></Placemark>
+<Placemark><name>P17</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842778, 4.058774</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0587736,7.8427776,0</coordinates></Point></Placemark>
+<Placemark><name>P18</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842848, 4.058793</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0587926,7.8428479,0</coordinates></Point></Placemark>
+<Placemark><name>P19</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842918, 4.058812</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0588117,7.8429183,0</coordinates></Point></Placemark>
+<Placemark><name>P20</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.842989, 4.058831</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0588307,7.8429887,0</coordinates></Point></Placemark>
+<Placemark><name>P21</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843059, 4.058850</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0588497,7.8430591,0</coordinates></Point></Placemark>
+<Placemark><name>P22</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843129, 4.058869</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0588687,7.8431295,0</coordinates></Point></Placemark>
+<Placemark><name>P23</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843200, 4.058888</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0588878,7.8431999,0</coordinates></Point></Placemark>
+<Placemark><name>P24</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843270, 4.058907</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0589068,7.8432703,0</coordinates></Point></Placemark>
+<Placemark><name>P25</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843341, 4.058926</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0589258,7.8433407,0</coordinates></Point></Placemark>
+<Placemark><name>P26</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843411, 4.058945</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0589448,7.8434110,0</coordinates></Point></Placemark>
+<Placemark><name>P27</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843481, 4.058964</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0589639,7.8434814,0</coordinates></Point></Placemark>
+<Placemark><name>P28</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843552, 4.058983</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0589829,7.8435518,0</coordinates></Point></Placemark>
+<Placemark><name>P29</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843622, 4.059002</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590019,7.8436222,0</coordinates></Point></Placemark>
+<Placemark><name>P30</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843693, 4.059021</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590209,7.8436926,0</coordinates></Point></Placemark>
+<Placemark><name>P31</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843763, 4.059040</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590399,7.8437630,0</coordinates></Point></Placemark>
+<Placemark><name>P32</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843833, 4.059059</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590590,7.8438334,0</coordinates></Point></Placemark>
+<Placemark><name>P33</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843904, 4.059078</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590780,7.8439038,0</coordinates></Point></Placemark>
+<Placemark><name>P34</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.843974, 4.059097</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0590970,7.8439741,0</coordinates></Point></Placemark>
+<Placemark><name>P35</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844045, 4.059116</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0591160,7.8440445,0</coordinates></Point></Placemark>
+<Placemark><name>P36</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844115, 4.059135</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0591351,7.8441149,0</coordinates></Point></Placemark>
+<Placemark><name>P37</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844185, 4.059154</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0591541,7.8441853,0</coordinates></Point></Placemark>
+<Placemark><name>P38</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844256, 4.059173</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0591731,7.8442557,0</coordinates></Point></Placemark>
+<Placemark><name>P39</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844326, 4.059192</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0591921,7.8443261,0</coordinates></Point></Placemark>
+<Placemark><name>P40</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844396, 4.059211</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0592112,7.8443965,0</coordinates></Point></Placemark>
+<Placemark><name>P41</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844467, 4.059230</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0592302,7.8444669,0</coordinates></Point></Placemark>
+<Placemark><name>P42</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844537, 4.059249</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0592492,7.8445372,0</coordinates></Point></Placemark>
+<Placemark><name>P43</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844608, 4.059268</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0592682,7.8446076,0</coordinates></Point></Placemark>
+<Placemark><name>P44</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844678, 4.059287</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0592873,7.8446780,0</coordinates></Point></Placemark>
+<Placemark><name>P45</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844748, 4.059306</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0593063,7.8447484,0</coordinates></Point></Placemark>
+<Placemark><name>P46</name><description>Plantain · 4.0 m from each neighbouring coconut · 7.844819, 4.059325</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0593253,7.8448188,0</coordinates></Point></Placemark>
+<Placemark><name>P47</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844853, 4.059373</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0593730,7.8448527,0</coordinates></Point></Placemark>
+<Placemark><name>P48</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844850, 4.059449</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0594493,7.8448503,0</coordinates></Point></Placemark>
+<Placemark><name>P49</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844848, 4.059526</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0595256,7.8448478,0</coordinates></Point></Placemark>
+<Placemark><name>P50</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844845, 4.059602</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0596019,7.8448454,0</coordinates></Point></Placemark>
+<Placemark><name>P51</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844843, 4.059678</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0596782,7.8448429,0</coordinates></Point></Placemark>
+<Placemark><name>P52</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844840, 4.059755</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0597545,7.8448405,0</coordinates></Point></Placemark>
+<Placemark><name>P53</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844838, 4.059831</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0598309,7.8448380,0</coordinates></Point></Placemark>
+<Placemark><name>P54</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844836, 4.059907</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0599072,7.8448355,0</coordinates></Point></Placemark>
+<Placemark><name>P55</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844833, 4.059983</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0599835,7.8448331,0</coordinates></Point></Placemark>
+<Placemark><name>P56</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844831, 4.060060</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0600598,7.8448306,0</coordinates></Point></Placemark>
+<Placemark><name>P57</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844828, 4.060136</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0601361,7.8448282,0</coordinates></Point></Placemark>
+<Placemark><name>P58</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844826, 4.060212</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0602124,7.8448257,0</coordinates></Point></Placemark>
+<Placemark><name>P59</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844823, 4.060289</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0602887,7.8448233,0</coordinates></Point></Placemark>
+<Placemark><name>P60</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844821, 4.060365</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0603651,7.8448208,0</coordinates></Point></Placemark>
+<Placemark><name>P61</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844818, 4.060441</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0604414,7.8448183,0</coordinates></Point></Placemark>
+<Placemark><name>P62</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844816, 4.060518</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0605177,7.8448159,0</coordinates></Point></Placemark>
+<Placemark><name>P63</name><description>Plantain · 4.2 m from each neighbouring coconut · 7.844813, 4.060594</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0605940,7.8448134,0</coordinates></Point></Placemark>
+<Placemark><name>P64</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844777, 4.060620</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0606199,7.8447774,0</coordinates></Point></Placemark>
+<Placemark><name>P65</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844708, 4.060595</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0605954,7.8447078,0</coordinates></Point></Placemark>
+<Placemark><name>P66</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844638, 4.060571</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0605709,7.8446382,0</coordinates></Point></Placemark>
+<Placemark><name>P67</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844569, 4.060546</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0605464,7.8445686,0</coordinates></Point></Placemark>
+<Placemark><name>P68</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844499, 4.060522</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0605219,7.8444989,0</coordinates></Point></Placemark>
+<Placemark><name>P69</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844429, 4.060497</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0604974,7.8444293,0</coordinates></Point></Placemark>
+<Placemark><name>P70</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844360, 4.060473</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0604730,7.8443597,0</coordinates></Point></Placemark>
+<Placemark><name>P71</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844290, 4.060448</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0604485,7.8442901,0</coordinates></Point></Placemark>
+<Placemark><name>P72</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844220, 4.060424</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0604240,7.8442205,0</coordinates></Point></Placemark>
+<Placemark><name>P73</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844151, 4.060399</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0603995,7.8441509,0</coordinates></Point></Placemark>
+<Placemark><name>P74</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844081, 4.060375</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0603750,7.8440813,0</coordinates></Point></Placemark>
+<Placemark><name>P75</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.844012, 4.060350</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0603505,7.8440117,0</coordinates></Point></Placemark>
+<Placemark><name>P76</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843942, 4.060326</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0603260,7.8439420,0</coordinates></Point></Placemark>
+<Placemark><name>P77</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843872, 4.060302</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0603015,7.8438724,0</coordinates></Point></Placemark>
+<Placemark><name>P78</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843803, 4.060277</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0602770,7.8438028,0</coordinates></Point></Placemark>
+<Placemark><name>P79</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843733, 4.060253</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0602525,7.8437332,0</coordinates></Point></Placemark>
+<Placemark><name>P80</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843664, 4.060228</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0602280,7.8436636,0</coordinates></Point></Placemark>
+<Placemark><name>P81</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843594, 4.060204</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0602035,7.8435940,0</coordinates></Point></Placemark>
+<Placemark><name>P82</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843524, 4.060179</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0601791,7.8435244,0</coordinates></Point></Placemark>
+<Placemark><name>P83</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843455, 4.060155</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0601546,7.8434548,0</coordinates></Point></Placemark>
+<Placemark><name>P84</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843385, 4.060130</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0601301,7.8433851,0</coordinates></Point></Placemark>
+<Placemark><name>P85</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843316, 4.060106</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0601056,7.8433155,0</coordinates></Point></Placemark>
+<Placemark><name>P86</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843246, 4.060081</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0600811,7.8432459,0</coordinates></Point></Placemark>
+<Placemark><name>P87</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843176, 4.060057</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0600566,7.8431763,0</coordinates></Point></Placemark>
+<Placemark><name>P88</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843107, 4.060032</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0600321,7.8431067,0</coordinates></Point></Placemark>
+<Placemark><name>P89</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.843037, 4.060008</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0600076,7.8430371,0</coordinates></Point></Placemark>
+<Placemark><name>P90</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842967, 4.059983</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0599831,7.8429675,0</coordinates></Point></Placemark>
+<Placemark><name>P91</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842898, 4.059959</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0599586,7.8428979,0</coordinates></Point></Placemark>
+<Placemark><name>P92</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842828, 4.059934</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0599341,7.8428283,0</coordinates></Point></Placemark>
+<Placemark><name>P93</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842759, 4.059910</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0599096,7.8427586,0</coordinates></Point></Placemark>
+<Placemark><name>P94</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842689, 4.059885</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0598852,7.8426890,0</coordinates></Point></Placemark>
+<Placemark><name>P95</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842619, 4.059861</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0598607,7.8426194,0</coordinates></Point></Placemark>
+<Placemark><name>P96</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842550, 4.059836</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0598362,7.8425498,0</coordinates></Point></Placemark>
+<Placemark><name>P97</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842480, 4.059812</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0598117,7.8424802,0</coordinates></Point></Placemark>
+<Placemark><name>P98</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842411, 4.059787</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0597872,7.8424106,0</coordinates></Point></Placemark>
+<Placemark><name>P99</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842341, 4.059763</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0597627,7.8423410,0</coordinates></Point></Placemark>
+<Placemark><name>P100</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842271, 4.059738</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0597382,7.8422714,0</coordinates></Point></Placemark>
+<Placemark><name>P101</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842202, 4.059714</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0597137,7.8422017,0</coordinates></Point></Placemark>
+<Placemark><name>P102</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842132, 4.059689</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0596892,7.8421321,0</coordinates></Point></Placemark>
+<Placemark><name>P103</name><description>Plantain · 4.1 m from each neighbouring coconut · 7.842063, 4.059665</description><styleUrl>#plt</styleUrl><Point><coordinates>4.0596647,7.8420625,0</coordinates></Point></Placemark>
+</Folder>
+<Placemark><name>Front reserve – 3 plots of 50 × 100 ft</name><description>11.6 m deep from the road boundary · no palms</description><styleUrl>#fr</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>4.0596667,7.8420000,0 4.0586223,7.8423046,0 4.0586496,7.8424056,0 4.0597015,7.8420989,0 4.0596667,7.8420000,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Rear reserve – 3 plots of 50 × 100 ft</name><description>9.4 m deep from the stream boundary · includes stream buffer</description><styleUrl>#rr</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>4.0593192,7.8448829,0 4.0593418,7.8449668,0 4.0606953,7.8449232,0 4.0606658,7.8448396,0 4.0593192,7.8448829,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Oil palm block outline</name><styleUrl>#pb</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>4.0593968,7.8447706,0 4.0605183,7.8447344,0 4.0596148,7.8421665,0 4.0587603,7.8424157,0 4.0593968,7.8447706,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Folder><name>Oil palm (448) – 9 m triangle</name>
+<Placemark><name>OP1</name><description>Oil palm · 7.842390, 4.058852</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588520,7.8423898,0</coordinates></Point></Placemark>
+<Placemark><name>OP2</name><description>Oil palm · 7.842369, 4.058931</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589307,7.8423686,0</coordinates></Point></Placemark>
+<Placemark><name>OP3</name><description>Oil palm · 7.842347, 4.059010</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590095,7.8423475,0</coordinates></Point></Placemark>
+<Placemark><name>OP4</name><description>Oil palm · 7.842326, 4.059088</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590883,7.8423263,0</coordinates></Point></Placemark>
+<Placemark><name>OP5</name><description>Oil palm · 7.842305, 4.059167</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591671,7.8423051,0</coordinates></Point></Placemark>
+<Placemark><name>OP6</name><description>Oil palm · 7.842284, 4.059246</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592459,7.8422839,0</coordinates></Point></Placemark>
+<Placemark><name>OP7</name><description>Oil palm · 7.842263, 4.059325</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593247,7.8422628,0</coordinates></Point></Placemark>
+<Placemark><name>OP8</name><description>Oil palm · 7.842242, 4.059404</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594035,7.8422416,0</coordinates></Point></Placemark>
+<Placemark><name>OP9</name><description>Oil palm · 7.842220, 4.059482</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594823,7.8422204,0</coordinates></Point></Placemark>
+<Placemark><name>OP10</name><description>Oil palm · 7.842199, 4.059561</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595611,7.8421992,0</coordinates></Point></Placemark>
+<Placemark><name>OP11</name><description>Oil palm · 7.842468, 4.058831</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588309,7.8424684,0</coordinates></Point></Placemark>
+<Placemark><name>OP12</name><description>Oil palm · 7.842447, 4.058910</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589097,7.8424473,0</coordinates></Point></Placemark>
+<Placemark><name>OP13</name><description>Oil palm · 7.842426, 4.058989</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589885,7.8424261,0</coordinates></Point></Placemark>
+<Placemark><name>OP14</name><description>Oil palm · 7.842405, 4.059067</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590673,7.8424049,0</coordinates></Point></Placemark>
+<Placemark><name>OP15</name><description>Oil palm · 7.842384, 4.059146</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591461,7.8423837,0</coordinates></Point></Placemark>
+<Placemark><name>OP16</name><description>Oil palm · 7.842363, 4.059225</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592249,7.8423626,0</coordinates></Point></Placemark>
+<Placemark><name>OP17</name><description>Oil palm · 7.842341, 4.059304</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593037,7.8423414,0</coordinates></Point></Placemark>
+<Placemark><name>OP18</name><description>Oil palm · 7.842320, 4.059383</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593825,7.8423202,0</coordinates></Point></Placemark>
+<Placemark><name>OP19</name><description>Oil palm · 7.842299, 4.059461</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594613,7.8422990,0</coordinates></Point></Placemark>
+<Placemark><name>OP20</name><description>Oil palm · 7.842278, 4.059540</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595401,7.8422779,0</coordinates></Point></Placemark>
+<Placemark><name>OP21</name><description>Oil palm · 7.842257, 4.059619</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596189,7.8422567,0</coordinates></Point></Placemark>
+<Placemark><name>OP22</name><description>Oil palm · 7.842547, 4.058810</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588099,7.8425471,0</coordinates></Point></Placemark>
+<Placemark><name>OP23</name><description>Oil palm · 7.842526, 4.058889</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588887,7.8425259,0</coordinates></Point></Placemark>
+<Placemark><name>OP24</name><description>Oil palm · 7.842505, 4.058968</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589675,7.8425047,0</coordinates></Point></Placemark>
+<Placemark><name>OP25</name><description>Oil palm · 7.842484, 4.059046</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590463,7.8424836,0</coordinates></Point></Placemark>
+<Placemark><name>OP26</name><description>Oil palm · 7.842462, 4.059125</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591251,7.8424624,0</coordinates></Point></Placemark>
+<Placemark><name>OP27</name><description>Oil palm · 7.842441, 4.059204</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592039,7.8424412,0</coordinates></Point></Placemark>
+<Placemark><name>OP28</name><description>Oil palm · 7.842420, 4.059283</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592827,7.8424200,0</coordinates></Point></Placemark>
+<Placemark><name>OP29</name><description>Oil palm · 7.842399, 4.059362</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593615,7.8423988,0</coordinates></Point></Placemark>
+<Placemark><name>OP30</name><description>Oil palm · 7.842378, 4.059440</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594403,7.8423777,0</coordinates></Point></Placemark>
+<Placemark><name>OP31</name><description>Oil palm · 7.842356, 4.059519</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595191,7.8423565,0</coordinates></Point></Placemark>
+<Placemark><name>OP32</name><description>Oil palm · 7.842335, 4.059598</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595979,7.8423353,0</coordinates></Point></Placemark>
+<Placemark><name>OP33</name><description>Oil palm · 7.842605, 4.058868</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588677,7.8426045,0</coordinates></Point></Placemark>
+<Placemark><name>OP34</name><description>Oil palm · 7.842583, 4.058947</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589465,7.8425834,0</coordinates></Point></Placemark>
+<Placemark><name>OP35</name><description>Oil palm · 7.842562, 4.059025</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590253,7.8425622,0</coordinates></Point></Placemark>
+<Placemark><name>OP36</name><description>Oil palm · 7.842541, 4.059104</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591041,7.8425410,0</coordinates></Point></Placemark>
+<Placemark><name>OP37</name><description>Oil palm · 7.842520, 4.059183</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591829,7.8425198,0</coordinates></Point></Placemark>
+<Placemark><name>OP38</name><description>Oil palm · 7.842499, 4.059262</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592617,7.8424987,0</coordinates></Point></Placemark>
+<Placemark><name>OP39</name><description>Oil palm · 7.842477, 4.059340</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593405,7.8424775,0</coordinates></Point></Placemark>
+<Placemark><name>OP40</name><description>Oil palm · 7.842456, 4.059419</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594193,7.8424563,0</coordinates></Point></Placemark>
+<Placemark><name>OP41</name><description>Oil palm · 7.842435, 4.059498</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594981,7.8424351,0</coordinates></Point></Placemark>
+<Placemark><name>OP42</name><description>Oil palm · 7.842414, 4.059577</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595769,7.8424140,0</coordinates></Point></Placemark>
+<Placemark><name>OP43</name><description>Oil palm · 7.842393, 4.059656</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596557,7.8423928,0</coordinates></Point></Placemark>
+<Placemark><name>OP44</name><description>Oil palm · 7.842683, 4.058847</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588467,7.8426832,0</coordinates></Point></Placemark>
+<Placemark><name>OP45</name><description>Oil palm · 7.842662, 4.058926</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589255,7.8426620,0</coordinates></Point></Placemark>
+<Placemark><name>OP46</name><description>Oil palm · 7.842641, 4.059004</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590043,7.8426408,0</coordinates></Point></Placemark>
+<Placemark><name>OP47</name><description>Oil palm · 7.842620, 4.059083</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590831,7.8426196,0</coordinates></Point></Placemark>
+<Placemark><name>OP48</name><description>Oil palm · 7.842598, 4.059162</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591619,7.8425985,0</coordinates></Point></Placemark>
+<Placemark><name>OP49</name><description>Oil palm · 7.842577, 4.059241</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592407,7.8425773,0</coordinates></Point></Placemark>
+<Placemark><name>OP50</name><description>Oil palm · 7.842556, 4.059319</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593195,7.8425561,0</coordinates></Point></Placemark>
+<Placemark><name>OP51</name><description>Oil palm · 7.842535, 4.059398</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593983,7.8425349,0</coordinates></Point></Placemark>
+<Placemark><name>OP52</name><description>Oil palm · 7.842514, 4.059477</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594771,7.8425138,0</coordinates></Point></Placemark>
+<Placemark><name>OP53</name><description>Oil palm · 7.842493, 4.059556</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595559,7.8424926,0</coordinates></Point></Placemark>
+<Placemark><name>OP54</name><description>Oil palm · 7.842471, 4.059635</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596347,7.8424714,0</coordinates></Point></Placemark>
+<Placemark><name>OP55</name><description>Oil palm · 7.842450, 4.059713</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597135,7.8424502,0</coordinates></Point></Placemark>
+<Placemark><name>OP56</name><description>Oil palm · 7.842741, 4.058905</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589045,7.8427406,0</coordinates></Point></Placemark>
+<Placemark><name>OP57</name><description>Oil palm · 7.842719, 4.058983</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589833,7.8427195,0</coordinates></Point></Placemark>
+<Placemark><name>OP58</name><description>Oil palm · 7.842698, 4.059062</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590621,7.8426983,0</coordinates></Point></Placemark>
+<Placemark><name>OP59</name><description>Oil palm · 7.842677, 4.059141</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591409,7.8426771,0</coordinates></Point></Placemark>
+<Placemark><name>OP60</name><description>Oil palm · 7.842656, 4.059220</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592197,7.8426559,0</coordinates></Point></Placemark>
+<Placemark><name>OP61</name><description>Oil palm · 7.842635, 4.059298</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592985,7.8426348,0</coordinates></Point></Placemark>
+<Placemark><name>OP62</name><description>Oil palm · 7.842614, 4.059377</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593773,7.8426136,0</coordinates></Point></Placemark>
+<Placemark><name>OP63</name><description>Oil palm · 7.842592, 4.059456</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594561,7.8425924,0</coordinates></Point></Placemark>
+<Placemark><name>OP64</name><description>Oil palm · 7.842571, 4.059535</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595349,7.8425712,0</coordinates></Point></Placemark>
+<Placemark><name>OP65</name><description>Oil palm · 7.842550, 4.059614</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596137,7.8425500,0</coordinates></Point></Placemark>
+<Placemark><name>OP66</name><description>Oil palm · 7.842529, 4.059692</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596925,7.8425289,0</coordinates></Point></Placemark>
+<Placemark><name>OP67</name><description>Oil palm · 7.842819, 4.058884</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0588835,7.8428193,0</coordinates></Point></Placemark>
+<Placemark><name>OP68</name><description>Oil palm · 7.842798, 4.058962</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589623,7.8427981,0</coordinates></Point></Placemark>
+<Placemark><name>OP69</name><description>Oil palm · 7.842777, 4.059041</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590411,7.8427769,0</coordinates></Point></Placemark>
+<Placemark><name>OP70</name><description>Oil palm · 7.842756, 4.059120</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591199,7.8427557,0</coordinates></Point></Placemark>
+<Placemark><name>OP71</name><description>Oil palm · 7.842735, 4.059199</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591987,7.8427346,0</coordinates></Point></Placemark>
+<Placemark><name>OP72</name><description>Oil palm · 7.842713, 4.059277</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592775,7.8427134,0</coordinates></Point></Placemark>
+<Placemark><name>OP73</name><description>Oil palm · 7.842692, 4.059356</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593563,7.8426922,0</coordinates></Point></Placemark>
+<Placemark><name>OP74</name><description>Oil palm · 7.842671, 4.059435</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594351,7.8426710,0</coordinates></Point></Placemark>
+<Placemark><name>OP75</name><description>Oil palm · 7.842650, 4.059514</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595139,7.8426499,0</coordinates></Point></Placemark>
+<Placemark><name>OP76</name><description>Oil palm · 7.842629, 4.059593</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595927,7.8426287,0</coordinates></Point></Placemark>
+<Placemark><name>OP77</name><description>Oil palm · 7.842608, 4.059671</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596715,7.8426075,0</coordinates></Point></Placemark>
+<Placemark><name>OP78</name><description>Oil palm · 7.842586, 4.059750</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597502,7.8425863,0</coordinates></Point></Placemark>
+<Placemark><name>OP79</name><description>Oil palm · 7.842877, 4.058941</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589413,7.8428767,0</coordinates></Point></Placemark>
+<Placemark><name>OP80</name><description>Oil palm · 7.842856, 4.059020</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590201,7.8428556,0</coordinates></Point></Placemark>
+<Placemark><name>OP81</name><description>Oil palm · 7.842834, 4.059099</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590989,7.8428344,0</coordinates></Point></Placemark>
+<Placemark><name>OP82</name><description>Oil palm · 7.842813, 4.059178</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591777,7.8428132,0</coordinates></Point></Placemark>
+<Placemark><name>OP83</name><description>Oil palm · 7.842792, 4.059256</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592565,7.8427920,0</coordinates></Point></Placemark>
+<Placemark><name>OP84</name><description>Oil palm · 7.842771, 4.059335</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593353,7.8427708,0</coordinates></Point></Placemark>
+<Placemark><name>OP85</name><description>Oil palm · 7.842750, 4.059414</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594141,7.8427497,0</coordinates></Point></Placemark>
+<Placemark><name>OP86</name><description>Oil palm · 7.842728, 4.059493</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594929,7.8427285,0</coordinates></Point></Placemark>
+<Placemark><name>OP87</name><description>Oil palm · 7.842707, 4.059572</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595717,7.8427073,0</coordinates></Point></Placemark>
+<Placemark><name>OP88</name><description>Oil palm · 7.842686, 4.059650</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596504,7.8426861,0</coordinates></Point></Placemark>
+<Placemark><name>OP89</name><description>Oil palm · 7.842665, 4.059729</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597292,7.8426650,0</coordinates></Point></Placemark>
+<Placemark><name>OP90</name><description>Oil palm · 7.842955, 4.058920</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589203,7.8429554,0</coordinates></Point></Placemark>
+<Placemark><name>OP91</name><description>Oil palm · 7.842934, 4.058999</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589991,7.8429342,0</coordinates></Point></Placemark>
+<Placemark><name>OP92</name><description>Oil palm · 7.842913, 4.059078</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590779,7.8429130,0</coordinates></Point></Placemark>
+<Placemark><name>OP93</name><description>Oil palm · 7.842892, 4.059157</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591567,7.8428918,0</coordinates></Point></Placemark>
+<Placemark><name>OP94</name><description>Oil palm · 7.842871, 4.059235</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592355,7.8428707,0</coordinates></Point></Placemark>
+<Placemark><name>OP95</name><description>Oil palm · 7.842849, 4.059314</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593143,7.8428495,0</coordinates></Point></Placemark>
+<Placemark><name>OP96</name><description>Oil palm · 7.842828, 4.059393</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593931,7.8428283,0</coordinates></Point></Placemark>
+<Placemark><name>OP97</name><description>Oil palm · 7.842807, 4.059472</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594718,7.8428071,0</coordinates></Point></Placemark>
+<Placemark><name>OP98</name><description>Oil palm · 7.842786, 4.059551</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595506,7.8427860,0</coordinates></Point></Placemark>
+<Placemark><name>OP99</name><description>Oil palm · 7.842765, 4.059629</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596294,7.8427648,0</coordinates></Point></Placemark>
+<Placemark><name>OP100</name><description>Oil palm · 7.842744, 4.059708</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597082,7.8427436,0</coordinates></Point></Placemark>
+<Placemark><name>OP101</name><description>Oil palm · 7.842722, 4.059787</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597870,7.8427224,0</coordinates></Point></Placemark>
+<Placemark><name>OP102</name><description>Oil palm · 7.843013, 4.058978</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589781,7.8430128,0</coordinates></Point></Placemark>
+<Placemark><name>OP103</name><description>Oil palm · 7.842992, 4.059057</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590569,7.8429916,0</coordinates></Point></Placemark>
+<Placemark><name>OP104</name><description>Oil palm · 7.842970, 4.059136</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591357,7.8429705,0</coordinates></Point></Placemark>
+<Placemark><name>OP105</name><description>Oil palm · 7.842949, 4.059214</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592145,7.8429493,0</coordinates></Point></Placemark>
+<Placemark><name>OP106</name><description>Oil palm · 7.842928, 4.059293</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592933,7.8429281,0</coordinates></Point></Placemark>
+<Placemark><name>OP107</name><description>Oil palm · 7.842907, 4.059372</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593720,7.8429069,0</coordinates></Point></Placemark>
+<Placemark><name>OP108</name><description>Oil palm · 7.842886, 4.059451</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594508,7.8428858,0</coordinates></Point></Placemark>
+<Placemark><name>OP109</name><description>Oil palm · 7.842865, 4.059530</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595296,7.8428646,0</coordinates></Point></Placemark>
+<Placemark><name>OP110</name><description>Oil palm · 7.842843, 4.059608</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596084,7.8428434,0</coordinates></Point></Placemark>
+<Placemark><name>OP111</name><description>Oil palm · 7.842822, 4.059687</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596872,7.8428222,0</coordinates></Point></Placemark>
+<Placemark><name>OP112</name><description>Oil palm · 7.842801, 4.059766</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597660,7.8428011,0</coordinates></Point></Placemark>
+<Placemark><name>OP113</name><description>Oil palm · 7.843091, 4.058957</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589571,7.8430915,0</coordinates></Point></Placemark>
+<Placemark><name>OP114</name><description>Oil palm · 7.843070, 4.059036</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590359,7.8430703,0</coordinates></Point></Placemark>
+<Placemark><name>OP115</name><description>Oil palm · 7.843049, 4.059115</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591147,7.8430491,0</coordinates></Point></Placemark>
+<Placemark><name>OP116</name><description>Oil palm · 7.843028, 4.059193</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591935,7.8430279,0</coordinates></Point></Placemark>
+<Placemark><name>OP117</name><description>Oil palm · 7.843007, 4.059272</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592722,7.8430068,0</coordinates></Point></Placemark>
+<Placemark><name>OP118</name><description>Oil palm · 7.842986, 4.059351</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593510,7.8429856,0</coordinates></Point></Placemark>
+<Placemark><name>OP119</name><description>Oil palm · 7.842964, 4.059430</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594298,7.8429644,0</coordinates></Point></Placemark>
+<Placemark><name>OP120</name><description>Oil palm · 7.842943, 4.059509</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595086,7.8429432,0</coordinates></Point></Placemark>
+<Placemark><name>OP121</name><description>Oil palm · 7.842922, 4.059587</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595874,7.8429220,0</coordinates></Point></Placemark>
+<Placemark><name>OP122</name><description>Oil palm · 7.842901, 4.059666</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596662,7.8429009,0</coordinates></Point></Placemark>
+<Placemark><name>OP123</name><description>Oil palm · 7.842880, 4.059745</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597450,7.8428797,0</coordinates></Point></Placemark>
+<Placemark><name>OP124</name><description>Oil palm · 7.842859, 4.059824</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598238,7.8428585,0</coordinates></Point></Placemark>
+<Placemark><name>OP125</name><description>Oil palm · 7.843149, 4.059015</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590149,7.8431489,0</coordinates></Point></Placemark>
+<Placemark><name>OP126</name><description>Oil palm · 7.843128, 4.059094</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590936,7.8431277,0</coordinates></Point></Placemark>
+<Placemark><name>OP127</name><description>Oil palm · 7.843107, 4.059172</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591724,7.8431066,0</coordinates></Point></Placemark>
+<Placemark><name>OP128</name><description>Oil palm · 7.843085, 4.059251</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592512,7.8430854,0</coordinates></Point></Placemark>
+<Placemark><name>OP129</name><description>Oil palm · 7.843064, 4.059330</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593300,7.8430642,0</coordinates></Point></Placemark>
+<Placemark><name>OP130</name><description>Oil palm · 7.843043, 4.059409</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594088,7.8430430,0</coordinates></Point></Placemark>
+<Placemark><name>OP131</name><description>Oil palm · 7.843022, 4.059488</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594876,7.8430219,0</coordinates></Point></Placemark>
+<Placemark><name>OP132</name><description>Oil palm · 7.843001, 4.059566</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595664,7.8430007,0</coordinates></Point></Placemark>
+<Placemark><name>OP133</name><description>Oil palm · 7.842980, 4.059645</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596452,7.8429795,0</coordinates></Point></Placemark>
+<Placemark><name>OP134</name><description>Oil palm · 7.842958, 4.059724</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597240,7.8429583,0</coordinates></Point></Placemark>
+<Placemark><name>OP135</name><description>Oil palm · 7.842937, 4.059803</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598028,7.8429372,0</coordinates></Point></Placemark>
+<Placemark><name>OP136</name><description>Oil palm · 7.843228, 4.058994</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0589938,7.8432276,0</coordinates></Point></Placemark>
+<Placemark><name>OP137</name><description>Oil palm · 7.843206, 4.059073</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590726,7.8432064,0</coordinates></Point></Placemark>
+<Placemark><name>OP138</name><description>Oil palm · 7.843185, 4.059151</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591514,7.8431852,0</coordinates></Point></Placemark>
+<Placemark><name>OP139</name><description>Oil palm · 7.843164, 4.059230</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592302,7.8431640,0</coordinates></Point></Placemark>
+<Placemark><name>OP140</name><description>Oil palm · 7.843143, 4.059309</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593090,7.8431428,0</coordinates></Point></Placemark>
+<Placemark><name>OP141</name><description>Oil palm · 7.843122, 4.059388</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593878,7.8431217,0</coordinates></Point></Placemark>
+<Placemark><name>OP142</name><description>Oil palm · 7.843100, 4.059467</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594666,7.8431005,0</coordinates></Point></Placemark>
+<Placemark><name>OP143</name><description>Oil palm · 7.843079, 4.059545</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595454,7.8430793,0</coordinates></Point></Placemark>
+<Placemark><name>OP144</name><description>Oil palm · 7.843058, 4.059624</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596242,7.8430581,0</coordinates></Point></Placemark>
+<Placemark><name>OP145</name><description>Oil palm · 7.843037, 4.059703</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597030,7.8430370,0</coordinates></Point></Placemark>
+<Placemark><name>OP146</name><description>Oil palm · 7.843016, 4.059782</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597818,7.8430158,0</coordinates></Point></Placemark>
+<Placemark><name>OP147</name><description>Oil palm · 7.842995, 4.059861</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598606,7.8429946,0</coordinates></Point></Placemark>
+<Placemark><name>OP148</name><description>Oil palm · 7.843285, 4.059052</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590516,7.8432850,0</coordinates></Point></Placemark>
+<Placemark><name>OP149</name><description>Oil palm · 7.843264, 4.059130</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591304,7.8432638,0</coordinates></Point></Placemark>
+<Placemark><name>OP150</name><description>Oil palm · 7.843243, 4.059209</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592092,7.8432427,0</coordinates></Point></Placemark>
+<Placemark><name>OP151</name><description>Oil palm · 7.843221, 4.059288</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592880,7.8432215,0</coordinates></Point></Placemark>
+<Placemark><name>OP152</name><description>Oil palm · 7.843200, 4.059367</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593668,7.8432003,0</coordinates></Point></Placemark>
+<Placemark><name>OP153</name><description>Oil palm · 7.843179, 4.059446</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594456,7.8431791,0</coordinates></Point></Placemark>
+<Placemark><name>OP154</name><description>Oil palm · 7.843158, 4.059524</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595244,7.8431580,0</coordinates></Point></Placemark>
+<Placemark><name>OP155</name><description>Oil palm · 7.843137, 4.059603</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596032,7.8431368,0</coordinates></Point></Placemark>
+<Placemark><name>OP156</name><description>Oil palm · 7.843116, 4.059682</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596820,7.8431156,0</coordinates></Point></Placemark>
+<Placemark><name>OP157</name><description>Oil palm · 7.843094, 4.059761</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597608,7.8430944,0</coordinates></Point></Placemark>
+<Placemark><name>OP158</name><description>Oil palm · 7.843073, 4.059840</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598396,7.8430732,0</coordinates></Point></Placemark>
+<Placemark><name>OP159</name><description>Oil palm · 7.843052, 4.059918</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599184,7.8430521,0</coordinates></Point></Placemark>
+<Placemark><name>OP160</name><description>Oil palm · 7.843364, 4.059031</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590306,7.8433636,0</coordinates></Point></Placemark>
+<Placemark><name>OP161</name><description>Oil palm · 7.843342, 4.059109</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591094,7.8433425,0</coordinates></Point></Placemark>
+<Placemark><name>OP162</name><description>Oil palm · 7.843321, 4.059188</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591882,7.8433213,0</coordinates></Point></Placemark>
+<Placemark><name>OP163</name><description>Oil palm · 7.843300, 4.059267</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592670,7.8433001,0</coordinates></Point></Placemark>
+<Placemark><name>OP164</name><description>Oil palm · 7.843279, 4.059346</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593458,7.8432789,0</coordinates></Point></Placemark>
+<Placemark><name>OP165</name><description>Oil palm · 7.843258, 4.059425</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594246,7.8432578,0</coordinates></Point></Placemark>
+<Placemark><name>OP166</name><description>Oil palm · 7.843237, 4.059503</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595034,7.8432366,0</coordinates></Point></Placemark>
+<Placemark><name>OP167</name><description>Oil palm · 7.843215, 4.059582</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595822,7.8432154,0</coordinates></Point></Placemark>
+<Placemark><name>OP168</name><description>Oil palm · 7.843194, 4.059661</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596610,7.8431942,0</coordinates></Point></Placemark>
+<Placemark><name>OP169</name><description>Oil palm · 7.843173, 4.059740</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597398,7.8431731,0</coordinates></Point></Placemark>
+<Placemark><name>OP170</name><description>Oil palm · 7.843152, 4.059819</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598186,7.8431519,0</coordinates></Point></Placemark>
+<Placemark><name>OP171</name><description>Oil palm · 7.843131, 4.059897</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598974,7.8431307,0</coordinates></Point></Placemark>
+<Placemark><name>OP172</name><description>Oil palm · 7.843421, 4.059088</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590884,7.8434211,0</coordinates></Point></Placemark>
+<Placemark><name>OP173</name><description>Oil palm · 7.843400, 4.059167</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591672,7.8433999,0</coordinates></Point></Placemark>
+<Placemark><name>OP174</name><description>Oil palm · 7.843379, 4.059246</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592460,7.8433788,0</coordinates></Point></Placemark>
+<Placemark><name>OP175</name><description>Oil palm · 7.843358, 4.059325</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593248,7.8433576,0</coordinates></Point></Placemark>
+<Placemark><name>OP176</name><description>Oil palm · 7.843336, 4.059404</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594036,7.8433364,0</coordinates></Point></Placemark>
+<Placemark><name>OP177</name><description>Oil palm · 7.843315, 4.059482</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594824,7.8433152,0</coordinates></Point></Placemark>
+<Placemark><name>OP178</name><description>Oil palm · 7.843294, 4.059561</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595612,7.8432941,0</coordinates></Point></Placemark>
+<Placemark><name>OP179</name><description>Oil palm · 7.843273, 4.059640</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596400,7.8432729,0</coordinates></Point></Placemark>
+<Placemark><name>OP180</name><description>Oil palm · 7.843252, 4.059719</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597188,7.8432517,0</coordinates></Point></Placemark>
+<Placemark><name>OP181</name><description>Oil palm · 7.843231, 4.059798</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597976,7.8432305,0</coordinates></Point></Placemark>
+<Placemark><name>OP182</name><description>Oil palm · 7.843209, 4.059876</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598764,7.8432093,0</coordinates></Point></Placemark>
+<Placemark><name>OP183</name><description>Oil palm · 7.843188, 4.059955</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599552,7.8431882,0</coordinates></Point></Placemark>
+<Placemark><name>OP184</name><description>Oil palm · 7.843500, 4.059067</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0590674,7.8434997,0</coordinates></Point></Placemark>
+<Placemark><name>OP185</name><description>Oil palm · 7.843479, 4.059146</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591462,7.8434786,0</coordinates></Point></Placemark>
+<Placemark><name>OP186</name><description>Oil palm · 7.843457, 4.059225</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592250,7.8434574,0</coordinates></Point></Placemark>
+<Placemark><name>OP187</name><description>Oil palm · 7.843436, 4.059304</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593038,7.8434362,0</coordinates></Point></Placemark>
+<Placemark><name>OP188</name><description>Oil palm · 7.843415, 4.059383</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593826,7.8434150,0</coordinates></Point></Placemark>
+<Placemark><name>OP189</name><description>Oil palm · 7.843394, 4.059461</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594614,7.8433939,0</coordinates></Point></Placemark>
+<Placemark><name>OP190</name><description>Oil palm · 7.843373, 4.059540</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595402,7.8433727,0</coordinates></Point></Placemark>
+<Placemark><name>OP191</name><description>Oil palm · 7.843352, 4.059619</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596190,7.8433515,0</coordinates></Point></Placemark>
+<Placemark><name>OP192</name><description>Oil palm · 7.843330, 4.059698</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596978,7.8433303,0</coordinates></Point></Placemark>
+<Placemark><name>OP193</name><description>Oil palm · 7.843309, 4.059777</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597766,7.8433092,0</coordinates></Point></Placemark>
+<Placemark><name>OP194</name><description>Oil palm · 7.843288, 4.059855</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598554,7.8432880,0</coordinates></Point></Placemark>
+<Placemark><name>OP195</name><description>Oil palm · 7.843267, 4.059934</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599342,7.8432668,0</coordinates></Point></Placemark>
+<Placemark><name>OP196</name><description>Oil palm · 7.843557, 4.059125</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591252,7.8435572,0</coordinates></Point></Placemark>
+<Placemark><name>OP197</name><description>Oil palm · 7.843536, 4.059204</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592040,7.8435360,0</coordinates></Point></Placemark>
+<Placemark><name>OP198</name><description>Oil palm · 7.843515, 4.059283</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592828,7.8435149,0</coordinates></Point></Placemark>
+<Placemark><name>OP199</name><description>Oil palm · 7.843494, 4.059362</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593616,7.8434937,0</coordinates></Point></Placemark>
+<Placemark><name>OP200</name><description>Oil palm · 7.843472, 4.059440</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594404,7.8434725,0</coordinates></Point></Placemark>
+<Placemark><name>OP201</name><description>Oil palm · 7.843451, 4.059519</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595192,7.8434513,0</coordinates></Point></Placemark>
+<Placemark><name>OP202</name><description>Oil palm · 7.843430, 4.059598</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595980,7.8434301,0</coordinates></Point></Placemark>
+<Placemark><name>OP203</name><description>Oil palm · 7.843409, 4.059677</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596768,7.8434090,0</coordinates></Point></Placemark>
+<Placemark><name>OP204</name><description>Oil palm · 7.843388, 4.059756</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597556,7.8433878,0</coordinates></Point></Placemark>
+<Placemark><name>OP205</name><description>Oil palm · 7.843367, 4.059834</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598344,7.8433666,0</coordinates></Point></Placemark>
+<Placemark><name>OP206</name><description>Oil palm · 7.843345, 4.059913</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599131,7.8433454,0</coordinates></Point></Placemark>
+<Placemark><name>OP207</name><description>Oil palm · 7.843324, 4.059992</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599919,7.8433243,0</coordinates></Point></Placemark>
+<Placemark><name>OP208</name><description>Oil palm · 7.843636, 4.059104</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591042,7.8436358,0</coordinates></Point></Placemark>
+<Placemark><name>OP209</name><description>Oil palm · 7.843615, 4.059183</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591830,7.8436147,0</coordinates></Point></Placemark>
+<Placemark><name>OP210</name><description>Oil palm · 7.843593, 4.059262</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592618,7.8435935,0</coordinates></Point></Placemark>
+<Placemark><name>OP211</name><description>Oil palm · 7.843572, 4.059341</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593406,7.8435723,0</coordinates></Point></Placemark>
+<Placemark><name>OP212</name><description>Oil palm · 7.843551, 4.059419</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594194,7.8435511,0</coordinates></Point></Placemark>
+<Placemark><name>OP213</name><description>Oil palm · 7.843530, 4.059498</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594982,7.8435300,0</coordinates></Point></Placemark>
+<Placemark><name>OP214</name><description>Oil palm · 7.843509, 4.059577</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595770,7.8435088,0</coordinates></Point></Placemark>
+<Placemark><name>OP215</name><description>Oil palm · 7.843488, 4.059656</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596558,7.8434876,0</coordinates></Point></Placemark>
+<Placemark><name>OP216</name><description>Oil palm · 7.843466, 4.059735</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597346,7.8434664,0</coordinates></Point></Placemark>
+<Placemark><name>OP217</name><description>Oil palm · 7.843445, 4.059813</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598133,7.8434453,0</coordinates></Point></Placemark>
+<Placemark><name>OP218</name><description>Oil palm · 7.843424, 4.059892</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598921,7.8434241,0</coordinates></Point></Placemark>
+<Placemark><name>OP219</name><description>Oil palm · 7.843403, 4.059971</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599709,7.8434029,0</coordinates></Point></Placemark>
+<Placemark><name>OP220</name><description>Oil palm · 7.843693, 4.059162</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591620,7.8436933,0</coordinates></Point></Placemark>
+<Placemark><name>OP221</name><description>Oil palm · 7.843672, 4.059241</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592408,7.8436721,0</coordinates></Point></Placemark>
+<Placemark><name>OP222</name><description>Oil palm · 7.843651, 4.059320</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593196,7.8436509,0</coordinates></Point></Placemark>
+<Placemark><name>OP223</name><description>Oil palm · 7.843630, 4.059398</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593984,7.8436298,0</coordinates></Point></Placemark>
+<Placemark><name>OP224</name><description>Oil palm · 7.843609, 4.059477</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594772,7.8436086,0</coordinates></Point></Placemark>
+<Placemark><name>OP225</name><description>Oil palm · 7.843587, 4.059556</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595560,7.8435874,0</coordinates></Point></Placemark>
+<Placemark><name>OP226</name><description>Oil palm · 7.843566, 4.059635</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596348,7.8435662,0</coordinates></Point></Placemark>
+<Placemark><name>OP227</name><description>Oil palm · 7.843545, 4.059714</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597135,7.8435451,0</coordinates></Point></Placemark>
+<Placemark><name>OP228</name><description>Oil palm · 7.843524, 4.059792</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597923,7.8435239,0</coordinates></Point></Placemark>
+<Placemark><name>OP229</name><description>Oil palm · 7.843503, 4.059871</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598711,7.8435027,0</coordinates></Point></Placemark>
+<Placemark><name>OP230</name><description>Oil palm · 7.843482, 4.059950</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599499,7.8434815,0</coordinates></Point></Placemark>
+<Placemark><name>OP231</name><description>Oil palm · 7.843460, 4.060029</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600287,7.8434604,0</coordinates></Point></Placemark>
+<Placemark><name>OP232</name><description>Oil palm · 7.843772, 4.059141</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591410,7.8437719,0</coordinates></Point></Placemark>
+<Placemark><name>OP233</name><description>Oil palm · 7.843751, 4.059220</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592198,7.8437508,0</coordinates></Point></Placemark>
+<Placemark><name>OP234</name><description>Oil palm · 7.843730, 4.059299</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592986,7.8437296,0</coordinates></Point></Placemark>
+<Placemark><name>OP235</name><description>Oil palm · 7.843708, 4.059377</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593774,7.8437084,0</coordinates></Point></Placemark>
+<Placemark><name>OP236</name><description>Oil palm · 7.843687, 4.059456</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594562,7.8436872,0</coordinates></Point></Placemark>
+<Placemark><name>OP237</name><description>Oil palm · 7.843666, 4.059535</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595349,7.8436661,0</coordinates></Point></Placemark>
+<Placemark><name>OP238</name><description>Oil palm · 7.843645, 4.059614</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596137,7.8436449,0</coordinates></Point></Placemark>
+<Placemark><name>OP239</name><description>Oil palm · 7.843624, 4.059693</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596925,7.8436237,0</coordinates></Point></Placemark>
+<Placemark><name>OP240</name><description>Oil palm · 7.843603, 4.059771</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597713,7.8436025,0</coordinates></Point></Placemark>
+<Placemark><name>OP241</name><description>Oil palm · 7.843581, 4.059850</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598501,7.8435813,0</coordinates></Point></Placemark>
+<Placemark><name>OP242</name><description>Oil palm · 7.843560, 4.059929</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599289,7.8435602,0</coordinates></Point></Placemark>
+<Placemark><name>OP243</name><description>Oil palm · 7.843539, 4.060008</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600077,7.8435390,0</coordinates></Point></Placemark>
+<Placemark><name>OP244</name><description>Oil palm · 7.843518, 4.060087</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600865,7.8435178,0</coordinates></Point></Placemark>
+<Placemark><name>OP245</name><description>Oil palm · 7.843829, 4.059199</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591988,7.8438294,0</coordinates></Point></Placemark>
+<Placemark><name>OP246</name><description>Oil palm · 7.843808, 4.059278</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592776,7.8438082,0</coordinates></Point></Placemark>
+<Placemark><name>OP247</name><description>Oil palm · 7.843787, 4.059356</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593564,7.8437870,0</coordinates></Point></Placemark>
+<Placemark><name>OP248</name><description>Oil palm · 7.843766, 4.059435</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594351,7.8437659,0</coordinates></Point></Placemark>
+<Placemark><name>OP249</name><description>Oil palm · 7.843745, 4.059514</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595139,7.8437447,0</coordinates></Point></Placemark>
+<Placemark><name>OP250</name><description>Oil palm · 7.843724, 4.059593</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595927,7.8437235,0</coordinates></Point></Placemark>
+<Placemark><name>OP251</name><description>Oil palm · 7.843702, 4.059672</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596715,7.8437023,0</coordinates></Point></Placemark>
+<Placemark><name>OP252</name><description>Oil palm · 7.843681, 4.059750</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597503,7.8436812,0</coordinates></Point></Placemark>
+<Placemark><name>OP253</name><description>Oil palm · 7.843660, 4.059829</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598291,7.8436600,0</coordinates></Point></Placemark>
+<Placemark><name>OP254</name><description>Oil palm · 7.843639, 4.059908</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599079,7.8436388,0</coordinates></Point></Placemark>
+<Placemark><name>OP255</name><description>Oil palm · 7.843618, 4.059987</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599867,7.8436176,0</coordinates></Point></Placemark>
+<Placemark><name>OP256</name><description>Oil palm · 7.843596, 4.060066</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600655,7.8435965,0</coordinates></Point></Placemark>
+<Placemark><name>OP257</name><description>Oil palm · 7.843908, 4.059178</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0591778,7.8439080,0</coordinates></Point></Placemark>
+<Placemark><name>OP258</name><description>Oil palm · 7.843887, 4.059257</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592566,7.8438869,0</coordinates></Point></Placemark>
+<Placemark><name>OP259</name><description>Oil palm · 7.843866, 4.059335</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593353,7.8438657,0</coordinates></Point></Placemark>
+<Placemark><name>OP260</name><description>Oil palm · 7.843844, 4.059414</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594141,7.8438445,0</coordinates></Point></Placemark>
+<Placemark><name>OP261</name><description>Oil palm · 7.843823, 4.059493</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594929,7.8438233,0</coordinates></Point></Placemark>
+<Placemark><name>OP262</name><description>Oil palm · 7.843802, 4.059572</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595717,7.8438021,0</coordinates></Point></Placemark>
+<Placemark><name>OP263</name><description>Oil palm · 7.843781, 4.059651</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596505,7.8437810,0</coordinates></Point></Placemark>
+<Placemark><name>OP264</name><description>Oil palm · 7.843760, 4.059729</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597293,7.8437598,0</coordinates></Point></Placemark>
+<Placemark><name>OP265</name><description>Oil palm · 7.843739, 4.059808</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598081,7.8437386,0</coordinates></Point></Placemark>
+<Placemark><name>OP266</name><description>Oil palm · 7.843717, 4.059887</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598869,7.8437174,0</coordinates></Point></Placemark>
+<Placemark><name>OP267</name><description>Oil palm · 7.843696, 4.059966</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599657,7.8436963,0</coordinates></Point></Placemark>
+<Placemark><name>OP268</name><description>Oil palm · 7.843675, 4.060045</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600445,7.8436751,0</coordinates></Point></Placemark>
+<Placemark><name>OP269</name><description>Oil palm · 7.843654, 4.060123</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601233,7.8436539,0</coordinates></Point></Placemark>
+<Placemark><name>OP270</name><description>Oil palm · 7.843965, 4.059236</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592355,7.8439655,0</coordinates></Point></Placemark>
+<Placemark><name>OP271</name><description>Oil palm · 7.843944, 4.059314</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593143,7.8439443,0</coordinates></Point></Placemark>
+<Placemark><name>OP272</name><description>Oil palm · 7.843923, 4.059393</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593931,7.8439231,0</coordinates></Point></Placemark>
+<Placemark><name>OP273</name><description>Oil palm · 7.843902, 4.059472</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594719,7.8439020,0</coordinates></Point></Placemark>
+<Placemark><name>OP274</name><description>Oil palm · 7.843881, 4.059551</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595507,7.8438808,0</coordinates></Point></Placemark>
+<Placemark><name>OP275</name><description>Oil palm · 7.843860, 4.059630</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596295,7.8438596,0</coordinates></Point></Placemark>
+<Placemark><name>OP276</name><description>Oil palm · 7.843838, 4.059708</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597083,7.8438384,0</coordinates></Point></Placemark>
+<Placemark><name>OP277</name><description>Oil palm · 7.843817, 4.059787</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597871,7.8438173,0</coordinates></Point></Placemark>
+<Placemark><name>OP278</name><description>Oil palm · 7.843796, 4.059866</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598659,7.8437961,0</coordinates></Point></Placemark>
+<Placemark><name>OP279</name><description>Oil palm · 7.843775, 4.059945</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599447,7.8437749,0</coordinates></Point></Placemark>
+<Placemark><name>OP280</name><description>Oil palm · 7.843754, 4.060023</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600235,7.8437537,0</coordinates></Point></Placemark>
+<Placemark><name>OP281</name><description>Oil palm · 7.843733, 4.060102</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601023,7.8437325,0</coordinates></Point></Placemark>
+<Placemark><name>OP282</name><description>Oil palm · 7.844044, 4.059215</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592145,7.8440441,0</coordinates></Point></Placemark>
+<Placemark><name>OP283</name><description>Oil palm · 7.844023, 4.059293</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592933,7.8440229,0</coordinates></Point></Placemark>
+<Placemark><name>OP284</name><description>Oil palm · 7.844002, 4.059372</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593721,7.8440018,0</coordinates></Point></Placemark>
+<Placemark><name>OP285</name><description>Oil palm · 7.843981, 4.059451</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594509,7.8439806,0</coordinates></Point></Placemark>
+<Placemark><name>OP286</name><description>Oil palm · 7.843959, 4.059530</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595297,7.8439594,0</coordinates></Point></Placemark>
+<Placemark><name>OP287</name><description>Oil palm · 7.843938, 4.059609</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596085,7.8439382,0</coordinates></Point></Placemark>
+<Placemark><name>OP288</name><description>Oil palm · 7.843917, 4.059687</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596873,7.8439171,0</coordinates></Point></Placemark>
+<Placemark><name>OP289</name><description>Oil palm · 7.843896, 4.059766</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597661,7.8438959,0</coordinates></Point></Placemark>
+<Placemark><name>OP290</name><description>Oil palm · 7.843875, 4.059845</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598449,7.8438747,0</coordinates></Point></Placemark>
+<Placemark><name>OP291</name><description>Oil palm · 7.843854, 4.059924</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599237,7.8438535,0</coordinates></Point></Placemark>
+<Placemark><name>OP292</name><description>Oil palm · 7.843832, 4.060002</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600025,7.8438324,0</coordinates></Point></Placemark>
+<Placemark><name>OP293</name><description>Oil palm · 7.843811, 4.060081</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600813,7.8438112,0</coordinates></Point></Placemark>
+<Placemark><name>OP294</name><description>Oil palm · 7.843790, 4.060160</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601601,7.8437900,0</coordinates></Point></Placemark>
+<Placemark><name>OP295</name><description>Oil palm · 7.844102, 4.059272</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592723,7.8441016,0</coordinates></Point></Placemark>
+<Placemark><name>OP296</name><description>Oil palm · 7.844080, 4.059351</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593511,7.8440804,0</coordinates></Point></Placemark>
+<Placemark><name>OP297</name><description>Oil palm · 7.844059, 4.059430</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594299,7.8440592,0</coordinates></Point></Placemark>
+<Placemark><name>OP298</name><description>Oil palm · 7.844038, 4.059509</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595087,7.8440381,0</coordinates></Point></Placemark>
+<Placemark><name>OP299</name><description>Oil palm · 7.844017, 4.059588</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595875,7.8440169,0</coordinates></Point></Placemark>
+<Placemark><name>OP300</name><description>Oil palm · 7.843996, 4.059666</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596663,7.8439957,0</coordinates></Point></Placemark>
+<Placemark><name>OP301</name><description>Oil palm · 7.843975, 4.059745</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597451,7.8439745,0</coordinates></Point></Placemark>
+<Placemark><name>OP302</name><description>Oil palm · 7.843953, 4.059824</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598239,7.8439533,0</coordinates></Point></Placemark>
+<Placemark><name>OP303</name><description>Oil palm · 7.843932, 4.059903</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599027,7.8439322,0</coordinates></Point></Placemark>
+<Placemark><name>OP304</name><description>Oil palm · 7.843911, 4.059981</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599815,7.8439110,0</coordinates></Point></Placemark>
+<Placemark><name>OP305</name><description>Oil palm · 7.843890, 4.060060</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600603,7.8438898,0</coordinates></Point></Placemark>
+<Placemark><name>OP306</name><description>Oil palm · 7.843869, 4.060139</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601391,7.8438686,0</coordinates></Point></Placemark>
+<Placemark><name>OP307</name><description>Oil palm · 7.844180, 4.059251</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592513,7.8441802,0</coordinates></Point></Placemark>
+<Placemark><name>OP308</name><description>Oil palm · 7.844159, 4.059330</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593301,7.8441590,0</coordinates></Point></Placemark>
+<Placemark><name>OP309</name><description>Oil palm · 7.844138, 4.059409</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594089,7.8441379,0</coordinates></Point></Placemark>
+<Placemark><name>OP310</name><description>Oil palm · 7.844117, 4.059488</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594877,7.8441167,0</coordinates></Point></Placemark>
+<Placemark><name>OP311</name><description>Oil palm · 7.844096, 4.059566</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595665,7.8440955,0</coordinates></Point></Placemark>
+<Placemark><name>OP312</name><description>Oil palm · 7.844074, 4.059645</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596453,7.8440743,0</coordinates></Point></Placemark>
+<Placemark><name>OP313</name><description>Oil palm · 7.844053, 4.059724</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597241,7.8440532,0</coordinates></Point></Placemark>
+<Placemark><name>OP314</name><description>Oil palm · 7.844032, 4.059803</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598029,7.8440320,0</coordinates></Point></Placemark>
+<Placemark><name>OP315</name><description>Oil palm · 7.844011, 4.059882</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598817,7.8440108,0</coordinates></Point></Placemark>
+<Placemark><name>OP316</name><description>Oil palm · 7.843990, 4.059960</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599605,7.8439896,0</coordinates></Point></Placemark>
+<Placemark><name>OP317</name><description>Oil palm · 7.843968, 4.060039</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600393,7.8439685,0</coordinates></Point></Placemark>
+<Placemark><name>OP318</name><description>Oil palm · 7.843947, 4.060118</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601181,7.8439473,0</coordinates></Point></Placemark>
+<Placemark><name>OP319</name><description>Oil palm · 7.843926, 4.060197</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601969,7.8439261,0</coordinates></Point></Placemark>
+<Placemark><name>OP320</name><description>Oil palm · 7.844238, 4.059309</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593091,7.8442377,0</coordinates></Point></Placemark>
+<Placemark><name>OP321</name><description>Oil palm · 7.844217, 4.059388</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593879,7.8442165,0</coordinates></Point></Placemark>
+<Placemark><name>OP322</name><description>Oil palm · 7.844195, 4.059467</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594667,7.8441953,0</coordinates></Point></Placemark>
+<Placemark><name>OP323</name><description>Oil palm · 7.844174, 4.059545</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595455,7.8441741,0</coordinates></Point></Placemark>
+<Placemark><name>OP324</name><description>Oil palm · 7.844153, 4.059624</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596243,7.8441530,0</coordinates></Point></Placemark>
+<Placemark><name>OP325</name><description>Oil palm · 7.844132, 4.059703</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597031,7.8441318,0</coordinates></Point></Placemark>
+<Placemark><name>OP326</name><description>Oil palm · 7.844111, 4.059782</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597819,7.8441106,0</coordinates></Point></Placemark>
+<Placemark><name>OP327</name><description>Oil palm · 7.844089, 4.059861</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598607,7.8440894,0</coordinates></Point></Placemark>
+<Placemark><name>OP328</name><description>Oil palm · 7.844068, 4.059939</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599395,7.8440683,0</coordinates></Point></Placemark>
+<Placemark><name>OP329</name><description>Oil palm · 7.844047, 4.060018</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600183,7.8440471,0</coordinates></Point></Placemark>
+<Placemark><name>OP330</name><description>Oil palm · 7.844026, 4.060097</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600971,7.8440259,0</coordinates></Point></Placemark>
+<Placemark><name>OP331</name><description>Oil palm · 7.844005, 4.060176</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601759,7.8440047,0</coordinates></Point></Placemark>
+<Placemark><name>OP332</name><description>Oil palm · 7.844316, 4.059288</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0592881,7.8443163,0</coordinates></Point></Placemark>
+<Placemark><name>OP333</name><description>Oil palm · 7.844295, 4.059367</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593669,7.8442951,0</coordinates></Point></Placemark>
+<Placemark><name>OP334</name><description>Oil palm · 7.844274, 4.059446</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594457,7.8442740,0</coordinates></Point></Placemark>
+<Placemark><name>OP335</name><description>Oil palm · 7.844253, 4.059524</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595245,7.8442528,0</coordinates></Point></Placemark>
+<Placemark><name>OP336</name><description>Oil palm · 7.844232, 4.059603</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596033,7.8442316,0</coordinates></Point></Placemark>
+<Placemark><name>OP337</name><description>Oil palm · 7.844210, 4.059682</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596821,7.8442104,0</coordinates></Point></Placemark>
+<Placemark><name>OP338</name><description>Oil palm · 7.844189, 4.059761</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597609,7.8441893,0</coordinates></Point></Placemark>
+<Placemark><name>OP339</name><description>Oil palm · 7.844168, 4.059840</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598397,7.8441681,0</coordinates></Point></Placemark>
+<Placemark><name>OP340</name><description>Oil palm · 7.844147, 4.059918</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599185,7.8441469,0</coordinates></Point></Placemark>
+<Placemark><name>OP341</name><description>Oil palm · 7.844126, 4.059997</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599973,7.8441257,0</coordinates></Point></Placemark>
+<Placemark><name>OP342</name><description>Oil palm · 7.844105, 4.060076</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600761,7.8441045,0</coordinates></Point></Placemark>
+<Placemark><name>OP343</name><description>Oil palm · 7.844083, 4.060155</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601548,7.8440834,0</coordinates></Point></Placemark>
+<Placemark><name>OP344</name><description>Oil palm · 7.844062, 4.060234</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602336,7.8440622,0</coordinates></Point></Placemark>
+<Placemark><name>OP345</name><description>Oil palm · 7.844374, 4.059346</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593459,7.8443738,0</coordinates></Point></Placemark>
+<Placemark><name>OP346</name><description>Oil palm · 7.844353, 4.059425</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594247,7.8443526,0</coordinates></Point></Placemark>
+<Placemark><name>OP347</name><description>Oil palm · 7.844331, 4.059503</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595035,7.8443314,0</coordinates></Point></Placemark>
+<Placemark><name>OP348</name><description>Oil palm · 7.844310, 4.059582</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595823,7.8443102,0</coordinates></Point></Placemark>
+<Placemark><name>OP349</name><description>Oil palm · 7.844289, 4.059661</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596611,7.8442891,0</coordinates></Point></Placemark>
+<Placemark><name>OP350</name><description>Oil palm · 7.844268, 4.059740</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597399,7.8442679,0</coordinates></Point></Placemark>
+<Placemark><name>OP351</name><description>Oil palm · 7.844247, 4.059819</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598187,7.8442467,0</coordinates></Point></Placemark>
+<Placemark><name>OP352</name><description>Oil palm · 7.844226, 4.059897</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598975,7.8442255,0</coordinates></Point></Placemark>
+<Placemark><name>OP353</name><description>Oil palm · 7.844204, 4.059976</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599762,7.8442044,0</coordinates></Point></Placemark>
+<Placemark><name>OP354</name><description>Oil palm · 7.844183, 4.060055</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600550,7.8441832,0</coordinates></Point></Placemark>
+<Placemark><name>OP355</name><description>Oil palm · 7.844162, 4.060134</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601338,7.8441620,0</coordinates></Point></Placemark>
+<Placemark><name>OP356</name><description>Oil palm · 7.844141, 4.060213</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602126,7.8441408,0</coordinates></Point></Placemark>
+<Placemark><name>OP357</name><description>Oil palm · 7.844120, 4.060291</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602914,7.8441197,0</coordinates></Point></Placemark>
+<Placemark><name>OP358</name><description>Oil palm · 7.844452, 4.059325</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593249,7.8444524,0</coordinates></Point></Placemark>
+<Placemark><name>OP359</name><description>Oil palm · 7.844431, 4.059404</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594037,7.8444312,0</coordinates></Point></Placemark>
+<Placemark><name>OP360</name><description>Oil palm · 7.844410, 4.059482</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594825,7.8444101,0</coordinates></Point></Placemark>
+<Placemark><name>OP361</name><description>Oil palm · 7.844389, 4.059561</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595613,7.8443889,0</coordinates></Point></Placemark>
+<Placemark><name>OP362</name><description>Oil palm · 7.844368, 4.059640</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596401,7.8443677,0</coordinates></Point></Placemark>
+<Placemark><name>OP363</name><description>Oil palm · 7.844347, 4.059719</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597189,7.8443465,0</coordinates></Point></Placemark>
+<Placemark><name>OP364</name><description>Oil palm · 7.844325, 4.059798</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597977,7.8443254,0</coordinates></Point></Placemark>
+<Placemark><name>OP365</name><description>Oil palm · 7.844304, 4.059876</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598764,7.8443042,0</coordinates></Point></Placemark>
+<Placemark><name>OP366</name><description>Oil palm · 7.844283, 4.059955</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599552,7.8442830,0</coordinates></Point></Placemark>
+<Placemark><name>OP367</name><description>Oil palm · 7.844262, 4.060034</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600340,7.8442618,0</coordinates></Point></Placemark>
+<Placemark><name>OP368</name><description>Oil palm · 7.844241, 4.060113</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601128,7.8442406,0</coordinates></Point></Placemark>
+<Placemark><name>OP369</name><description>Oil palm · 7.844219, 4.060192</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601916,7.8442195,0</coordinates></Point></Placemark>
+<Placemark><name>OP370</name><description>Oil palm · 7.844198, 4.060270</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602704,7.8441983,0</coordinates></Point></Placemark>
+<Placemark><name>OP371</name><description>Oil palm · 7.844510, 4.059383</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593827,7.8445099,0</coordinates></Point></Placemark>
+<Placemark><name>OP372</name><description>Oil palm · 7.844489, 4.059461</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594615,7.8444887,0</coordinates></Point></Placemark>
+<Placemark><name>OP373</name><description>Oil palm · 7.844468, 4.059540</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595403,7.8444675,0</coordinates></Point></Placemark>
+<Placemark><name>OP374</name><description>Oil palm · 7.844446, 4.059619</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596191,7.8444463,0</coordinates></Point></Placemark>
+<Placemark><name>OP375</name><description>Oil palm · 7.844425, 4.059698</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596979,7.8444252,0</coordinates></Point></Placemark>
+<Placemark><name>OP376</name><description>Oil palm · 7.844404, 4.059777</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597766,7.8444040,0</coordinates></Point></Placemark>
+<Placemark><name>OP377</name><description>Oil palm · 7.844383, 4.059855</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598554,7.8443828,0</coordinates></Point></Placemark>
+<Placemark><name>OP378</name><description>Oil palm · 7.844362, 4.059934</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599342,7.8443616,0</coordinates></Point></Placemark>
+<Placemark><name>OP379</name><description>Oil palm · 7.844340, 4.060013</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600130,7.8443405,0</coordinates></Point></Placemark>
+<Placemark><name>OP380</name><description>Oil palm · 7.844319, 4.060092</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600918,7.8443193,0</coordinates></Point></Placemark>
+<Placemark><name>OP381</name><description>Oil palm · 7.844298, 4.060171</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601706,7.8442981,0</coordinates></Point></Placemark>
+<Placemark><name>OP382</name><description>Oil palm · 7.844277, 4.060249</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602494,7.8442769,0</coordinates></Point></Placemark>
+<Placemark><name>OP383</name><description>Oil palm · 7.844256, 4.060328</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603282,7.8442558,0</coordinates></Point></Placemark>
+<Placemark><name>OP384</name><description>Oil palm · 7.844589, 4.059362</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593617,7.8445885,0</coordinates></Point></Placemark>
+<Placemark><name>OP385</name><description>Oil palm · 7.844567, 4.059440</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594405,7.8445673,0</coordinates></Point></Placemark>
+<Placemark><name>OP386</name><description>Oil palm · 7.844546, 4.059519</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595193,7.8445462,0</coordinates></Point></Placemark>
+<Placemark><name>OP387</name><description>Oil palm · 7.844525, 4.059598</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595980,7.8445250,0</coordinates></Point></Placemark>
+<Placemark><name>OP388</name><description>Oil palm · 7.844504, 4.059677</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596768,7.8445038,0</coordinates></Point></Placemark>
+<Placemark><name>OP389</name><description>Oil palm · 7.844483, 4.059756</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597556,7.8444826,0</coordinates></Point></Placemark>
+<Placemark><name>OP390</name><description>Oil palm · 7.844461, 4.059834</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598344,7.8444614,0</coordinates></Point></Placemark>
+<Placemark><name>OP391</name><description>Oil palm · 7.844440, 4.059913</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599132,7.8444403,0</coordinates></Point></Placemark>
+<Placemark><name>OP392</name><description>Oil palm · 7.844419, 4.059992</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599920,7.8444191,0</coordinates></Point></Placemark>
+<Placemark><name>OP393</name><description>Oil palm · 7.844398, 4.060071</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600708,7.8443979,0</coordinates></Point></Placemark>
+<Placemark><name>OP394</name><description>Oil palm · 7.844377, 4.060150</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601496,7.8443767,0</coordinates></Point></Placemark>
+<Placemark><name>OP395</name><description>Oil palm · 7.844356, 4.060228</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602284,7.8443556,0</coordinates></Point></Placemark>
+<Placemark><name>OP396</name><description>Oil palm · 7.844334, 4.060307</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603072,7.8443344,0</coordinates></Point></Placemark>
+<Placemark><name>OP397</name><description>Oil palm · 7.844646, 4.059419</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594195,7.8446460,0</coordinates></Point></Placemark>
+<Placemark><name>OP398</name><description>Oil palm · 7.844625, 4.059498</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594982,7.8446248,0</coordinates></Point></Placemark>
+<Placemark><name>OP399</name><description>Oil palm · 7.844604, 4.059577</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595770,7.8446036,0</coordinates></Point></Placemark>
+<Placemark><name>OP400</name><description>Oil palm · 7.844582, 4.059656</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596558,7.8445824,0</coordinates></Point></Placemark>
+<Placemark><name>OP401</name><description>Oil palm · 7.844561, 4.059735</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597346,7.8445613,0</coordinates></Point></Placemark>
+<Placemark><name>OP402</name><description>Oil palm · 7.844540, 4.059813</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598134,7.8445401,0</coordinates></Point></Placemark>
+<Placemark><name>OP403</name><description>Oil palm · 7.844519, 4.059892</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598922,7.8445189,0</coordinates></Point></Placemark>
+<Placemark><name>OP404</name><description>Oil palm · 7.844498, 4.059971</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599710,7.8444977,0</coordinates></Point></Placemark>
+<Placemark><name>OP405</name><description>Oil palm · 7.844477, 4.060050</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600498,7.8444766,0</coordinates></Point></Placemark>
+<Placemark><name>OP406</name><description>Oil palm · 7.844455, 4.060129</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601286,7.8444554,0</coordinates></Point></Placemark>
+<Placemark><name>OP407</name><description>Oil palm · 7.844434, 4.060207</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602074,7.8444342,0</coordinates></Point></Placemark>
+<Placemark><name>OP408</name><description>Oil palm · 7.844413, 4.060286</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602862,7.8444130,0</coordinates></Point></Placemark>
+<Placemark><name>OP409</name><description>Oil palm · 7.844392, 4.060365</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603650,7.8443918,0</coordinates></Point></Placemark>
+<Placemark><name>OP410</name><description>Oil palm · 7.844725, 4.059398</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0593984,7.8447246,0</coordinates></Point></Placemark>
+<Placemark><name>OP411</name><description>Oil palm · 7.844703, 4.059477</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0594772,7.8447034,0</coordinates></Point></Placemark>
+<Placemark><name>OP412</name><description>Oil palm · 7.844682, 4.059556</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595560,7.8446822,0</coordinates></Point></Placemark>
+<Placemark><name>OP413</name><description>Oil palm · 7.844661, 4.059635</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596348,7.8446611,0</coordinates></Point></Placemark>
+<Placemark><name>OP414</name><description>Oil palm · 7.844640, 4.059714</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597136,7.8446399,0</coordinates></Point></Placemark>
+<Placemark><name>OP415</name><description>Oil palm · 7.844619, 4.059792</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597924,7.8446187,0</coordinates></Point></Placemark>
+<Placemark><name>OP416</name><description>Oil palm · 7.844598, 4.059871</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598712,7.8445975,0</coordinates></Point></Placemark>
+<Placemark><name>OP417</name><description>Oil palm · 7.844576, 4.059950</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599500,7.8445764,0</coordinates></Point></Placemark>
+<Placemark><name>OP418</name><description>Oil palm · 7.844555, 4.060029</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600288,7.8445552,0</coordinates></Point></Placemark>
+<Placemark><name>OP419</name><description>Oil palm · 7.844534, 4.060108</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601076,7.8445340,0</coordinates></Point></Placemark>
+<Placemark><name>OP420</name><description>Oil palm · 7.844513, 4.060186</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601864,7.8445128,0</coordinates></Point></Placemark>
+<Placemark><name>OP421</name><description>Oil palm · 7.844492, 4.060265</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602652,7.8444917,0</coordinates></Point></Placemark>
+<Placemark><name>OP422</name><description>Oil palm · 7.844470, 4.060344</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603440,7.8444705,0</coordinates></Point></Placemark>
+<Placemark><name>OP423</name><description>Oil palm · 7.844761, 4.059535</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0595350,7.8447609,0</coordinates></Point></Placemark>
+<Placemark><name>OP424</name><description>Oil palm · 7.844740, 4.059614</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596138,7.8447397,0</coordinates></Point></Placemark>
+<Placemark><name>OP425</name><description>Oil palm · 7.844719, 4.059693</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0596926,7.8447185,0</coordinates></Point></Placemark>
+<Placemark><name>OP426</name><description>Oil palm · 7.844697, 4.059771</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0597714,7.8446974,0</coordinates></Point></Placemark>
+<Placemark><name>OP427</name><description>Oil palm · 7.844676, 4.059850</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598502,7.8446762,0</coordinates></Point></Placemark>
+<Placemark><name>OP428</name><description>Oil palm · 7.844655, 4.059929</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599290,7.8446550,0</coordinates></Point></Placemark>
+<Placemark><name>OP429</name><description>Oil palm · 7.844634, 4.060008</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600078,7.8446338,0</coordinates></Point></Placemark>
+<Placemark><name>OP430</name><description>Oil palm · 7.844613, 4.060087</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600866,7.8446126,0</coordinates></Point></Placemark>
+<Placemark><name>OP431</name><description>Oil palm · 7.844591, 4.060165</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601654,7.8445915,0</coordinates></Point></Placemark>
+<Placemark><name>OP432</name><description>Oil palm · 7.844570, 4.060244</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602442,7.8445703,0</coordinates></Point></Placemark>
+<Placemark><name>OP433</name><description>Oil palm · 7.844549, 4.060323</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603230,7.8445491,0</coordinates></Point></Placemark>
+<Placemark><name>OP434</name><description>Oil palm · 7.844528, 4.060402</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0604018,7.8445279,0</coordinates></Point></Placemark>
+<Placemark><name>OP435</name><description>Oil palm · 7.844755, 4.059829</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0598292,7.8447548,0</coordinates></Point></Placemark>
+<Placemark><name>OP436</name><description>Oil palm · 7.844734, 4.059908</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599080,7.8447336,0</coordinates></Point></Placemark>
+<Placemark><name>OP437</name><description>Oil palm · 7.844712, 4.059987</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0599868,7.8447125,0</coordinates></Point></Placemark>
+<Placemark><name>OP438</name><description>Oil palm · 7.844691, 4.060066</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0600656,7.8446913,0</coordinates></Point></Placemark>
+<Placemark><name>OP439</name><description>Oil palm · 7.844670, 4.060144</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0601444,7.8446701,0</coordinates></Point></Placemark>
+<Placemark><name>OP440</name><description>Oil palm · 7.844649, 4.060223</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602232,7.8446489,0</coordinates></Point></Placemark>
+<Placemark><name>OP441</name><description>Oil palm · 7.844628, 4.060302</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603020,7.8446278,0</coordinates></Point></Placemark>
+<Placemark><name>OP442</name><description>Oil palm · 7.844607, 4.060381</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603808,7.8446066,0</coordinates></Point></Placemark>
+<Placemark><name>OP443</name><description>Oil palm · 7.844585, 4.060460</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0604596,7.8445854,0</coordinates></Point></Placemark>
+<Placemark><name>OP444</name><description>Oil palm · 7.844728, 4.060202</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602022,7.8447276,0</coordinates></Point></Placemark>
+<Placemark><name>OP445</name><description>Oil palm · 7.844706, 4.060281</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0602810,7.8447064,0</coordinates></Point></Placemark>
+<Placemark><name>OP446</name><description>Oil palm · 7.844685, 4.060360</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0603598,7.8446852,0</coordinates></Point></Placemark>
+<Placemark><name>OP447</name><description>Oil palm · 7.844664, 4.060439</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0604386,7.8446640,0</coordinates></Point></Placemark>
+<Placemark><name>OP448</name><description>Oil palm · 7.844721, 4.060496</description><styleUrl>#palm</styleUrl><Point><coordinates>4.0604963,7.8447215,0</coordinates></Point></Placemark>
+</Folder><Folder><name>GPS photo points (12 Oct 2026)</name>
+<Placemark><name>Photo 1</name><description>11:09 · 7.842775, 4.058776</description><styleUrl>#gps</styleUrl><Point><coordinates>4.058776,7.842775,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 2</name><description>11:09 · 7.842773, 4.058768</description><styleUrl>#gps</styleUrl><Point><coordinates>4.058768,7.842773,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 3</name><description>11:10 · 7.84229, 4.059814</description><styleUrl>#gps</styleUrl><Point><coordinates>4.059814,7.84229,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 4</name><description>11:11 · 7.842007, 4.059668</description><styleUrl>#gps</styleUrl><Point><coordinates>4.059668,7.842007,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 5</name><description>11:11 · 7.841993, 4.059666</description><styleUrl>#gps</styleUrl><Point><coordinates>4.059666,7.841993,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 6</name><description>11:11 · 7.842004, 4.059672</description><styleUrl>#gps</styleUrl><Point><coordinates>4.059672,7.842004,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 7</name><description>11:12 · 7.841996, 4.059661</description><styleUrl>#gps</styleUrl><Point><coordinates>4.059661,7.841996,0</coordinates></Point></Placemark>
+</Folder></Document></kml>

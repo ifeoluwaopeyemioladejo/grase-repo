@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Oyo Farmland – GPS photo points (12 Oct 2026)</name>
+<Style id="p"><IconStyle><color>ff1e26b3</color><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon></IconStyle></Style>
+<Placemark><name>Photo 1</name><description>11:09 · Group A · 7.842775, 4.058776</description><styleUrl>#p</styleUrl><Point><coordinates>4.058776,7.842775,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 2</name><description>11:09 · Group A · 7.842773, 4.058768</description><styleUrl>#p</styleUrl><Point><coordinates>4.058768,7.842773,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 3</name><description>11:10 · Group B · 7.84229, 4.059814</description><styleUrl>#p</styleUrl><Point><coordinates>4.059814,7.84229,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 4</name><description>11:11 · Group C · 7.842007, 4.059668</description><styleUrl>#p</styleUrl><Point><coordinates>4.059668,7.842007,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 5</name><description>11:11 · Group C · 7.841993, 4.059666</description><styleUrl>#p</styleUrl><Point><coordinates>4.059666,7.841993,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 6</name><description>11:11 · Group C · 7.842004, 4.059672</description><styleUrl>#p</styleUrl><Point><coordinates>4.059672,7.842004,0</coordinates></Point></Placemark>
+<Placemark><name>Photo 7</name><description>11:12 · Group C · 7.841996, 4.059661</description><styleUrl>#p</styleUrl><Point><coordinates>4.059661,7.841996,0</coordinates></Point></Placemark>
+</Document></kml>
