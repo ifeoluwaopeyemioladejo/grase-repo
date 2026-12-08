@@ -30,7 +30,12 @@ test('public pages render with strict security headers', async () => {
   assert.match(r.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(r.headers.get('x-powered-by'), null);
-  for (const p of ['/about', '/admissions', '/contact', '/news', '/check-result', '/login']) assert.equal((await c.get(p)).status, 200, p);
+  for (const p of ['/about', '/gallery', '/admissions', '/contact', '/news', '/check-result', '/login']) assert.equal((await c.get(p)).status, 200, p);
+  const gal = await c.get('/gallery');
+  assert.equal((gal.text.match(/<figure>/g) || []).length, 19);
+  const webp = await c.get('/static/img/gallery/01-sports-blue-house.webp');
+  assert.equal(webp.status, 200);
+  assert.match(webp.headers.get('content-type'), /image\/webp/);
   assert.equal((await c.get('/nope')).status, 404);
 });
 

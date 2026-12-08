@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h1>Photo gallery</h1>
+<p class="muted">Sports, competitions and everyday life at <%= school.name %>. Tap a photo to see it full size.</p>
+<div class="gallery photos">
+  <% gallery.forEach(function (g, i) { %>
+    <figure>
+      <a href="/static/img/gallery/<%= g.file %>.webp"><picture>
+        <source type="image/webp" srcset="/static/img/gallery/<%= g.file %>-480.webp <%= g.tw %>w, /static/img/gallery/<%= g.file %>.webp <%= g.w %>w" sizes="(max-width: 600px) 100vw, 320px">
+        <img src="/static/img/gallery/<%= g.file %>-480.jpg" srcset="/static/img/gallery/<%= g.file %>-480.jpg <%= g.tw %>w, /static/img/gallery/<%= g.file %>.jpg <%= g.w %>w" sizes="(max-width: 600px) 100vw, 320px" alt="<%= g.alt %>" width="<%= g.tw %>" height="<%= g.th %>" <%= i > 5 ? 'loading=lazy' : '' %>>
+      </picture></a>
+      <figcaption><%= g.alt %></figcaption>
+    </figure>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

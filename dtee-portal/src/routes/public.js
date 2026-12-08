@@ -20,6 +20,8 @@ module.exports = ({ db, config, secrets }) => {
     res.render('site/home', { title: 'Home', news });
   });
   r.get('/about', (req, res) => res.render('site/about', { title: 'About us' }));
+  const gallery = require('../../config/gallery.json');
+  r.get('/gallery', (req, res) => res.render('site/gallery', { title: 'Photo gallery', gallery }));
   r.get('/admissions', (req, res) => res.render('site/admissions', { title: 'Admissions' }));
   r.get('/contact', (req, res) => res.render('site/contact', { title: 'Contact' }));
   r.get('/news', (req, res) => {

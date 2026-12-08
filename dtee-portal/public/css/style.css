@@ -67,6 +67,10 @@ ul.cols{columns:2;padding-left:1.2rem}
 .hero-phone a{color:#fff;font-weight:700}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}
 .gallery img{width:100%;height:auto;border-radius:var(--radius);display:block;aspect-ratio:4/3;object-fit:cover}
+.gallery picture{display:block}
+.gallery.photos{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:.88rem;color:#555;margin-top:.3rem}
 .wide-photo{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:var(--radius);margin-bottom:1rem;display:block}
 .report-id{display:flex;gap:1rem;align-items:center}
 .report-id img{flex:none}

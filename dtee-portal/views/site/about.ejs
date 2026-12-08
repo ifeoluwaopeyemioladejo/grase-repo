@@ -1,5 +1,5 @@
 <%- include('../partials/header') %>
-<img class="wide-photo" src="/static/img/students-4.jpg" alt="<%= school.name %> students" width="1040" height="780">
+<picture><source type="image/webp" srcset="/static/img/students-4.webp"><img class="wide-photo" src="/static/img/students-4.jpg" alt="<%= school.name %> students" width="1040" height="780"></picture>
 <section class="card"><h1>About <%= school.name %></h1><p class="pre"><%= school.about %></p>
 <% if (school.motto) { %><p><strong>Motto:</strong> <%= school.motto %></p><% } %></section>
 <%- include('../partials/footer') %>

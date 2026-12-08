@@ -1,4 +1,4 @@
 <%- include('../partials/header') %>
 <section class="card"><h1>Contact us</h1>
-<dl class="kv"><dt>Address</dt><dd><%= school.address %></dd><dt>Phone</dt><dd><a href="tel:<%= school.phone.replace(/\s/g, '') %>"><%= school.phone %></a></dd><dt>Email</dt><dd><a href="mailto:<%= school.email %>"><%= school.email %></a></dd></dl></section>
+<dl class="kv"><dt>Address</dt><dd><%= school.address %><br><a href="https://www.google.com/maps/search/?api=1&amp;query=<%= encodeURIComponent(school.address) %>" rel="noopener" target="_blank">Get directions</a></dd><dt>Phone</dt><dd><a href="tel:<%= school.phone.replace(/\s/g, '') %>"><%= school.phone %></a></dd><dt>Email</dt><dd><a href="mailto:<%= school.email %>"><%= school.email %></a></dd></dl></section>
 <%- include('../partials/footer') %>

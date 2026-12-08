@@ -18,9 +18,13 @@
   <h2>Life at <%= school.name %></h2>
   <div class="gallery">
     <% [1, 2, 3, 4].forEach(function (i) { %>
-      <a href="/static/img/students-<%= i %>.jpg"><img src="/static/img/students-<%= i %>-800.jpg" srcset="/static/img/students-<%= i %>-800.jpg 800w, /static/img/students-<%= i %>.jpg 1040w" sizes="(max-width: 700px) 100vw, 50vw" alt="<%= school.name %> students in school uniform" width="800" height="600" loading="lazy"></a>
+      <a href="/static/img/students-<%= i %>.webp"><picture>
+        <source type="image/webp" srcset="/static/img/students-<%= i %>-800.webp 800w, /static/img/students-<%= i %>.webp 1040w" sizes="(max-width: 700px) 100vw, 50vw">
+        <img src="/static/img/students-<%= i %>-800.jpg" srcset="/static/img/students-<%= i %>-800.jpg 800w, /static/img/students-<%= i %>.jpg 1040w" sizes="(max-width: 700px) 100vw, 50vw" alt="<%= school.name %> students in school uniform" width="800" height="600" loading="lazy">
+      </picture></a>
     <% }) %>
   </div>
+  <p><a class="btn ghost" href="/gallery">See all photos</a></p>
 </section>
 <section>
   <h2>Latest news</h2>
