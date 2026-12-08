@@ -91,10 +91,33 @@ test('teachers can only enter scores for assigned classes; totals and grades com
   assert.equal(page.status, 200);
   const bad = await c.post('/portal/classes/1/scores', { subject_id: 1, term_id: 1, ca1_1: 99, ca2_1: 0, exam_1: 0 });
   assert.equal(bad.status, 400);
-  const ok = await c.post('/portal/classes/1/scores', { subject_id: 1, term_id: 1, ca1_1: 18, ca2_1: 17, exam_1: 40, ca1_2: 20, exam_2: 60 });
+  const ok = await c.post('/portal/classes/1/scores', { subject_id: 1, term_id: 1, scheme: '20-20-60', ca1_1: 18, ca2_1: 17, exam_1: 40, ca1_2: 20, exam_2: 60 });
   assert.equal(ok.status, 303);
   const rows = ctx.db.prepare('SELECT student_id, total, grade FROM results').all();
   assert.deepEqual(rows.map((r) => ({ ...r })), [{ student_id: 1, total: 75, grade: 'A1' }], 'student 2 (other class) must not be written');
+});
+
+test('teachers choose the score format: CA 40 + exam 60, or CA 20 + CA 20 + exam 60', async () => {
+  ctx.db.prepare(`INSERT INTO subjects (id, name) VALUES (2,'English Language')`).run();
+  const c = new Client(ctx.origin);
+  await login(c, 'teacher1');
+  const form = await c.get('/portal/classes/1/scores?subject=2&term=1&scheme=40-60');
+  assert.match(form.text, /CA \(\/40\)/);
+  assert.doesNotMatch(form.text, /name="ca2_1"/);
+  assert.equal((await c.post('/portal/classes/1/scores', { subject_id: 2, term_id: 1, scheme: '40-60', ca1_1: 41, exam_1: 10 })).status, 400);
+  assert.equal((await c.post('/portal/classes/1/scores', { subject_id: 2, term_id: 1, scheme: 'bogus', ca1_1: 1, exam_1: 1 })).status, 400);
+  // A second CA sent with the single-CA format is ignored, not added to the total.
+  const ok = await c.post('/portal/classes/1/scores', { subject_id: 2, term_id: 1, scheme: '40-60', ca1_1: 35, ca2_1: 20, exam_1: 50 });
+  assert.equal(ok.status, 303);
+  const row = ctx.db.prepare('SELECT ca1, ca2, exam, total, scheme FROM results WHERE subject_id = 2').get();
+  assert.deepEqual({ ...row }, { ca1: 35, ca2: null, exam: 50, total: 85, scheme: '40-60' });
+  // The saved format is remembered; switching shows converted values but changes nothing until saved.
+  assert.match((await c.get('/portal/classes/1/scores?subject=2&term=1')).text, /option value="40-60" selected/);
+  const sw = await c.get('/portal/classes/1/scores?subject=2&term=1&scheme=20-20-60');
+  assert.match(sw.text, /You changed the score format/);
+  assert.match(sw.text, /name="ca1_1"[^>]*value="20"/);
+  assert.match(sw.text, /name="ca2_1"[^>]*value="15"/);
+  assert.equal(ctx.db.prepare('SELECT scheme FROM results WHERE subject_id = 2').get().scheme, '40-60');
 });
 
 test('families only see published results', async () => {
@@ -105,6 +128,7 @@ test('families only see published results', async () => {
   const r = await c.get('/portal/students/1/results');
   assert.match(r.text, /Mathematics/);
   assert.match(r.text, /1st of 1/);
+  assert.match(r.text, /class="ca-single">CA 35</); // single-CA subject alongside a two-CA subject
   // Teachers are locked out of edits after publication.
   const t = new Client(ctx.origin);
   await login(t, 'teacher1');

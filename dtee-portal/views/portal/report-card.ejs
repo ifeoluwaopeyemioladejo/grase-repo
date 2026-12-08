@@ -21,12 +21,13 @@
     <dt>Position</dt><dd><%= card.position ? ordinal(card.position) + ' of ' + card.classSize : '–' %></dd>
   </dl>
   <% if (!card.rows.length) { %><p>No scores recorded for this term.</p><% } else { %>
+  <% var twoCa = card.rows.some(function (r) { return r.scheme !== '40-60'; }); %>
   <div class="table-wrap"><table>
-    <thead><tr><th>Subject</th><th>CA 1</th><th>CA 2</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
+    <thead><tr><th>Subject</th><% if (twoCa) { %><th>CA 1</th><th>CA 2</th><% } else { %><th>CA (40)</th><% } %><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
     <tbody><% card.rows.forEach(function (r) { %>
-      <tr><td><%= r.subject %></td><td><%= r.ca1 ?? '' %></td><td><%= r.ca2 ?? '' %></td><td><%= r.exam ?? '' %></td><td><strong><%= r.total %></strong></td><td><%= r.grade %></td><td><%= r.remark %></td></tr>
+      <tr><td><%= r.subject %></td><% if (!twoCa) { %><td><%= r.ca1 ?? '' %></td><% } else if (r.scheme === '40-60') { %><td colspan="2" class="ca-single">CA <%= r.ca1 ?? '' %></td><% } else { %><td><%= r.ca1 ?? '' %></td><td><%= r.ca2 ?? '' %></td><% } %><td><%= r.exam ?? '' %></td><td><strong><%= r.total %></strong></td><td><%= r.grade %></td><td><%= r.remark %></td></tr>
     <% }) %></tbody>
-    <tfoot><tr><td>Total / Average</td><td colspan="3"></td><td><%= card.total %></td><td colspan="2">Avg <%= card.average %></td></tr></tfoot>
+    <tfoot><tr><td>Total / Average</td><td colspan="<%= twoCa ? 3 : 2 %>"></td><td><%= card.total %></td><td colspan="2">Avg <%= card.average %></td></tr></tfoot>
   </table></div>
   <% } %>
   <% if (typeof usesLeft !== 'undefined') { %><p class="muted small noprint">This scratch card can be used <%= usesLeft %> more time(s).</p><% } %>

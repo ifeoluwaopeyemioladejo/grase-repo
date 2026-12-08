@@ -109,7 +109,9 @@ protect you if the account is lost. The System check shows when the last backup 
 ## 8. Fill in the school details
 
 Edit `/home/USER/dtee-portal/config/site.json` (name, motto, address, phone, email, about text,
-admission steps, grading scale), then **Restart** the app.
+admission steps, grading scale, and `defaultScoreScheme`: the score format a new score sheet starts with,
+`"40-60"` for CA 40 + Exam 60 or `"20-20-60"` for CA 1 20 + CA 2 20 + Exam 60), then **Restart** the app.
+Teachers can switch any sheet to the other format on the score-entry page.
 
 ## 9. Academic setup
 

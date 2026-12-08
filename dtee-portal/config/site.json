@@ -19,9 +19,5 @@
     "Attend an interview with a parent or guardian.",
     "Pay the acceptance fee and complete registration."
   ],
-  "scoreLimits": {
-    "ca1": 20,
-    "ca2": 20,
-    "exam": 60
-  }
+  "defaultScoreScheme": "40-60"
 }

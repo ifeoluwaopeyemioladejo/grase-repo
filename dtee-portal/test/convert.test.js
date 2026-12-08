@@ -152,6 +152,7 @@ test('converted files import cleanly with the shipped mapping', () => {
   assert.equal(report.status, 'committed', JSON.stringify(report.errors));
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM students').get().n, 4);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM results').get().n, files['results.csv'].length);
+  assert.deepEqual(db.prepare('SELECT DISTINCT scheme FROM results').all().map((r) => r.scheme), ['40-60']);
   const s = db.prepare("SELECT last_name, first_name, other_names FROM students WHERE admission_no = '100001'").get();
   assert.deepEqual({ ...s }, { last_name: 'Okafor', first_name: 'Tolu', other_names: 'Grace' });
   const funke = db.prepare("SELECT password_hash, must_change_password FROM users WHERE username = 'funke@example.com'").get();

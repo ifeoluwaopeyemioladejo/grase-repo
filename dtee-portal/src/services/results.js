@@ -63,4 +63,21 @@ function ordinal(n) {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
-module.exports = { gradeFor, computeScore, reportCard, ordinal };
+/** Validates and scores one row in the given score format ('20-20-60' or '40-60'). */
+function computeSchemeScore({ ca1, ca2, exam, total }, scheme, config) {
+  const lim = config.scoreSchemes[scheme];
+  if (!lim) return { error: 'Unknown score format.' };
+  // In the single-CA format there is no second CA.
+  return computeScore({ ca1, ca2: lim.ca2 ? ca2 : undefined, exam, total }, { ...config, scoreLimits: lim });
+}
+
+/** Re-expresses saved CA values in another format, keeping the total (nothing is saved until the teacher confirms). */
+function convertCa({ ca1, ca2 }, to) {
+  if (ca1 == null && ca2 == null) return { ca1: null, ca2: null };
+  const ca = (ca1 || 0) + (ca2 || 0);
+  if (to === '40-60') return { ca1: ca, ca2: null };
+  const first = Math.min(ca, 20);
+  return { ca1: first, ca2: Math.round((ca - first) * 10) / 10 };
+}
+
+module.exports = { gradeFor, computeScore, computeSchemeScore, convertCa, reportCard, ordinal };

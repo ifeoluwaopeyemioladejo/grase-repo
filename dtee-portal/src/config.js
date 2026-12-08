@@ -105,6 +105,12 @@ const config = {
     { min: 0, grade: 'F9', remark: 'Fail' },
   ],
   scoreLimits: site.scoreLimits || { ca1: 20, ca2: 20, exam: 60 },
+  // Score formats a teacher can choose for each class, subject and term.
+  scoreSchemes: {
+    '20-20-60': { label: 'CA 1 (20) + CA 2 (20) + Exam (60)', ca1: 20, ca2: 20, exam: 60 },
+    '40-60': { label: 'CA (40) + Exam (60)', ca1: 40, ca2: 0, exam: 60 },
+  },
+  defaultScoreScheme: ['20-20-60', '40-60'].includes(site.defaultScoreScheme) ? site.defaultScoreScheme : '20-20-60',
 };
 
 module.exports = config;

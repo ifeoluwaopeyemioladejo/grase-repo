@@ -175,6 +175,10 @@ const MIGRATIONS = [
     count INTEGER NOT NULL
   );
   `,
+  // 3: score format chosen by the teacher per class/subject/term ('20-20-60' or '40-60').
+  `
+  ALTER TABLE results ADD COLUMN scheme TEXT NOT NULL DEFAULT '20-20-60';
+  `,
 ];
 
 function open(dbPath) {

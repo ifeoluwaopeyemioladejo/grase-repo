@@ -46,9 +46,9 @@ How the old data is read:
 | Old portal | New portal |
 |---|---|
 | One "exam" per session (e.g. "2025/2026 session") | Academic session 2025/2026 with three terms |
-| `term_one_ca` + `term_one_exam` | First Term: CA1 + Exam |
-| `class_score3` + `exam_score` | Second Term: CA1 + Exam |
-| `third_one_ca` + `third_one_exam` | Third Term: CA1 + Exam |
+| `term_one_ca` + `term_one_exam` | First Term: CA + Exam, in the "CA (40) + Exam (60)" format |
+| `class_score3` + `exam_score` | Second Term: CA + Exam |
+| `third_one_ca` + `third_one_exam` | Third Term: CA + Exam |
 | CA 0 and exam 0 | Never entered: skipped |
 | Class "26/27 SS1B", "S S 2A", "25/26 Nur 1" | "SSS 1B", "SSS 2A", "Nursery 1" |
 | Subject spellings ("Agric Sci", "Chemisrty", "English", "P.H.E") | One name each ("Agricultural Science", "Chemistry", "English Language", "Physical and Health Education") |

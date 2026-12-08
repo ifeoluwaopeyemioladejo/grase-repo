@@ -4,7 +4,7 @@ const express = require('express');
 const { requireAuth, requireRole, intId, str } = require('./guards');
 const { audit } = require('../security/audit');
 const { transaction } = require('../db');
-const { computeScore, reportCard } = require('../services/results');
+const { computeSchemeScore, convertCa, reportCard } = require('../services/results');
 
 module.exports = ({ db, config }) => {
   const r = express.Router();
@@ -106,12 +106,23 @@ module.exports = ({ db, config }) => {
     const termId = intId(req.query.term) || currentTerm()?.id;
     const term = terms.find((t) => t.id === termId);
     const students = db.prepare(
-      `SELECT s.id, s.admission_no, s.first_name, s.last_name, r.ca1, r.ca2, r.exam, r.total, r.grade
+      `SELECT s.id, s.admission_no, s.first_name, s.last_name, r.ca1, r.ca2, r.exam, r.total, r.grade, r.scheme
          FROM students s LEFT JOIN results r ON r.student_id = s.id AND r.subject_id = ? AND r.term_id = ?
         WHERE s.class_id = ? AND s.status = 'active' ORDER BY s.last_name, s.first_name`
     ).all(subjectId, termId, classId);
     const locked = term && term.results_published && req.user.role !== 'admin';
-    res.render('portal/scores', { title: `Scores: ${cls.name}`, cls, subjects, terms, subjectId, termId, students, locked, limits: config.scoreLimits, errors: [] });
+    // The sheet's format is the one its saved scores use; a teacher may pick another before saving.
+    const counts = {};
+    for (const s of students) if (s.scheme && s.total != null) counts[s.scheme] = (counts[s.scheme] || 0) + 1;
+    const savedScheme = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || null;
+    const asked = Object.hasOwn(config.scoreSchemes, req.query.scheme || '') && !locked ? req.query.scheme : null;
+    const scheme = asked || savedScheme || config.defaultScoreScheme;
+    const converting = Boolean(savedScheme && scheme !== savedScheme);
+    for (const s of students) if (s.total != null && s.scheme !== scheme) Object.assign(s, convertCa(s, scheme));
+    res.render('portal/scores', {
+      title: `Scores: ${cls.name}`, cls, subjects, terms, subjectId, termId, students, locked, errors: [],
+      scheme, schemes: config.scoreSchemes, limits: config.scoreSchemes[scheme], converting,
+    });
   });
 
   r.post('/classes/:id/scores', requireRole('staff', 'admin'), (req, res) => {
@@ -124,32 +135,34 @@ module.exports = ({ db, config }) => {
     if (term.results_published && req.user.role !== 'admin') {
       return res.status(403).render('error', { title: 'Locked', message: 'Results for this term are published. Ask an administrator to make corrections.' });
     }
+    const scheme = String(req.body.scheme || config.defaultScoreScheme);
+    if (!Object.hasOwn(config.scoreSchemes, scheme)) return res.status(400).render('error', { title: 'Choose a score format', message: 'Pick a score format and try again.' });
     const roster = new Set(db.prepare(`SELECT id FROM students WHERE class_id = ? AND status='active'`).all(classId).map((s) => s.id));
     const errors = [];
     const upsert = db.prepare(
-      `INSERT INTO results (student_id, subject_id, term_id, ca1, ca2, exam, total, grade, remark, entered_by, updated_at)
-       VALUES (?,?,?,?,?,?,?,?,?,?,unixepoch())
+      `INSERT INTO results (student_id, subject_id, term_id, ca1, ca2, exam, total, grade, remark, scheme, entered_by, updated_at)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,unixepoch())
        ON CONFLICT (student_id, subject_id, term_id) DO UPDATE SET ca1=excluded.ca1, ca2=excluded.ca2, exam=excluded.exam,
-         total=excluded.total, grade=excluded.grade, remark=excluded.remark, entered_by=excluded.entered_by, updated_at=unixepoch()`
+         total=excluded.total, grade=excluded.grade, remark=excluded.remark, scheme=excluded.scheme, entered_by=excluded.entered_by, updated_at=unixepoch()`
     );
     let saved = 0;
     transaction(db, () => {
       for (const sid of roster) {
         const get = (k) => req.body[`${k}_${sid}`];
         if (get('ca1') === undefined && get('exam') === undefined) continue;
-        const out = computeScore({ ca1: get('ca1'), ca2: get('ca2'), exam: get('exam') }, config);
+        const out = computeSchemeScore({ ca1: get('ca1'), ca2: get('ca2'), exam: get('exam') }, scheme, config);
         if (out.empty) continue;
         if (out.error) { errors.push(`Student #${sid}: ${out.error}`); continue; }
         const x = out.row;
-        upsert.run(sid, subjectId, termId, x.ca1, x.ca2, x.exam, x.total, x.grade, x.remark, req.user.id);
+        upsert.run(sid, subjectId, termId, x.ca1, x.ca2, x.exam, x.total, x.grade, x.remark, scheme, req.user.id);
         saved++;
       }
     });
-    audit(db, req, 'scores.saved', { entity: 'class', entityId: classId, details: { subjectId, termId, saved, rejected: errors.length } });
+    audit(db, req, 'scores.saved', { entity: 'class', entityId: classId, details: { subjectId, termId, scheme, saved, rejected: errors.length } });
     if (errors.length) {
       return res.status(400).render('error', { title: 'Some scores were not saved', message: `${saved} saved. Fix these and resubmit: ${errors.join(' ')}` });
     }
-    res.redirect(303, `/portal/classes/${classId}/scores?subject=${subjectId}&term=${termId}&ok=saved`);
+    res.redirect(303, `/portal/classes/${classId}/scores?subject=${subjectId}&term=${termId}&scheme=${scheme}&ok=saved`);
   });
 
   // ---------- bursar: billing and payments ----------

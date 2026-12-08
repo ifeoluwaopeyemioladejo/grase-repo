@@ -20,7 +20,7 @@ const crypto = require('node:crypto');
 const { parse } = require('csv-parse/sync');
 const { transaction } = require('../db');
 const { importLegacy, hashPassword, generateTempPassword } = require('../security/password');
-const { computeScore } = require('../services/results');
+const { computeScore, computeSchemeScore } = require('../services/results');
 const appConfig = require('../config');
 
 const ENTITIES = ['classes', 'subjects', 'parents', 'staff', 'students', 'results', 'fees'];
@@ -213,7 +213,12 @@ function runImport(db, { sourceDir, mapping, dryRun = true, allowPartial = false
     if (!/^\d{4}\/\d{4}$/.test(t.session)) return err('results', line, `invalid session "${row.session}" (expected 2024/2025)`), false;
     if (!['First Term', 'Second Term', 'Third Term'].includes(t.term)) return err('results', line, `invalid term "${row.term}"`), false;
     row._term = t;
-    const sc = computeScore(row, { grading: mapping.grading || appConfig.grading, scoreLimits: mapping.scoreLimits || appConfig.scoreLimits });
+    // Score format: per row, else the mapping's default; a mapping with custom scoreLimits keeps those limits.
+    row._scheme = row.score_scheme || mapping.defaults?.score_scheme || appConfig.defaultScoreScheme;
+    if (!Object.hasOwn(appConfig.scoreSchemes, row._scheme)) return err('results', line, `unknown score format "${row._scheme}" (use 20-20-60 or 40-60)`), false;
+    const sc = mapping.scoreLimits
+      ? computeScore(row, { grading: mapping.grading || appConfig.grading, scoreLimits: mapping.scoreLimits })
+      : computeSchemeScore(row, row._scheme, { ...appConfig, grading: mapping.grading || appConfig.grading });
     if (sc.error) return err('results', line, sc.error), false;
     if (sc.empty) return err('results', line, 'no scores on row'), false;
     row._score = sc.row;
@@ -380,10 +385,10 @@ function runImport(db, { sourceDir, mapping, dryRun = true, allowPartial = false
       const findStudent = (row) => (row.student_legacy_id ? q.studentByLegacy.get(row.student_legacy_id) : q.studentByAdm.get(row.admission_no));
 
       const upsertResult = db.prepare(
-        `INSERT INTO results (student_id, subject_id, term_id, ca1, ca2, exam, total, grade, remark)
-         VALUES (?,?,?,?,?,?,?,?,?)
+        `INSERT INTO results (student_id, subject_id, term_id, ca1, ca2, exam, total, grade, remark, scheme)
+         VALUES (?,?,?,?,?,?,?,?,?,?)
          ON CONFLICT (student_id, subject_id, term_id) DO UPDATE SET ca1=excluded.ca1, ca2=excluded.ca2, exam=excluded.exam,
-           total=excluded.total, grade=excluded.grade, remark=excluded.remark, updated_at=unixepoch()`
+           total=excluded.total, grade=excluded.grade, remark=excluded.remark, scheme=excluded.scheme, updated_at=unixepoch()`
       );
       guarded('results', valid.results, (row) => {
         const st = findStudent(row);
@@ -392,7 +397,7 @@ function runImport(db, { sourceDir, mapping, dryRun = true, allowPartial = false
         const termId = ensureTerm(row._term);
         const existed = db.prepare('SELECT 1 FROM results WHERE student_id=? AND subject_id=? AND term_id=?').get(st.id, subjectId, termId);
         const s = row._score;
-        upsertResult.run(st.id, subjectId, termId, s.ca1, s.ca2, s.exam, s.total, s.grade, s.remark);
+        upsertResult.run(st.id, subjectId, termId, s.ca1, s.ca2, s.exam, s.total, s.grade, s.remark, row._scheme);
         report[existed ? 'updated' : 'inserted'].results++;
         written.results.push({ studentId: st.id, subjectId, termId, total: s.total });
       });
