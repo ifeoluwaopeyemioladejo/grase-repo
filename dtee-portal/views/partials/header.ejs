@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= title %> · <%= school.name %></title>
 <link rel="stylesheet" href="/static/css/style.css">
-<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/brand/emblem.svg" type="image/svg+xml">
+<link rel="icon" href="/static/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/brand/icon-180.png">
+<meta name="theme-color" content="#1d2b6f">
 <script src="/static/js/app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="/"><span class="crest" aria-hidden="true"><%= (school.shortName || 'S').slice(0, 4) %></span><span><%= school.name %></span></a>
+    <a class="brand" href="/"><img class="crest" src="/static/brand/logo.svg" alt="" width="46" height="46"><span><%= school.name %></span></a>
     <nav aria-label="Main">
       <% if (user) { %>
         <a href="/portal" class="<%= path.startsWith('/portal') && path === '/portal' ? 'on' : '' %>">Dashboard</a>

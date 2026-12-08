@@ -1,13 +1,26 @@
 <%- include('../partials/header') %>
-<section class="hero">
-  <h1><%= school.name %></h1>
-  <p class="lead"><%= school.tagline %></p>
-  <p><a class="btn" href="/admissions">Admissions</a> <a class="btn ghost" href="/check-result">Check result</a> <a class="btn ghost" href="/login">Portal login</a></p>
+<section class="hero photo">
+  <img class="hero-logo" src="/static/brand/logo.svg" alt="<%= school.name %> logo" width="132" height="132">
+  <div>
+    <h1><%= school.name %></h1>
+    <p class="motto"><%= school.motto %></p>
+    <p class="lead"><%= school.tagline %></p>
+    <p><a class="btn" href="/admissions">Admissions</a> <a class="btn ghost" href="/check-result">Check result</a> <a class="btn ghost" href="/login">Portal login</a></p>
+    <p class="hero-phone">Call us: <a href="tel:<%= school.phone.replace(/\s/g, '') %>"><%= school.phone %></a></p>
+  </div>
 </section>
 <section class="grid3">
   <% (school.sections || []).forEach(function (s) { %>
     <div class="card"><h3><%= s %></h3><p class="muted">A caring, well-equipped learning environment.</p></div>
   <% }) %>
+</section>
+<section>
+  <h2>Life at <%= school.name %></h2>
+  <div class="gallery">
+    <% [1, 2, 3, 4].forEach(function (i) { %>
+      <a href="/static/img/students-<%= i %>.jpg"><img src="/static/img/students-<%= i %>-800.jpg" srcset="/static/img/students-<%= i %>-800.jpg 800w, /static/img/students-<%= i %>.jpg 1040w" sizes="(max-width: 700px) 100vw, 50vw" alt="<%= school.name %> students in school uniform" width="800" height="600" loading="lazy"></a>
+    <% }) %>
+  </div>
 </section>
 <section>
   <h2>Latest news</h2>

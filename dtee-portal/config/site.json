@@ -1,12 +1,17 @@
 {
-  "name": "DTEE Schools",
-  "shortName": "DTEE",
-  "motto": "Edit config/site.json to set the school motto",
-  "tagline": "Nurturing excellence in learning and character",
+  "name": "D-TEE Royal Schools",
+  "shortName": "D-TEE Royal",
+  "motto": "Innovation and Excellence",
+  "tagline": "Raising confident, disciplined and well-rounded learners from nursery to senior secondary.",
   "address": "School address (edit config/site.json)",
-  "phone": "+234 000 000 0000",
+  "phone": "+234 703 277 6066",
   "email": "info@example.com",
-  "sections": ["Nursery", "Primary", "Junior Secondary", "Senior Secondary"],
+  "sections": [
+    "Nursery",
+    "Primary",
+    "Junior Secondary",
+    "Senior Secondary"
+  ],
   "about": "Replace this text with the school's history, vision and mission. It was left as a placeholder because the current website could not be read while this portal was built.",
   "admissions": [
     "Obtain an admission form from the school office or this website.",
@@ -14,5 +19,9 @@
     "Attend an interview with a parent or guardian.",
     "Pay the acceptance fee and complete registration."
   ],
-  "scoreLimits": { "ca1": 20, "ca2": 20, "exam": 60 }
+  "scoreLimits": {
+    "ca1": 20,
+    "ca2": 20,
+    "exam": 60
+  }
 }

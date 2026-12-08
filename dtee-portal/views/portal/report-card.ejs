@@ -11,7 +11,7 @@
 <% } else { %>
 <section class="card report">
   <header class="report-head">
-    <div><h1><%= school.name %></h1><p class="muted"><%= school.address %></p></div>
+    <div class="report-id"><img src="/static/brand/logo.svg" alt="" width="84" height="84"><div><h1><%= school.name %></h1><p class="muted"><em><%= school.motto %></em><br><%= school.address %> · <%= school.phone %></p></div></div>
     <div class="right"><strong>Report card</strong><br><%= card.term.session_name %> · <%= card.term.name %></div>
   </header>
   <dl class="kv cols">
