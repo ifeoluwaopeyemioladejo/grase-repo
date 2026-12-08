@@ -4,7 +4,7 @@ A replacement for the school website (dteeschools.com.ng) and student portal (ap
 It is built for strong security and a data migration that is safe to verify and repeat.
 
 > **Content note:** the existing sites could not be reached from the build environment, so the
-> public text (about, admissions steps) is placeholder text in `config/site.json`.
+> public text (admissions steps) is placeholder text in `config/site.json`.
 > Edit that file, or send the real content and it will be filled in.
 
 ## What it does
