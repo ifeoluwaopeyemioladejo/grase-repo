@@ -64,22 +64,6 @@
   "th": 360
  },
  {
-  "file": "09-team-3",
-  "alt": "Students in the school tracksuit",
-  "w": 960,
-  "h": 720,
-  "tw": 480,
-  "th": 360
- },
- {
-  "file": "10-team-4",
-  "alt": "Students in the school tracksuit",
-  "w": 960,
-  "h": 720,
-  "tw": 480,
-  "th": 360
- },
- {
   "file": "11-prize-presentation",
   "alt": "A student receiving a prize",
   "w": 720,
@@ -96,39 +80,7 @@
   "th": 360
  },
  {
-  "file": "13-team-5",
-  "alt": "Students in the school tracksuit",
-  "w": 960,
-  "h": 720,
-  "tw": 480,
-  "th": 360
- },
- {
-  "file": "14-team-6",
-  "alt": "Students in the school tracksuit",
-  "w": 960,
-  "h": 720,
-  "tw": 480,
-  "th": 360
- },
- {
   "file": "15-medal-winners-1",
-  "alt": "Medal winners",
-  "w": 1280,
-  "h": 960,
-  "tw": 480,
-  "th": 360
- },
- {
-  "file": "16-medal-winners-2",
-  "alt": "Medal winners",
-  "w": 1280,
-  "h": 960,
-  "tw": 480,
-  "th": 360
- },
- {
-  "file": "17-medal-winners-3",
   "alt": "Medal winners",
   "w": 1280,
   "h": 960,

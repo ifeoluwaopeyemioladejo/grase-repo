@@ -32,7 +32,7 @@ test('public pages render with strict security headers', async () => {
   assert.equal(r.headers.get('x-powered-by'), null);
   for (const p of ['/about', '/gallery', '/admissions', '/contact', '/news', '/check-result', '/login']) assert.equal((await c.get(p)).status, 200, p);
   const gal = await c.get('/gallery');
-  assert.equal((gal.text.match(/<figure>/g) || []).length, 19);
+  assert.equal((gal.text.match(/<figure>/g) || []).length, 13);
   const webp = await c.get('/static/img/gallery/01-sports-blue-house.webp');
   assert.equal(webp.status, 200);
   assert.match(webp.headers.get('content-type'), /image\/webp/);
