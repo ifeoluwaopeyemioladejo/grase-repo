@@ -118,8 +118,11 @@ assign class teachers. *Skip this if you are migrating: the import creates them.
 
 ## 10. Migrate the old portal's data
 
-1. Create `/home/USER/dtee-migration/` (outside `public_html`) and upload the CSV exports and your mapping
-   file there. See [MIGRATION.md](MIGRATION.md) for how to export from phpMyAdmin and write the mapping.
+1. Create `/home/USER/dtee-migration/` (outside `public_html`). For the current D-TEE portal, export the
+   `dteescho_app` database from phpMyAdmin as `.sql`, upload it there and run `convert-legacy`
+   (see [MIGRATION.md](MIGRATION.md#from-the-current-d-tee-portal-dteescho_app--ready-made)); use
+   `--source ../dtee-data/legacy-csv --mapping migration/legacy-app.mapping.json --no-student-logins` below.
+   For any other system, upload CSV exports and your own mapping file.
 2. Do a **dry run** (writes nothing):
    - *Terminal:* `npm run migrate -- --source /home/USER/dtee-migration --mapping /home/USER/dtee-migration/mapping.json`
    - *No Terminal:* set `MIGRATE_SOURCE=/home/USER/dtee-migration` and
@@ -127,7 +130,8 @@ assign class teachers. *Skip this if you are migrating: the import creates them.
 3. Read the report, fix the rows it lists, re-export, and repeat until it says `dry-run-ok`.
 4. Live import: add `--live` (or set `MIGRATE_LIVE=true`). A backup is taken first automatically.
 5. **Remove the MIGRATE_\* variables.** Download `dtee-data/credentials/initial-passwords-*.csv`, print the
-   slips, then **delete the CSV and the `dtee-migration` folder**.
+   slips, then **delete the CSV, the `dtee-migration` folder and `dtee-data/legacy-csv`** (they hold
+   personal data).
 
 ## 11. Result PINs
 

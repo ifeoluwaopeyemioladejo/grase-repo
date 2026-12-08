@@ -16,6 +16,59 @@ The importer is built so that cut-over is **safe and repeatable**:
 - **Audit trail.** Each run is logged with a SHA-256 checksum of the source files
   (Admin → Audit → Data migration runs), and a full JSON report is saved.
 
+## From the current D-TEE portal (dteescho_app) — ready-made
+
+The old portal's database can be converted directly, with no CSV exporting or column mapping by hand.
+
+1. In the old cPanel, open **phpMyAdmin → `dteescho_app` → Export → Quick → SQL** and download the `.sql`
+   file. (A cPanel **Backup → MySQL database** download works too, after un-gzipping it.)
+2. Upload it **outside `public_html`**, e.g. `/home/USER/dtee-migration/dteescho_app.sql`.
+3. Convert it (writes CSVs into `dtee-data/legacy-csv/`, readable by your account only):
+
+   ```bash
+   npm run convert-legacy -- --dump /home/USER/dtee-migration/dteescho_app.sql
+   ```
+
+   No Terminal: set `CONVERT_DUMP` to the file path → Save → **Run JS script** → `convert-legacy`.
+4. Open `dtee-data/legacy-csv/needs-attention.csv`. It lists rows a person should check:
+   impossible scores (e.g. a CA of 570) that were **not** imported, subjects entered twice for the same
+   term with different scores (the latest entry is kept), and students who have current-session marks but
+   were never moved into a current-session class.
+5. Rehearse, then import, exactly as in Step 3 below, using the ready-made mapping and no student logins:
+
+   ```bash
+   npm run migrate -- --source ../dtee-data/legacy-csv --mapping migration/legacy-app.mapping.json --no-student-logins
+   npm run migrate -- --source ../dtee-data/legacy-csv --mapping migration/legacy-app.mapping.json --no-student-logins --live
+   ```
+
+How the old data is read:
+
+| Old portal | New portal |
+|---|---|
+| One "exam" per session (e.g. "2025/2026 session") | Academic session 2025/2026 with three terms |
+| `term_one_ca` + `term_one_exam` | First Term: CA1 + Exam |
+| `class_score3` + `exam_score` | Second Term: CA1 + Exam |
+| `third_one_ca` + `third_one_exam` | Third Term: CA1 + Exam |
+| CA 0 and exam 0 | Never entered: skipped |
+| Class "26/27 SS1B", "S S 2A", "25/26 Nur 1" | "SSS 1B", "SSS 2A", "Nursery 1" |
+| Subject spellings ("Agric Sci", "Chemisrty", "English", "P.H.E") | One name each ("Agricultural Science", "Chemistry", "English Language", "Physical and Health Education") |
+| `roll` | Admission number |
+| Student in a current-session class, or with current-session marks | Active |
+| Class "GRADUATED STUDENTS", or last seen in SSS 3 | Graduated |
+| Everyone else | Withdrawn (kept, with all their results, for transcripts) |
+| Teacher / admin email | Username |
+
+Passwords: the old portal stored SHA-1 hashes. Those are wrapped in scrypt on import and upgraded at first
+sign-in. Hashes of **common passwords** ("password", "1234", empty, …) or shared by three or more accounts are
+**not** carried over: those people get a temporary password from the credentials file instead. Student
+accounts are not created (the old portal had none in use); students and parents check results with a
+scratch-card PIN, or you can create parent accounts later.
+
+Not carried over: marks whose student or subject was deleted in the old portal (they cannot be attributed),
+attendance, psychomotor/affective ratings, term comments, library, hostel and transport records.
+The older `dteescho_main` database (an earlier system, last used in 2023) is not imported: it holds only
+2022/2023 second-term scores in a different format, while `dteescho_app` has the full 2022/2023 session.
+
 ## Step 1: export from the old portal
 
 Most hosted Nigerian school portals run on PHP and MySQL. In phpMyAdmin (cPanel), open each table and use

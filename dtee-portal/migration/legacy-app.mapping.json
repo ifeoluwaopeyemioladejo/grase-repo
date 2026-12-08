@@ -1,0 +1,24 @@
+{
+  "_comment": "Mapping for the CSV files produced by `npm run convert-legacy` from the old D-TEE portal database (dteescho_app). The old portal used one CA (max 40) plus an exam (max 60); the CA is imported as CA1.",
+  "defaults": { "password_scheme": "sha1", "force_password_change": true },
+  "scoreLimits": { "ca1": 40, "ca2": 40, "exam": 60 },
+  "files": {
+    "classes":  { "file": "classes.csv",  "columns": { "name": "name", "section": "section" } },
+    "subjects": { "file": "subjects.csv", "columns": { "name": "name" } },
+    "staff": {
+      "file": "staff.csv",
+      "columns": { "legacy_id": "staff_id", "username": "username", "full_name": "full_name", "email": "email", "role": "role", "password": "password", "classes": "classes" }
+    },
+    "students": {
+      "file": "students.csv",
+      "columns": {
+        "legacy_id": "student_id", "admission_no": "admission_no", "full_name": "full_name", "gender": "gender",
+        "date_of_birth": "date_of_birth", "class": "class", "status": "status", "password": "password"
+      }
+    },
+    "results": {
+      "file": "results.csv",
+      "columns": { "student_legacy_id": "student_legacy_id", "subject": "subject", "session": "session", "term": "term", "ca1": "ca1", "exam": "exam" }
+    }
+  }
+}

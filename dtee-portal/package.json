@@ -14,7 +14,8 @@
     "migrate": "node --disable-warning=ExperimentalWarning scripts/migrate-legacy.js",
     "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js",
     "pins": "node --disable-warning=ExperimentalWarning scripts/generate-pins.js",
-    "test": "NODE_ENV=test node --disable-warning=ExperimentalWarning --test test/*.test.js"
+    "test": "NODE_ENV=test node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "convert-legacy": "node scripts/convert-legacy.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
