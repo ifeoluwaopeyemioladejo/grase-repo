@@ -80,3 +80,11 @@ test('backup writes a usable copy of the database and the secrets file', () => {
   assert.equal(open(files[0]).prepare('SELECT name FROM classes').get().name, 'JSS 1');
   assert.ok(latestBackup(config) > Date.now() - 60000);
 });
+
+test('database and its journal files are created owner-only', () => {
+  const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'perm-')), 'data');
+  const db = open(path.join(dir, 'portal.db'));
+  db.prepare(`INSERT INTO classes (name) VALUES ('X')`).run();
+  for (const f of fs.readdirSync(dir)) assert.equal(fs.statSync(path.join(dir, f)).mode & 0o077, 0, `${f} must not be readable by others`);
+  assert.equal(fs.statSync(dir).mode & 0o077, 0);
+});

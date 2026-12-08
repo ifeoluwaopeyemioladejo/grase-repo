@@ -28,7 +28,7 @@ cd dtee-portal
 npm ci
 npm run create-admin -- admin "School Administrator"   # prints a one-time password
 npm run dev                                            # http://localhost:3000
-npm test                                               # 31 automated tests
+npm test                                               # 32 automated tests
 ```
 
 You need Node.js 22.13 or newer (22 or 24 on cPanel); older versions are past end of support and are refused at start-up.
