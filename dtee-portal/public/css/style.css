@@ -18,7 +18,7 @@ h1{font-size:1.6rem;margin:.4rem 0 1rem}h2{font-size:1.25rem;margin:1.6rem 0 .7r
 .hero{background:linear-gradient(135deg,var(--brand),#101a4a);color:#fff;border-radius:var(--radius);padding:2.5rem 2rem;margin-bottom:1.5rem}
 .hero h1{font-size:2.2rem;margin:0 0 .5rem}.lead{font-size:1.15rem;opacity:.95}
 .grid2,.grid3,.grid4{display:grid;gap:1rem}
-.grid2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
 .grid3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .grid4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;color:var(--muted)}
@@ -37,6 +37,9 @@ input:focus,select:focus,textarea:focus,button:focus,a:focus{outline:3px solid v
 .linkbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
 td .linkbtn{color:var(--brand)}
 form.inline,.actions form{display:inline}.actions form+form::before{content:" · "}
+/* Wide tables scroll sideways inside their own box instead of stretching the page. */
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.5rem 0 1rem}
+.table-wrap>table{margin:0}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:.5rem 0 1rem}
 th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{background:#eef2f7;font-size:.9rem}
@@ -54,7 +57,7 @@ ul.cols{columns:2;padding-left:1.2rem}
 .foot{background:#121c4a;color:#cfd8e3;padding:1.5rem 0;font-size:.92rem}.foot .muted{color:#9fb0c3}
 .pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
 .pin-card{border:1px dashed #333;padding:10px;font-size:.85rem;page-break-inside:avoid}
-@media (max-width:700px){.grid2{grid-template-columns:1fr}dl.kv.cols{grid-template-columns:max-content 1fr}table{display:block;overflow-x:auto}.hero{padding:1.5rem 1rem}}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}dl.kv.cols{grid-template-columns:max-content 1fr}.hero{padding:1.5rem 1rem}}
 @media print{.topbar,.foot,.noprint,.skip{display:none!important}body,html{background:#fff}.card{border:0}main{padding:0}}
 .badge{display:inline-block;padding:.1rem .5rem;border-radius:99px;font-size:.8rem;font-weight:700}
 .badge.ok{background:#e8f6ee;color:var(--ok)}.badge.fail{background:#fdecea;color:var(--err)}.badge.warn{background:#fff6e0;color:#8a5a00}

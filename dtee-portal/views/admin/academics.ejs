@@ -4,11 +4,11 @@
 <section class="card">
   <h2>Sessions &amp; terms</h2>
   <form method="post" action="/admin/sessions" class="row"><%- include('../partials/csrf') %><input name="name" required pattern="\d{4}/\d{4}" placeholder="2025/2026"><button class="btn small">Add session</button></form>
-  <table><thead><tr><th>Term</th><th>Current</th><th>Results</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Current</th><th>Results</th></tr></thead><tbody>
   <% terms.forEach(function (t) { %><tr><td><%= t.session_name %> · <%= t.name %></td>
     <td><% if (t.is_current) { %><strong>Current</strong><% } else { %><form method="post" action="/admin/terms/<%= t.id %>/current"><%- include('../partials/csrf') %><button class="linkbtn">Make current</button></form><% } %></td>
     <td><form method="post" action="/admin/terms/<%= t.id %>/publish"><%- include('../partials/csrf') %><input type="hidden" name="published" value="<%= t.results_published ? 0 : 1 %>"><button class="linkbtn"><%= t.results_published ? 'Published · unpublish' : 'Publish' %></button></form></td></tr><% }) %>
-  </tbody></table>
+  </tbody></table></div>
 </section>
 <section class="card">
   <h2>Classes</h2>
@@ -26,8 +26,8 @@
     <select name="user_id" required><option value="">Teacher</option><% teachers.forEach(function (t) { %><option value="<%= t.id %>"><%= t.full_name %> (<%= t.username %>)</option><% }) %></select>
     <select name="class_id" required><option value="">Class</option><% classes.forEach(function (c) { %><option value="<%= c.id %>"><%= c.name %></option><% }) %></select>
     <button class="btn small">Assign</button></form>
-  <table><tbody><% assignments.forEach(function (a) { %><tr><td><%= a.class_name %></td><td><%= a.full_name %></td><td>
-    <form method="post" action="/admin/class-teachers/remove"><%- include('../partials/csrf') %><input type="hidden" name="user_id" value="<%= a.user_id %>"><input type="hidden" name="class_id" value="<%= a.class_id %>"><button class="linkbtn">Remove</button></form></td></tr><% }) %></tbody></table>
+  <div class="table-wrap"><table><tbody><% assignments.forEach(function (a) { %><tr><td><%= a.class_name %></td><td><%= a.full_name %></td><td>
+    <form method="post" action="/admin/class-teachers/remove"><%- include('../partials/csrf') %><input type="hidden" name="user_id" value="<%= a.user_id %>"><input type="hidden" name="class_id" value="<%= a.class_id %>"><button class="linkbtn">Remove</button></form></td></tr><% }) %></tbody></table></div>
 </section>
 </div>
 <%- include('../partials/footer') %>

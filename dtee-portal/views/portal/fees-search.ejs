@@ -2,14 +2,14 @@
 <h1>Fees</h1>
 <form method="get" class="row"><input name="q" value="<%= q %>" placeholder="Search by name or admission number" maxlength="60"><button class="btn small">Search</button></form>
 <% if (q) { %>
-  <table><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th></th></tr></thead><tbody>
   <% students.forEach(function (s) { %><tr><td><%= s.admission_no %></td><td><%= s.last_name %>, <%= s.first_name %></td><td><%= s.class_name || '' %></td><td><a href="/portal/students/<%= s.id %>/fees">Open</a></td></tr><% }) %>
   <% if (!students.length) { %><tr><td colspan="4" class="muted">No match.</td></tr><% } %>
-  </tbody></table>
+  </tbody></table></div>
 <% } %>
 <h2>Outstanding balances</h2>
-<table><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th>Balance</th><th></th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Admission no.</th><th>Name</th><th>Class</th><th>Balance</th><th></th></tr></thead><tbody>
 <% owing.forEach(function (s) { %><tr><td><%= s.admission_no %></td><td><%= s.last_name %>, <%= s.first_name %></td><td><%= s.class_name || '' %></td><td><%= naira(s.balance) %></td><td><a href="/portal/students/<%= s.id %>/fees">Open</a></td></tr><% }) %>
 <% if (!owing.length) { %><tr><td colspan="5" class="muted">No outstanding balances.</td></tr><% } %>
-</tbody></table>
+</tbody></table></div>
 <%- include('../partials/footer') %>

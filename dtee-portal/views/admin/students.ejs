@@ -5,7 +5,7 @@
   <select name="class"><option value="">All classes</option><% classes.forEach(function (c) { %><option value="<%= c.id %>" <%= c.id === classId ? 'selected' : '' %>><%= c.name %></option><% }) %></select>
   <button class="btn small">Filter</button>
 </form>
-<table>
+<div class="table-wrap"><table>
   <thead><tr><th>Admission no.</th><th>Name</th><th>Login</th><th>Parent</th><th>Class / status / parent username</th><th></th></tr></thead>
   <tbody><% students.forEach(function (s) { %>
     <tr><td><%= s.admission_no %></td><td><%= s.last_name %>, <%= s.first_name %></td><td><%= s.login || '–' %></td><td><%= s.parent_name || '–' %></td>
@@ -18,7 +18,7 @@
       <td><a href="/portal/students/<%= s.id %>/results">Results</a> · <a href="/portal/students/<%= s.id %>/fees">Fees</a></td></tr>
   <% }) %>
   <% if (!students.length) { %><tr><td colspan="6" class="muted">No students.</td></tr><% } %></tbody>
-</table>
+</table></div>
 <section class="card">
   <h2>Add student</h2>
   <form method="post" action="/admin/students" class="row">

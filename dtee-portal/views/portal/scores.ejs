@@ -10,7 +10,7 @@
 <form method="post" action="/portal/classes/<%= cls.id %>/scores">
   <%- include('../partials/csrf') %>
   <input type="hidden" name="subject_id" value="<%= subjectId %>"><input type="hidden" name="term_id" value="<%= termId %>">
-  <table class="scores">
+  <div class="table-wrap"><table class="scores">
     <thead><tr><th>Admission no.</th><th>Name</th><th>CA 1 (/<%= limits.ca1 %>)</th><th>CA 2 (/<%= limits.ca2 %>)</th><th>Exam (/<%= limits.exam %>)</th><th>Total</th><th>Grade</th></tr></thead>
     <tbody><% students.forEach(function (s) { %>
       <tr><td><%= s.admission_no %></td><td><%= s.last_name %>, <%= s.first_name %></td>
@@ -20,7 +20,7 @@
       <td><%= s.total ?? '' %></td><td><%= s.grade ?? '' %></td></tr>
     <% }) %>
     <% if (!students.length) { %><tr><td colspan="7" class="muted">No active students in this class.</td></tr><% } %></tbody>
-  </table>
+  </table></div>
   <% if (!locked && students.length) { %><button class="btn">Save scores</button><% } %>
 </form>
 <% } %>
