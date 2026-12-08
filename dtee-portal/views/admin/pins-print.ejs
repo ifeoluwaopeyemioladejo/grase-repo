@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title><%= title %></title><link rel="stylesheet" href="/static/css/style.css"><script src="/static/js/app.js" defer></script></head>
+<body class="pins-page">
+<p class="noprint wrap"><a href="/admin/pins">&larr; Back</a> · <button class="btn small" data-print>Print</button> These PINs will not be shown again.</p>
+<div class="pin-grid">
+<% pins.forEach(function (p) { %>
+  <div class="pin-card"><strong><%= school.name %></strong><br>Result checker · <%= batch %><br>
+    Serial: <span class="mono"><%= p.serial %></span><br>PIN: <span class="mono big"><%= p.pin.replace(/(\d{4})(?=\d)/g, '$1 ') %></span><br>
+    <small>Check at /check-result</small></div>
+<% }) %>
+</div>
+</body></html>

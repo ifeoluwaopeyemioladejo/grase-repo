@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<h1>Users</h1>
+<form method="get" class="row">
+  <input name="q" value="<%= q %>" placeholder="Search name or username" maxlength="60">
+  <select name="role"><option value="">All roles</option><% roles.forEach(function (r) { %><option <%= r === role ? 'selected' : '' %>><%= r %></option><% }) %></select>
+  <button class="btn small">Filter</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>2FA</th><th>Status</th><th>Last login</th><th>Actions</th></tr></thead>
+  <tbody><% users.forEach(function (u) { %>
+    <tr>
+      <td><%= u.full_name %></td><td><%= u.username %></td><td><%= u.role %></td><td><%= u.totp_enabled ? 'On' : '–' %></td>
+      <td><%= u.is_active ? (u.locked_until && u.locked_until > now ? 'Locked' : 'Active') : 'Disabled' %></td>
+      <td><%= u.last_login_at ? new Date(u.last_login_at * 1000).toLocaleString('en-GB') : 'Never' %></td>
+      <td class="actions">
+        <form method="post" action="/admin/users/<%= u.id %>/reset-password"><%- include('../partials/csrf') %><button class="linkbtn">Reset password</button></form>
+        <% if (u.totp_enabled) { %><form method="post" action="/admin/users/<%= u.id %>/reset-2fa"><%- include('../partials/csrf') %><button class="linkbtn">Reset 2FA</button></form><% } %>
+        <% if (u.locked_until && u.locked_until > now) { %><form method="post" action="/admin/users/<%= u.id %>/unlock"><%- include('../partials/csrf') %><button class="linkbtn">Unlock</button></form><% } %>
+        <% if (u.id !== user.id) { %><form method="post" action="/admin/users/<%= u.id %>/active"><%- include('../partials/csrf') %><input type="hidden" name="active" value="<%= u.is_active ? 0 : 1 %>"><button class="linkbtn"><%= u.is_active ? 'Disable' : 'Enable' %></button></form><% } %>
+      </td>
+    </tr>
+  <% }) %></tbody>
+</table>
+<section class="card">
+  <h2>Create user</h2>
+  <form method="post" action="/admin/users" class="row">
+    <%- include('../partials/csrf') %>
+    <input name="full_name" required maxlength="120" placeholder="Full name">
+    <input name="username" required maxlength="60" pattern="[A-Za-z0-9._@\-]{3,60}" placeholder="Username">
+    <input name="email" type="email" maxlength="120" placeholder="Email (optional)">
+    <select name="role"><% roles.forEach(function (r) { %><option><%= r %></option><% }) %></select>
+    <button class="btn small">Create</button>
+  </form>
+  <p class="muted small">A one-time temporary password is shown after creation. The user must change it at first sign-in.</p>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,65 @@
+# DTEE Schools: website and portal
+
+A replacement for the school website (dteeschools.com.ng) and student portal (app.dteeschools.com.ng).
+It is built for strong security and a data migration that is safe to verify and repeat.
+
+> **Content note:** the existing sites could not be reached from the build environment, so the
+> public text (motto, address, about, admissions steps) is placeholder text in `config/site.json`.
+> Edit that file, or send the real content and it will be filled in.
+
+## What it does
+
+| Who | Features |
+| --- | --- |
+| Public | Home, About, Admissions, News, Contact, **result checker with scratch-card PIN** |
+| Students | Sign in with admission number; view published report cards (position in class), view fees |
+| Parents | One login for all their children; report cards and fee balances for **their own children only** |
+| Teachers | Enter CA1 / CA2 / Exam scores for **assigned classes only**; totals and grades computed by the server |
+| Bursar | Search students, raise bills, record payments (duplicate references blocked), list of outstanding balances |
+| Admin | Users, students, classes, subjects, sessions and terms, class-teacher assignment, publish or lock results, PIN batches (print or CSV), announcements, audit log, migration history |
+
+Nigerian conventions are built in: three terms per session (`2025/2026`), WAEC-style grades
+A1–F9 (editable in `config/site.json`), amounts in naira stored as kobo, and dates in DD/MM/YYYY.
+
+## Quick start (local)
+
+```bash
+cd dtee-portal
+npm ci
+npm run create-admin -- admin "School Administrator"   # prints a one-time password
+npm run dev                                            # http://localhost:3000
+npm test                                               # 25 automated tests
+```
+
+You need Node.js 22.13 or newer. The database is SQLite, built into Node: there is no database server to
+install or patch, and the whole school's data is one file that is easy to back up.
+
+At first sign-in the admin must change the temporary password and enrol in two-factor
+authentication with an authenticator app (Google Authenticator, Microsoft Authenticator or Authy).
+
+## Going live
+
+1. Run it on a small VPS or a cPanel host with "Setup Node.js App". Copy `.env.example` to `.env` and set
+   `PUBLIC_ORIGIN` to the real HTTPS URL.
+2. Put it behind HTTPS. `deploy/nginx.conf` and `deploy/dtee-portal.service` are ready for an Ubuntu VPS
+   with Let's Encrypt. On cPanel, turn on AutoSSL and "Force HTTPS".
+3. Schedule `deploy/backup.sh` nightly and copy the backups off the server. **Back up `data/secrets.json`
+   with the database.** Without it, scratch-card PINs that have already been sold stop working.
+4. Migrate the data: see [MIGRATION.md](MIGRATION.md).
+
+## Layout
+
+```
+src/
+  app.js, server.js, config.js, db.js (schema + migrations), secrets.js
+  security/   password (scrypt + legacy hash upgrade), session, csrf, totp (2FA), ratelimit, audit
+  services/   results (grading, report card, class position), pins (scratch cards)
+  routes/     public, auth, portal (students/parents/teachers/bursar), admin
+  migration/  importer.js (legacy CSV import)
+views/        EJS templates (escaped by default, no inline scripts)
+scripts/      create-admin, migrate-legacy, generate-pins
+migration/    mapping.example.json + sample legacy CSVs
+deploy/       nginx, systemd and backup script
+```
+
+See [SECURITY.md](SECURITY.md) for the security design.

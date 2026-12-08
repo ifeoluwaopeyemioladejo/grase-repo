@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1>Result-checker PINs</h1>
+<section class="card">
+  <h2>Generate a batch</h2>
+  <p class="muted small">PINs are stored only in hashed form. They are shown <strong>once</strong>: print or download them immediately.</p>
+  <form method="post" action="/admin/pins" class="row">
+    <%- include('../partials/csrf') %>
+    <label class="inline">Quantity <input name="count" type="number" min="1" max="2000" value="50" required></label>
+    <label class="inline">Uses per card <input name="max_uses" type="number" min="1" max="20" value="5"></label>
+    <label class="inline">Valid for days (0 = no expiry) <input name="valid_days" type="number" min="0" value="0"></label>
+    <select name="term_id"><option value="">Any term</option><% terms.forEach(function (t) { %><option value="<%= t.id %>"><%= t.session_name %> · <%= t.name %></option><% }) %></select>
+    <select name="format"><option value="print">Printable cards</option><option value="csv">CSV download</option></select>
+    <button class="btn small">Generate</button>
+  </form>
+</section>
+<table><thead><tr><th>Batch</th><th>Created</th><th>Cards</th><th>Used</th><th>Max uses</th></tr></thead><tbody>
+<% batches.forEach(function (b) { %><tr><td class="mono"><%= b.batch %></td><td><%= new Date(b.created_at * 1000).toLocaleString('en-GB') %></td><td><%= b.n %></td><td><%= b.used %></td><td><%= b.max_uses %></td></tr><% }) %>
+<% if (!batches.length) { %><tr><td colspan="5" class="muted">No PINs generated yet.</td></tr><% } %>
+</tbody></table>
+<%- include('../partials/footer') %>

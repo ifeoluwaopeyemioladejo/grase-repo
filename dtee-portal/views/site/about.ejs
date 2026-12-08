@@ -1,0 +1,4 @@
+<%- include('../partials/header') %>
+<section class="card"><h1>About <%= school.name %></h1><p class="pre"><%= school.about %></p>
+<% if (school.motto) { %><p><strong>Motto:</strong> <%= school.motto %></p><% } %></section>
+<%- include('../partials/footer') %>

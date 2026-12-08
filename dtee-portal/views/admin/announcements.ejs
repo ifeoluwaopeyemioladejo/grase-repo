@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h1>Announcements</h1>
+<section class="card">
+  <form method="post" action="/admin/announcements">
+    <%- include('../partials/csrf') %>
+    <label>Title <input name="title" required maxlength="150"></label>
+    <label>Text <textarea name="body" required maxlength="5000" rows="5"></textarea></label>
+    <label>Audience <select name="audience"><option value="public">Public website and portal</option><option value="portal">Portal only (signed-in users)</option></select></label>
+    <button class="btn small">Publish</button>
+  </form>
+</section>
+<% items.forEach(function (n) { %>
+  <article class="card"><h3><%= n.title %> <small class="muted">(<%= n.audience %>)</small></h3><p class="pre"><%= n.body %></p>
+  <form method="post" action="/admin/announcements/<%= n.id %>/delete"><%- include('../partials/csrf') %><button class="linkbtn">Delete</button></form></article>
+<% }) %>
+<%- include('../partials/footer') %>

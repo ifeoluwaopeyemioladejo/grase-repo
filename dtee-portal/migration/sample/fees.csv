@@ -1,0 +1,4 @@
+fee_id,reg_no,session,term,fee_type,amount,amount_paid,pay_mode,date_paid
+F1,DTEE/2023/001,2024/2025,1st,Tuition,"₦85,000.00","85,000",transfer,15/09/2024
+F2,DTEE/2023/002,2024/2025,1st,Tuition,85000,50000,cash,20/09/2024
+F3,DTEE/2024/003,2024/2025,1st,Tuition,75000,0,,

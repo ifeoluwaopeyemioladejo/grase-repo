@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · <%= school.name %></title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><span class="crest" aria-hidden="true"><%= (school.shortName || 'S').slice(0, 4) %></span><span><%= school.name %></span></a>
+    <nav aria-label="Main">
+      <% if (user) { %>
+        <a href="/portal" class="<%= path.startsWith('/portal') && path === '/portal' ? 'on' : '' %>">Dashboard</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin/students">Students</a>
+          <a href="/admin/users">Users</a>
+          <a href="/admin/academics">Academics</a>
+          <a href="/admin/pins">PINs</a>
+          <a href="/portal/fees">Fees</a>
+          <a href="/admin/announcements">News</a>
+          <a href="/admin/audit">Audit</a>
+        <% } else if (user.role === 'bursar') { %>
+          <a href="/portal/fees">Fees</a>
+        <% } %>
+        <a href="/account/password">Account</a>
+        <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="linkbtn">Sign out</button></form>
+      <% } else { %>
+        <a href="/about">About</a>
+        <a href="/admissions">Admissions</a>
+        <a href="/news">News</a>
+        <a href="/contact">Contact</a>
+        <a href="/check-result">Check result</a>
+        <a class="btn small" href="/login">Portal login</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<% if (flash) { %><p class="notice ok" role="status"><%= flash %></p><% } %>

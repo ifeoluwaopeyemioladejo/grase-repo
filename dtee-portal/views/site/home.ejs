@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<section class="hero">
+  <h1><%= school.name %></h1>
+  <p class="lead"><%= school.tagline %></p>
+  <p><a class="btn" href="/admissions">Admissions</a> <a class="btn ghost" href="/check-result">Check result</a> <a class="btn ghost" href="/login">Portal login</a></p>
+</section>
+<section class="grid3">
+  <% (school.sections || []).forEach(function (s) { %>
+    <div class="card"><h3><%= s %></h3><p class="muted">A caring, well-equipped learning environment.</p></div>
+  <% }) %>
+</section>
+<section>
+  <h2>Latest news</h2>
+  <% if (!news.length) { %><p class="muted">No announcements yet.</p><% } %>
+  <% news.forEach(function (n) { %>
+    <article class="card"><h3><%= n.title %></h3><p class="muted"><%= new Date(n.published_at * 1000).toDateString() %></p><p class="pre"><%= n.body %></p></article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

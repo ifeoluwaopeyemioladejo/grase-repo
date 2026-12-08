@@ -1,0 +1,4 @@
+student_id,reg_no,firstname,surname,middlename,sex,dob,current_class,status,parent_id,password
+1001,DTEE/2023/001,Tolu,Okafor,Grace,Female,12/03/2011,JS2,Active,P1,
+1002,DTEE/2023/002,Ibrahim,Bello,,Male,2010-07-21,JS2,Active,P2,
+1003,DTEE/2024/003,Ngozi,Okafor,,F,05/09/2012,JS1,Active,P1,

@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h1>Scores · <%= cls.name %></h1>
+<form method="get" class="row">
+  <label class="inline">Subject <select name="subject"><% subjects.forEach(function (s) { %><option value="<%= s.id %>" <%= s.id === subjectId ? 'selected' : '' %>><%= s.name %></option><% }) %></select></label>
+  <label class="inline">Term <select name="term"><% terms.forEach(function (t) { %><option value="<%= t.id %>" <%= t.id === termId ? 'selected' : '' %>><%= t.session_name %> · <%= t.name %></option><% }) %></select></label>
+  <button class="btn small">Load</button>
+</form>
+<% if (!subjects.length || !terms.length) { %><p class="notice">An administrator must first create subjects and an academic session.</p><% } else { %>
+<% if (locked) { %><p class="notice">Results for this term are published and locked. Contact an administrator for corrections.</p><% } %>
+<form method="post" action="/portal/classes/<%= cls.id %>/scores">
+  <%- include('../partials/csrf') %>
+  <input type="hidden" name="subject_id" value="<%= subjectId %>"><input type="hidden" name="term_id" value="<%= termId %>">
+  <table class="scores">
+    <thead><tr><th>Admission no.</th><th>Name</th><th>CA 1 (/<%= limits.ca1 %>)</th><th>CA 2 (/<%= limits.ca2 %>)</th><th>Exam (/<%= limits.exam %>)</th><th>Total</th><th>Grade</th></tr></thead>
+    <tbody><% students.forEach(function (s) { %>
+      <tr><td><%= s.admission_no %></td><td><%= s.last_name %>, <%= s.first_name %></td>
+      <td><input name="ca1_<%= s.id %>" type="number" step="0.5" min="0" max="<%= limits.ca1 %>" value="<%= s.ca1 ?? '' %>" <%= locked ? 'disabled' : '' %>></td>
+      <td><input name="ca2_<%= s.id %>" type="number" step="0.5" min="0" max="<%= limits.ca2 %>" value="<%= s.ca2 ?? '' %>" <%= locked ? 'disabled' : '' %>></td>
+      <td><input name="exam_<%= s.id %>" type="number" step="0.5" min="0" max="<%= limits.exam %>" value="<%= s.exam ?? '' %>" <%= locked ? 'disabled' : '' %>></td>
+      <td><%= s.total ?? '' %></td><td><%= s.grade ?? '' %></td></tr>
+    <% }) %>
+    <% if (!students.length) { %><tr><td colspan="7" class="muted">No active students in this class.</td></tr><% } %></tbody>
+  </table>
+  <% if (!locked && students.length) { %><button class="btn">Save scores</button><% } %>
+</form>
+<% } %>
+<%- include('../partials/footer') %>

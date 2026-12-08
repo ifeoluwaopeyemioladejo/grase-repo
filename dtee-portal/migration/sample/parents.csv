@@ -1,0 +1,3 @@
+parent_id,username,fullname,email,phone,password,pass_type
+P1,,Mr Adebayo Okafor,adebayo@example.com,08030000001,5f4dcc3b5aa765d61d8327deb882cf99,md5
+P2,mrs.bello,Mrs Aisha Bello,,08030000002,,

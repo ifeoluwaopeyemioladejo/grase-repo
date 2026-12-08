@@ -1,0 +1,26 @@
+{
+  "name": "dtee-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure school website and portal (students, parents, staff, results, scratch-card PINs, fees) with legacy data migration.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "NODE_ENV=development node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "create-admin": "node --disable-warning=ExperimentalWarning scripts/create-admin.js",
+    "migrate": "node --disable-warning=ExperimentalWarning scripts/migrate-legacy.js",
+    "pins": "node --disable-warning=ExperimentalWarning scripts/generate-pins.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "csv-parse": "^7.0.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Portal sign in</h1>
+  <p class="muted">Students, parents and staff.</p>
+  <% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/login">
+    <%- include('../partials/csrf') %>
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Username or admission number <input name="username" required maxlength="100" autocomplete="username" value="<%= username %>" autofocus></label>
+    <label>Password <input type="password" name="password" required maxlength="256" autocomplete="current-password"></label>
+    <button class="btn">Sign in</button>
+  </form>
+  <p class="muted small">Forgot your password? Contact the school office to reset it. On a shared computer, always sign out when you finish.</p>
+</section>
+<%- include('../partials/footer') %>

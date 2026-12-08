@@ -1,0 +1,6 @@
+<%- include('../partials/header') %>
+<section class="card"><h1>Admissions</h1>
+<p>Admission is open into the following sections: <%= (school.sections || []).join(', ') %>.</p>
+<ol><% (school.admissions || []).forEach(function (s) { %><li><%= s %></li><% }) %></ol>
+<p>For enquiries call <%= school.phone %> or email <%= school.email %>.</p></section>
+<%- include('../partials/footer') %>
