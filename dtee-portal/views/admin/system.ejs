@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<h1>System check</h1>
+<p class="muted">Run this after installing or moving the portal. Everything should be <strong>OK</strong> before you announce the new site.</p>
+<table>
+  <thead><tr><th>Check</th><th>Status</th><th>Found</th><th>What to do</th></tr></thead>
+  <tbody><% checks.forEach(function (c) { %>
+    <tr><td><%= c.area %></td><td><span class="badge <%= c.status %>"><%= c.status === 'ok' ? 'OK' : c.status === 'fail' ? 'Fix' : 'Check' %></span></td><td class="mono small"><%= c.value %></td><td class="small"><%= c.advice %></td></tr>
+  <% }) %></tbody>
+</table>
+<%- include('../partials/footer') %>

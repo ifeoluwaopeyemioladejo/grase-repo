@@ -96,3 +96,15 @@ test('transactions roll back fully on error', () => {
   }));
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM classes').get().n, 0);
 });
+
+test('async password functions agree with the sync ones', async () => {
+  const h = await pw.hashPasswordAsync('Async-Pass-77');
+  assert.equal(pw.verifyPassword('Async-Pass-77', h).ok, true);
+  assert.deepEqual(await pw.verifyPasswordAsync('Async-Pass-77', pw.hashPassword('Async-Pass-77')), { ok: true, needsRehash: false });
+  assert.equal((await pw.verifyPasswordAsync('nope', h)).ok, false);
+  const md5 = crypto.createHash('md5').update('old').digest('hex');
+  assert.deepEqual(await pw.verifyPasswordAsync('old', pw.importLegacy(md5, 'md5')), { ok: true, needsRehash: true });
+  const php = bcrypt.hashSync('phppass', 4).replace(/^\$2b\$/, '$2y$');
+  assert.equal((await pw.verifyPasswordAsync('phppass', php)).ok, true);
+  assert.equal((await pw.verifyPasswordAsync('x', null)).ok, false);
+});

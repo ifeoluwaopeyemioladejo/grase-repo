@@ -1,7 +1,7 @@
 'use strict';
 const express = require('express');
 const QRCode = require('qrcode');
-const { verifyPassword, hashPassword, checkPolicy } = require('../security/password');
+const { verifyPasswordAsync, hashPasswordAsync, checkPolicy } = require('../security/password');
 const { createSession, destroySession } = require('../security/session');
 const { rateLimit } = require('../security/ratelimit');
 const { audit } = require('../security/audit');
@@ -17,8 +17,8 @@ function safeNext(v) {
 
 module.exports = ({ db, config }) => {
   const r = express.Router();
-  const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
-  const mfaLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
+  const loginLimiter = rateLimit(db, 'login', config.rateLimits.login);
+  const mfaLimiter = rateLimit(db, 'mfa', config.rateLimits.mfa);
   const auth = requireAuth(config);
 
   r.get('/login', (req, res) => {
@@ -26,7 +26,7 @@ module.exports = ({ db, config }) => {
     res.render('auth/login', { title: 'Sign in', error: null, username: '', next: safeNext(req.query.next) });
   });
 
-  r.post('/login', loginLimiter, (req, res) => {
+  r.post('/login', loginLimiter, async (req, res) => {
     const username = str(req.body.username, 100);
     const password = String(req.body.password || '').slice(0, 256);
     const next = safeNext(req.body.next);
@@ -36,11 +36,11 @@ module.exports = ({ db, config }) => {
     const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
     const t = now();
     if (user && user.locked_until && user.locked_until > t) {
-      verifyPassword(password, null); // equalise timing
+      await verifyPasswordAsync(password, null); // equalise timing
       audit(db, req, 'login.locked', { userId: user.id });
       return fail(429, 'Too many failed attempts. This account is temporarily locked; try again later or contact the school office.');
     }
-    const { ok, needsRehash } = verifyPassword(password, user?.password_hash);
+    const { ok, needsRehash } = await verifyPasswordAsync(password, user?.password_hash);
     if (!user || !ok || !user.is_active) {
       if (user) {
         const failures = user.failed_attempts + 1;
@@ -58,7 +58,7 @@ module.exports = ({ db, config }) => {
     }
 
     if (needsRehash) {
-      db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(password), user.id);
+      db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(await hashPasswordAsync(password), user.id);
       audit(db, req, 'password.upgraded', { userId: user.id });
     }
     db.prepare('UPDATE users SET failed_attempts = 0, locked_until = NULL, last_login_at = ? WHERE id = ?').run(t, user.id);
@@ -104,17 +104,17 @@ module.exports = ({ db, config }) => {
     res.render('auth/password', { title: 'Change password', error: null, forced: req.user.mustChangePassword })
   );
 
-  r.post('/account/password', auth, (req, res) => {
+  r.post('/account/password', auth, async (req, res) => {
     const u = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
     const current = String(req.body.current || '');
     const next = String(req.body.password || '');
     const fail = (error) => res.status(400).render('auth/password', { title: 'Change password', error, forced: req.user.mustChangePassword });
-    if (!verifyPassword(current, u.password_hash).ok) return fail('Your current password is incorrect.');
+    if (!(await verifyPasswordAsync(current, u.password_hash)).ok) return fail('Your current password is incorrect.');
     if (next !== String(req.body.confirm || '')) return fail('The new passwords do not match.');
     if (next === current) return fail('Choose a password different from your current one.');
     const policy = checkPolicy(next, { username: u.username });
     if (policy) return fail(policy);
-    db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?').run(hashPassword(next), u.id);
+    db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?').run(await hashPasswordAsync(next), u.id);
     // Sign out every other device.
     db.prepare('DELETE FROM sessions WHERE user_id = ? AND id_hash != ?').run(u.id, req.session.idHash);
     audit(db, req, 'password.changed');
@@ -158,12 +158,12 @@ module.exports = ({ db, config }) => {
     res.redirect(303, '/portal?ok=mfa');
   });
 
-  r.post('/account/2fa/disable', auth, (req, res) => {
+  r.post('/account/2fa/disable', auth, async (req, res) => {
     const u = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
     if (config.mfaRequiredRoles.includes(u.role)) {
       return res.status(403).render('error', { title: 'Not allowed', message: 'Two-factor authentication is mandatory for your role.' });
     }
-    if (!verifyPassword(String(req.body.password || ''), u.password_hash).ok) {
+    if (!(await verifyPasswordAsync(String(req.body.password || ''), u.password_hash)).ok) {
       return res.status(400).render('error', { title: 'Not changed', message: 'Password incorrect; two-factor authentication was not disabled.' });
     }
     db.prepare('UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL WHERE id = ?').run(u.id);

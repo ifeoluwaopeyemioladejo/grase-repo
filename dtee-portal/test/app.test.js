@@ -196,7 +196,7 @@ test('admin pages render and core admin actions work', async () => {
   await login(c, 'boss', 'New-Strong-Pass-42');
   await c.get('/login/2fa');
   await c.post('/login/2fa', { code: totp.hotp(secret, totp.step()), next: '/portal' });
-  for (const p of ['/portal', '/admin/users', '/admin/students', '/admin/academics', '/admin/pins', '/admin/announcements', '/admin/audit', '/admin/migrations', '/portal/fees', '/portal/fees?q=Ada', '/portal/students/1/fees', '/portal/classes/2/scores']) {
+  for (const p of ['/portal', '/admin/users', '/admin/students', '/admin/academics', '/admin/pins', '/admin/announcements', '/admin/audit', '/admin/system', '/admin/migrations', '/portal/fees', '/portal/fees?q=Ada', '/portal/students/1/fees', '/portal/classes/2/scores']) {
     const r = await c.get(p);
     assert.equal(r.status, 200, p);
   }

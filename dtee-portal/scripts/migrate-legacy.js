@@ -1,4 +1,5 @@
 'use strict';
+process.removeAllListeners('warning'); // hide Node's expected 'SQLite is experimental' notice
 /*
  * Legacy data migration CLI.
  *
@@ -15,7 +16,16 @@ const { open } = require('../src/db');
 const { runImport } = require('../src/migration/importer');
 
 function args(argv) {
-  const out = { live: false, allowPartial: false, studentLogins: true };
+  // Environment fallbacks allow running from cPanel's "Run JS script" button without Terminal:
+  // MIGRATE_SOURCE, MIGRATE_MAPPING, MIGRATE_LIVE=true, MIGRATE_ALLOW_PARTIAL=true.
+  const e = process.env;
+  const out = {
+    source: e.MIGRATE_SOURCE,
+    mapping: e.MIGRATE_MAPPING,
+    live: e.MIGRATE_LIVE === 'true',
+    allowPartial: e.MIGRATE_ALLOW_PARTIAL === 'true',
+    studentLogins: e.MIGRATE_STUDENT_LOGINS !== 'false',
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--source') out.source = argv[++i];

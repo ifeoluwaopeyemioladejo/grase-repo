@@ -1,12 +1,12 @@
 'use strict';
 const express = require('express');
-const { rateLimit } = require('../security/ratelimit');
+const { rateLimit, hit, isBlocked } = require('../security/ratelimit');
 const { audit } = require('../security/audit');
 const { redeem } = require('../services/pins');
 const { reportCard } = require('../services/results');
 const { intId, str } = require('./guards');
 
-module.exports = ({ db, secrets }) => {
+module.exports = ({ db, config, secrets }) => {
   const r = express.Router();
 
   const publishedTerms = () =>
@@ -27,8 +27,9 @@ module.exports = ({ db, secrets }) => {
     res.render('site/news', { title: 'News & events', news });
   });
 
-  // Scratch-card result checker: tightly rate limited (10 attempts / 15 min per IP).
-  const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: 'Too many result-check attempts. Please wait 15 minutes.' });
+  // Scratch-card result checker: limited per IP, and wrong PINs are also limited per card serial,
+  // so guessing a card's PIN stays slow even if an attacker rotates IP addresses.
+  const limiter = rateLimit(db, 'pin', config.rateLimits.pinPerIp, { message: 'Too many result-check attempts. Please wait 15 minutes.' });
 
   r.get('/check-result', (req, res) => res.render('site/check-result', { title: 'Check result', terms: publishedTerms(), error: null, form: {} }));
 
@@ -37,6 +38,9 @@ module.exports = ({ db, secrets }) => {
     const terms = publishedTerms();
     const fail = (msg) => res.status(400).render('site/check-result', { title: 'Check result', terms, error: msg, form });
     if (!form.termId || !terms.some((t) => t.id === form.termId)) return fail('Select a term whose results have been published.');
+    const cardKey = `pin-card|${form.serial.toUpperCase()}`;
+    const cardBlocked = () => res.status(429).render('error', { title: 'Card temporarily blocked', message: 'Too many wrong PINs for this card. Try again in an hour.' });
+    if (isBlocked(db, cardKey, config.rateLimits.pinPerCard)) return cardBlocked();
     const outcome = redeem(db, secrets.pinPepper, {
       serial: form.serial,
       pin: str(req.body.pin, 30),
@@ -45,6 +49,7 @@ module.exports = ({ db, secrets }) => {
     });
     if (!outcome.ok) {
       audit(db, req, 'pin.failed', { details: { serial: form.serial, reason: outcome.reason } });
+      if (outcome.reason === 'invalid' && !hit(db, cardKey, config.rateLimits.pinPerCard).allowed) return cardBlocked();
       const messages = {
         exhausted: 'This card has reached its maximum number of uses.',
         expired: 'This card has expired.',

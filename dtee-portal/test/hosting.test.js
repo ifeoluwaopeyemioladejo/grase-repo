@@ -1,0 +1,82 @@
+'use strict';
+// Behaviour that matters on cPanel / shared hosting.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { open, transaction } = require('../src/db');
+const { hit, isBlocked } = require('../src/security/ratelimit');
+const { generateBatch } = require('../src/services/pins');
+const { runBackup, latestBackup } = require('../src/backup');
+const { startApp, Client } = require('./helpers');
+
+const SERVER = path.join(__dirname, '..', 'src', 'server.js');
+
+test('rate-limit counters are shared between app processes (same database file)', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'rl-')), 'p.db');
+  const a = open(file);
+  const b = open(file); // a second Passenger worker
+  const limit = { windowSec: 60, max: 3 };
+  assert.equal(hit(a, 'k', limit).allowed, true);
+  assert.equal(hit(b, 'k', limit).allowed, true);
+  assert.equal(hit(a, 'k', limit).allowed, true);
+  assert.equal(hit(b, 'k', limit).allowed, false);
+  assert.equal(isBlocked(a, 'k', limit), true);
+  assert.equal(isBlocked(a, 'other', limit), false);
+});
+
+test('wrong PINs block that card, even for later correct PINs or other IPs', async () => {
+  const ctx = await startApp({ rateLimits: { ...require('../src/config').rateLimits, login: { windowSec: 900, max: 1000 }, pinPerIp: { windowSec: 900, max: 100 } } });
+  try {
+    ctx.db.exec(`INSERT INTO academic_sessions (id, name) VALUES (1,'2024/2025');
+      INSERT INTO terms (id, session_id, name, results_published) VALUES (1,1,'First Term',1);
+      INSERT INTO students (id, admission_no, first_name, last_name) VALUES (1,'S1','Ada','One');`);
+    const { pins: [card] } = transaction(ctx.db, () => generateBatch(ctx.db, ctx.secrets.pinPepper, { count: 1 }));
+    const c = new Client(ctx.origin);
+    await c.get('/check-result');
+    for (let i = 0; i < 5; i++) {
+      const r = await c.post('/check-result', { admission_no: 'S1', term_id: 1, serial: card.serial, pin: `00000000000${i}` });
+      assert.equal(r.status, 400, 'five wrong PINs are answered normally');
+    }
+    const r = await c.post('/check-result', { admission_no: 'S1', term_id: 1, serial: card.serial, pin: card.pin });
+    assert.equal(r.status, 429, 'blocked card does not reveal whether the PIN was right');
+    assert.equal(ctx.db.prepare('SELECT uses FROM result_pins').get().uses, 0);
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('production start refuses insecure settings with a clear message', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prod-'));
+  const env = { PATH: process.env.PATH, NODE_ENV: 'production', DB_PATH: path.join(dir, 'p.db'), ENV_FILE: path.join(dir, 'none.env') };
+  const r = spawnSync(process.execPath, [SERVER], { env, encoding: 'utf8', timeout: 10000 });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /PUBLIC_ORIGIN must be set/);
+  assert.doesNotMatch(r.stderr, /ExperimentalWarning/);
+});
+
+test('.env file is loaded, and real environment variables win over it', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'env-'));
+  const envFile = path.join(dir, '.env');
+  fs.writeFileSync(envFile, '# comment\nNODE_ENV=production\nPUBLIC_ORIGIN="https://portal.example.com.ng"\nCOOKIE_SECURE=true # inline\nDB_PATH=/should/be/overridden\n');
+  const code = "const c=require(process.argv[1]);console.log(JSON.stringify({o:c.publicOrigin,s:c.cookieSecure,p:c.isProd,d:c.dbPath,t:c.trustProxySetting}))";
+  const r = spawnSync(process.execPath, ['-e', code, path.join(__dirname, '..', 'src', 'config.js')], {
+    env: { PATH: process.env.PATH, ENV_FILE: envFile, DB_PATH: '/from/real/env.db' }, encoding: 'utf8',
+  });
+  assert.deepEqual(JSON.parse(r.stdout), { o: 'https://portal.example.com.ng', s: true, p: true, d: '/from/real/env.db', t: 'local' });
+});
+
+test('backup writes a usable copy of the database and the secrets file', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-'));
+  const config = { dbPath: path.join(dir, 'portal.db'), backupDir: '' };
+  const db = open(config.dbPath);
+  db.prepare(`INSERT INTO classes (name) VALUES ('JSS 1')`).run();
+  fs.writeFileSync(path.join(dir, 'secrets.json'), '{}', { mode: 0o600 });
+  const files = runBackup(db, config);
+  assert.equal(files.length, 2);
+  assert.equal(fs.statSync(files[0]).mode & 0o777, 0o600);
+  assert.equal(open(files[0]).prepare('SELECT name FROM classes').get().name, 'JSS 1');
+  assert.ok(latestBackup(config) > Date.now() - 60000);
+});

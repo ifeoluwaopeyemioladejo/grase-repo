@@ -28,24 +28,30 @@ cd dtee-portal
 npm ci
 npm run create-admin -- admin "School Administrator"   # prints a one-time password
 npm run dev                                            # http://localhost:3000
-npm test                                               # 25 automated tests
+npm test                                               # 31 automated tests
 ```
 
-You need Node.js 22.13 or newer. The database is SQLite, built into Node: there is no database server to
-install or patch, and the whole school's data is one file that is easy to back up.
+You need Node.js 22.13 or newer (22 or 24 on cPanel); older versions are past end of support and are refused at start-up.
+The database is SQLite, built into Node: there is no database server to install or patch, and the whole school's
+data is one file that is easy to back up.
 
 At first sign-in the admin must change the temporary password and enrol in two-factor
 authentication with an authenticator app (Google Authenticator, Microsoft Authenticator or Authy).
 
 ## Going live
 
-1. Run it on a small VPS or a cPanel host with "Setup Node.js App". Copy `.env.example` to `.env` and set
-   `PUBLIC_ORIGIN` to the real HTTPS URL.
-2. Put it behind HTTPS. `deploy/nginx.conf` and `deploy/dtee-portal.service` are ready for an Ubuntu VPS
-   with Let's Encrypt. On cPanel, turn on AutoSSL and "Force HTTPS".
-3. Schedule `deploy/backup.sh` nightly and copy the backups off the server. **Back up `data/secrets.json`
-   with the database.** Without it, scratch-card PINs that have already been sold stop working.
-4. Migrate the data: see [MIGRATION.md](MIGRATION.md).
+**cPanel hosting:** follow [CPANEL.md](CPANEL.md), a step-by-step guide covering Setup Node.js App, HTTPS,
+the settings file, the first admin, the System check page, nightly backups by cron, migration and switch-over.
+It works without Terminal access.
+
+After installing, sign in as admin and open **System** to confirm HTTPS, the address, visitor-IP detection,
+file permissions and backups are all OK.
+
+**Back up `secrets.json` with the database.** Without it, scratch-card PINs that have already been sold stop working.
+
+On a VPS instead, use `deploy/nginx.conf` and `deploy/dtee-portal.service`, and schedule `npm run backup`.
+
+Then migrate the data: see [MIGRATION.md](MIGRATION.md).
 
 ## Layout
 
@@ -57,9 +63,9 @@ src/
   routes/     public, auth, portal (students/parents/teachers/bursar), admin
   migration/  importer.js (legacy CSV import)
 views/        EJS templates (escaped by default, no inline scripts)
-scripts/      create-admin, migrate-legacy, generate-pins
+scripts/      create-admin, migrate-legacy, generate-pins, backup
 migration/    mapping.example.json + sample legacy CSVs
-deploy/       nginx, systemd and backup script
+deploy/       nginx and systemd files for a VPS (cPanel needs neither)
 ```
 
 See [SECURITY.md](SECURITY.md) for the security design.

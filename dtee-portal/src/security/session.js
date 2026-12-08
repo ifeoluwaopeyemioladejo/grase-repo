@@ -4,6 +4,7 @@
  * stores its SHA-256 hash, so a leaked database cannot be used to hijack sessions.
  */
 const crypto = require('node:crypto');
+const { clientIp } = require('./ratelimit');
 
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const now = () => Math.floor(Date.now() / 1000);
@@ -28,7 +29,7 @@ function createSession(db, config, res, user, req, { mfaPassed }) {
   const t = now();
   db.prepare(
     'INSERT INTO sessions (id_hash, user_id, mfa_passed, created_at, last_seen_at, ip, user_agent) VALUES (?,?,?,?,?,?,?)'
-  ).run(sha256(token), user.id, mfaPassed ? 1 : 0, t, t, req.ip || null, String(req.get('user-agent') || '').slice(0, 200));
+  ).run(sha256(token), user.id, mfaPassed ? 1 : 0, t, t, clientIp(req), String(req.get('user-agent') || '').slice(0, 200));
   res.cookie(cookieName(config), token, cookieOptions(config));
   return token;
 }

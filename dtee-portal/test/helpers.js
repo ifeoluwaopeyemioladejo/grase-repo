@@ -7,7 +7,15 @@ const { hashPassword } = require('../src/security/password');
 
 async function startApp(overrides = {}) {
   const db = open(':memory:');
-  const config = { ...baseConfig, cookieSecure: false, trustProxy: false, publicOrigin: '', ...overrides };
+  const config = {
+    ...baseConfig,
+    cookieSecure: false,
+    trustProxy: false,
+    publicOrigin: '',
+    // Tests sign in many times from 127.0.0.1; keep the login limit out of the way.
+    rateLimits: { ...baseConfig.rateLimits, login: { windowSec: 900, max: 1000 } },
+    ...overrides,
+  };
   const secrets = { csrfSecret: 'test-csrf-secret', pinPepper: 'test-pepper' };
   const app = createApp({ db, config, secrets });
   const server = await new Promise((resolve) => { const s = app.listen(0, '127.0.0.1', () => resolve(s)); });

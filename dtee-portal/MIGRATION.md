@@ -55,6 +55,8 @@ are created automatically and listed in the report.
 
 ## Step 3: rehearse, then go live
 
+On cPanel without Terminal, use environment variables and **Run JS script** instead. See CPANEL.md step 10.
+
 ```bash
 # 1. Rehearse as often as needed (writes nothing):
 npm run migrate -- --source /path/to/export --mapping my-mapping.json

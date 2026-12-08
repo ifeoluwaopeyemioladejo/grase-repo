@@ -6,6 +6,7 @@ const { transaction } = require('../db');
 const { hashPassword, generateTempPassword } = require('../security/password');
 const { destroyAllForUser } = require('../security/session');
 const { generateBatch } = require('../services/pins');
+const { systemCheck } = require('../services/syscheck');
 
 const ROLES = ['admin', 'staff', 'bursar', 'student', 'parent'];
 const USERNAME_RE = /^[A-Za-z0-9._@-]{3,60}$/;
@@ -291,6 +292,11 @@ module.exports = ({ db, config, secrets }) => {
       `SELECT a.*, u.username FROM audit_log a LEFT JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 500`
     ).all();
     res.render('admin/audit', { title: 'Audit log', rows });
+  });
+
+  r.get('/system', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.render('admin/system', { title: 'System check', checks: systemCheck(db, config, req) });
   });
 
   r.get('/migrations', (req, res) => {

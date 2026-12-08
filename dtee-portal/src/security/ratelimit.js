@@ -1,32 +1,48 @@
 'use strict';
-// Fixed-window in-memory rate limiter keyed by IP (+ optional key). Suitable for a single
-// process; put the app behind one Node process or use the reverse proxy's limiter as well.
+/**
+ * Fixed-window rate limiter backed by SQLite, so the count is shared by every app process
+ * (cPanel's Passenger can run several). Each hit is one atomic UPSERT.
+ */
+const now = () => Math.floor(Date.now() / 1000);
 
-function rateLimit({ windowMs, max, key = () => '', message = 'Too many attempts. Please wait and try again.' }) {
-  const hits = new Map();
-  const timer = setInterval(() => {
-    const t = Date.now();
-    for (const [k, v] of hits) if (v.reset <= t) hits.delete(k);
-  }, windowMs);
-  timer.unref();
+/** Client address used for limits and audit; falls back when behind a Unix-socket proxy. */
+function clientIp(req) {
+  return req.ip || req.socket?.remoteAddress || 'unknown';
+}
 
-  const mw = (req, res, next) => {
-    const k = `${req.ip}|${key(req)}`;
-    const t = Date.now();
-    let entry = hits.get(k);
-    if (!entry || entry.reset <= t) {
-      entry = { count: 0, reset: t + windowMs };
-      hits.set(k, entry);
-    }
-    entry.count++;
-    if (entry.count > max) {
-      res.set('Retry-After', String(Math.ceil((entry.reset - t) / 1000)));
+/** Counts one hit for key; returns { allowed, retryAfter }. */
+function hit(db, key, { windowSec, max }) {
+  const t = now();
+  const row = db.prepare(
+    `INSERT INTO rate_limits (key, reset_at, count) VALUES (?, ?, 1)
+     ON CONFLICT (key) DO UPDATE SET
+       count    = CASE WHEN rate_limits.reset_at <= ? THEN 1 ELSE rate_limits.count + 1 END,
+       reset_at = CASE WHEN rate_limits.reset_at <= ? THEN ? ELSE rate_limits.reset_at END
+     RETURNING count, reset_at`
+  ).get(key, t + windowSec, t, t, t + windowSec);
+  return { allowed: row.count <= max, retryAfter: Math.max(1, row.reset_at - t) };
+}
+
+/** True when key has already used up its allowance (does not count a hit). */
+function isBlocked(db, key, { max }) {
+  const row = db.prepare('SELECT count FROM rate_limits WHERE key = ? AND reset_at > ?').get(key, now());
+  return !!row && row.count >= max;
+}
+
+/** Express middleware limiting by client IP (plus optional extra key). */
+function rateLimit(db, name, limit, { key = () => '', message = 'Too many attempts. Please wait and try again.' } = {}) {
+  return (req, res, next) => {
+    const r = hit(db, `${name}|${clientIp(req)}|${key(req)}`, limit);
+    if (!r.allowed) {
+      res.set('Retry-After', String(r.retryAfter));
       return res.status(429).render('error', { title: 'Slow down', message });
     }
     next();
   };
-  mw.reset = () => hits.clear();
-  return mw;
 }
 
-module.exports = { rateLimit };
+function purgeRateLimits(db) {
+  db.prepare('DELETE FROM rate_limits WHERE reset_at <= ?').run(now());
+}
+
+module.exports = { rateLimit, hit, isBlocked, clientIp, purgeRateLimits };

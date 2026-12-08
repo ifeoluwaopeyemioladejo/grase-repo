@@ -1,4 +1,5 @@
 'use strict';
+process.removeAllListeners('warning'); // hide Node's expected 'SQLite is experimental' notice
 // Usage: npm run pins -- <count> [maxUses] > pins.csv   (prints serial,pin CSV once; store it securely)
 const config = require('../src/config');
 const { open, transaction } = require('../src/db');

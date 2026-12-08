@@ -1,4 +1,5 @@
 'use strict';
+const { clientIp } = require('./ratelimit');
 
 function audit(db, req, action, { entity = null, entityId = null, details = null, userId } = {}) {
   db.prepare('INSERT INTO audit_log (user_id, action, entity, entity_id, ip, details) VALUES (?,?,?,?,?,?)').run(
@@ -6,7 +7,7 @@ function audit(db, req, action, { entity = null, entityId = null, details = null
     action,
     entity,
     entityId == null ? null : String(entityId),
-    req?.ip ?? null,
+    req ? clientIp(req) : null,
     details == null ? null : JSON.stringify(details).slice(0, 2000)
   );
 }

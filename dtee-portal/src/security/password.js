@@ -93,6 +93,57 @@ function verifyPassword(password, stored) {
   return { ok: false, needsRehash: false };
 }
 
+// ---------- async variants (used on request paths) ----------
+// scrypt is deliberately slow; running it on libuv's thread pool keeps the server responsive
+// for everyone else while one user signs in (important on shared/cPanel hosting).
+
+function scryptAsync(password, salt, N, r, p, keylen) {
+  return new Promise((resolve, reject) =>
+    crypto.scrypt(String(password).normalize('NFKC'), salt, keylen, { N, r, p, maxmem: MAXMEM }, (err, dk) => (err ? reject(err) : resolve(dk)))
+  );
+}
+
+async function hashPasswordAsync(password) {
+  if (typeof password !== 'string' || password.length === 0) throw new Error('Password required');
+  const salt = crypto.randomBytes(16);
+  const { N, r, p, keylen } = PARAMS;
+  const dk = await scryptAsync(password, salt, N, r, p, keylen);
+  return `scrypt$${N}$${r}$${p}$${salt.toString('base64')}$${dk.toString('base64')}`;
+}
+
+async function verifyScryptAsync(password, stored) {
+  const parts = stored.split('$');
+  if (parts.length !== 6 || parts[0] !== 'scrypt') return false;
+  const [, N, r, p, saltB64, hashB64] = parts;
+  const expected = Buffer.from(hashB64, 'base64');
+  const dk = await scryptAsync(password, Buffer.from(saltB64, 'base64'), Number(N), Number(r), Number(p), expected.length);
+  return crypto.timingSafeEqual(dk, expected);
+}
+
+/** Async equivalent of verifyPassword. */
+async function verifyPasswordAsync(password, stored) {
+  if (!stored || typeof password !== 'string') {
+    await hashPasswordAsync('timing-equaliser');
+    return { ok: false, needsRehash: false };
+  }
+  try {
+    if (stored.startsWith('scrypt$')) {
+      const ok = await verifyScryptAsync(password, stored);
+      const [, N, r, p] = stored.split('$').map(Number);
+      return { ok, needsRehash: ok && (N < PARAMS.N || r !== PARAMS.r || p !== PARAMS.p) };
+    }
+    const wrap = /^wrap-(md5|sha1|sha256)\$(.+)$/.exec(stored);
+    if (wrap) return { ok: await verifyScryptAsync(digest(wrap[1], password), wrap[2]), needsRehash: true };
+    if (/^\$2[abxy]\$/.test(stored)) {
+      const ok = await bcrypt.compare(password, stored.replace(/^\$2y\$/, '$2b$'));
+      return { ok, needsRehash: ok };
+    }
+  } catch {
+    /* fall through */
+  }
+  return { ok: false, needsRehash: false };
+}
+
 /** Basic password policy; returns an error message or null. */
 function checkPolicy(password, { username } = {}) {
   if (typeof password !== 'string' || password.length < 10) return 'Password must be at least 10 characters.';
@@ -115,4 +166,4 @@ function generateTempPassword(len = 12) {
   return `${out}-${crypto.randomInt(10, 99)}`;
 }
 
-module.exports = { hashPassword, verifyPassword, importLegacy, checkPolicy, generateTempPassword };
+module.exports = { hashPassword, verifyPassword, hashPasswordAsync, verifyPasswordAsync, importLegacy, checkPolicy, generateTempPassword };

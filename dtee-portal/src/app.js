@@ -4,6 +4,7 @@ const express = require('express');
 const helmet = require('helmet');
 
 const { loadSession, purgeExpired } = require('./security/session');
+const { purgeRateLimits } = require('./security/ratelimit');
 const { csrf } = require('./security/csrf');
 const { ordinal } = require('./services/results');
 
@@ -103,7 +104,7 @@ function createApp({ db, config, secrets }) {
     res.status(500).render('error', { title: 'Error', message: 'Something went wrong. The error has been logged.' });
   });
 
-  const purge = setInterval(() => purgeExpired(db, config), 10 * 60 * 1000);
+  const purge = setInterval(() => { purgeExpired(db, config); purgeRateLimits(db); }, 10 * 60 * 1000);
   purge.unref();
   return app;
 }

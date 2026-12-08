@@ -12,8 +12,9 @@
     "dev": "NODE_ENV=development node --disable-warning=ExperimentalWarning --watch src/server.js",
     "create-admin": "node --disable-warning=ExperimentalWarning scripts/create-admin.js",
     "migrate": "node --disable-warning=ExperimentalWarning scripts/migrate-legacy.js",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js",
     "pins": "node --disable-warning=ExperimentalWarning scripts/generate-pins.js",
-    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+    "test": "NODE_ENV=test node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

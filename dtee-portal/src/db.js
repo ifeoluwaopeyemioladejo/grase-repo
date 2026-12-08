@@ -167,6 +167,14 @@ const MIGRATIONS = [
     stats TEXT
   );
   `,
+  // 2: shared rate-limit counters (correct even when the host runs several app processes).
+  `
+  CREATE TABLE rate_limits (
+    key TEXT PRIMARY KEY,
+    reset_at INTEGER NOT NULL,
+    count INTEGER NOT NULL
+  );
+  `,
 ];
 
 function open(dbPath) {

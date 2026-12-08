@@ -1,11 +1,13 @@
 'use strict';
+process.removeAllListeners('warning'); // hide Node's expected 'SQLite is experimental' notice
 // Usage: npm run create-admin -- <username> "<Full Name>"
+// Without Terminal (cPanel "Run JS script"): set ADMIN_USERNAME and ADMIN_NAME, run, then remove them.
 // Prints a one-time temporary password; the admin must change it and enrol 2FA at first login.
 const config = require('../src/config');
 const { open } = require('../src/db');
 const { hashPassword, generateTempPassword } = require('../src/security/password');
 
-const [username, fullName] = process.argv.slice(2);
+const [username = process.env.ADMIN_USERNAME, fullName = process.env.ADMIN_NAME] = process.argv.slice(2);
 if (!username || !fullName || !/^[A-Za-z0-9._@-]{3,60}$/.test(username)) {
   console.error('Usage: npm run create-admin -- <username> "<Full Name>"');
   process.exit(1);

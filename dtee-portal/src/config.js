@@ -2,9 +2,52 @@
 const path = require('node:path');
 const fs = require('node:fs');
 
+const root = path.resolve(__dirname, '..');
+
+/**
+ * Loads KEY=VALUE lines from <app root>/.env (or ENV_FILE) without overriding variables
+ * already set. cPanel's Node.js screen makes many variables tedious to enter, so a
+ * private .env file (mode 600) next to the app is the simplest way to configure it.
+ */
+function loadEnvFile(file) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); } catch { return false; }
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const m = /^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(line);
+    if (!m) continue;
+    let v = m[2].trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+    else v = v.replace(/\s+#.*$/, '');
+    if (process.env[m[1]] === undefined) process.env[m[1]] = v;
+  }
+  return true;
+}
+const envFile = process.env.ENV_FILE || path.join(root, '.env');
+const envFileLoaded = process.env.NODE_ENV === 'test' ? false : loadEnvFile(envFile);
+
 const env = process.env;
 const isProd = env.NODE_ENV === 'production';
-const root = path.resolve(__dirname, '..');
+
+/**
+ * Which proxy hops to trust for the client IP:
+ *  - "local" (production default): trust only the hop directly in front of the app when it is
+ *    loopback or a Unix socket, i.e. cPanel's Passenger/Apache or an nginx on the same machine.
+ *  - "false" / "true" / a number of hops / an Express trust string are also accepted.
+ */
+function parseTrustProxy(v) {
+  if (v === undefined || v === '') return isProd ? localProxyOnly : false;
+  if (v === 'local') return localProxyOnly;
+  if (v === 'false') return false;
+  if (v === 'true') return true;
+  if (/^\d+$/.test(v)) return Number(v);
+  return v;
+}
+function localProxyOnly(addr, i) {
+  if (i > 0) return false;
+  return !addr || addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
+}
 
 function loadJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
@@ -19,12 +62,23 @@ const config = {
   dbPath: env.DB_PATH || path.join(root, 'data', 'portal.db'),
   // In production the app must sit behind HTTPS (reverse proxy / cPanel SSL).
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : isProd,
-  trustProxy: env.TRUST_PROXY || (isProd ? 'loopback' : false),
+  trustProxy: parseTrustProxy(env.TRUST_PROXY),
+  trustProxySetting: env.TRUST_PROXY || (isProd ? 'local' : 'false'),
+  envFile,
+  envFileLoaded,
+  backupDir: env.BACKUP_DIR || '',
   // Allowed origin for state-changing requests, e.g. https://portal.example.ng
   publicOrigin: env.PUBLIC_ORIGIN || '',
   session: {
     idleMinutes: Number(env.SESSION_IDLE_MINUTES || 30),
     absoluteHours: Number(env.SESSION_ABSOLUTE_HOURS || 12),
+  },
+  // Limits are stored in the database, so they hold across all app processes (Passenger may run several).
+  rateLimits: {
+    login: { windowSec: 15 * 60, max: Number(env.RATE_LOGIN_MAX || 20) },
+    mfa: { windowSec: 15 * 60, max: Number(env.RATE_MFA_MAX || 10) },
+    pinPerIp: { windowSec: 15 * 60, max: Number(env.RATE_PIN_IP_MAX || 10) },
+    pinPerCard: { windowSec: 60 * 60, max: Number(env.RATE_PIN_CARD_MAX || 5) },
   },
   lockout: {
     maxFailures: Number(env.LOCKOUT_MAX_FAILURES || 5),
