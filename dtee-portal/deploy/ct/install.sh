@@ -3,6 +3,7 @@
 #
 #   bash deploy/ct/install.sh --domain portal.dteeschools.com.ng --email admin@dteeschools.com.ng [--https caddy|tunnel]
 #   bash deploy/ct/install.sh --domain portal.dteeschools.com.ng --https proxy --proxy-ip 10.8.0.1
+#   bash deploy/ct/install.sh --https local [--lan-ip 192.168.1.50]     (test on your LAN first)
 #
 #   --https caddy   (default) Caddy serves HTTPS with a free, auto-renewed certificate.
 #                   Needs ports 80 and 443 forwarded to this container and a DNS A record for the domain.
@@ -13,11 +14,15 @@
 #                   addresses and trusts X-Forwarded-For only from --proxy-ip: the address connections
 #                   from the proxy arrive from (IP, CIDR, or comma-separated list). --listen sets the
 #                   address to listen on (default 0.0.0.0 = all). "--https none" is the same as proxy.
+#   --https local   LAN test mode: plain http://<this machine's IP>:3000, no domain, a red "Test mode"
+#                   banner on every page. Refuses to run on a public address. Switch to the real mode
+#                   later by running the script again with --domain and --https proxy|caddy|tunnel;
+#                   data is kept.
 #
 # Re-running it with a newer version of the files updates the code and keeps settings and data.
 set -euo pipefail
 
-DOMAIN=""; EMAIL=""; HTTPS="caddy"; PROXY_IP=""; LISTEN="0.0.0.0"
+DOMAIN=""; EMAIL=""; HTTPS="caddy"; PROXY_IP=""; LISTEN="0.0.0.0"; LAN_IP=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --domain) DOMAIN="${2:-}"; shift 2 ;;
@@ -25,7 +30,8 @@ while [[ $# -gt 0 ]]; do
     --https)  HTTPS="${2:-}"; shift 2 ;;
     --proxy-ip) PROXY_IP="${2:-}"; shift 2 ;;
     --listen) LISTEN="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --lan-ip) LAN_IP="${2:-}"; shift 2 ;;
+    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -33,9 +39,15 @@ done
 die() { echo "ERROR: $*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 [[ $EUID -eq 0 ]] || die "run as root (inside the container: just log in as root)."
-[[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$ ]] || die "--domain must be a host name such as portal.dteeschools.com.ng"
 [[ "$HTTPS" == none ]] && HTTPS=proxy
-[[ "$HTTPS" =~ ^(caddy|tunnel|proxy)$ ]] || die "--https must be caddy, tunnel or proxy"
+[[ "$HTTPS" =~ ^(caddy|tunnel|proxy|local)$ ]] || die "--https must be caddy, tunnel, proxy or local"
+if [[ "$HTTPS" == local ]]; then
+  [[ -n "$LAN_IP" ]] || LAN_IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
+  [[ "$LAN_IP" =~ ^(10|127|192\.168|172\.(1[6-9]|2[0-9]|3[01])|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))(\.[0-9]{1,3}){1,3}$ ]] \
+    || die "--https local needs this machine's private LAN IP (e.g. --lan-ip 192.168.1.50); found '${LAN_IP:-none}'."
+else
+  [[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$ ]] || die "--domain must be a host name such as portal.dteeschools.com.ng"
+fi
 IPRE='[0-9a-fA-F:.]+(/[0-9]{1,3})?'
 if [[ "$HTTPS" == proxy ]]; then
   [[ "$PROXY_IP" =~ ^$IPRE(,$IPRE)*$ ]] || die "--https proxy needs --proxy-ip: the address your reverse proxy connects from (e.g. its WireGuard IP 10.8.0.1)"
@@ -85,28 +97,30 @@ npm ci --omit=dev --no-audit --no-fund --loglevel=error
 chown -R root:root "$APP"
 chmod -R u=rwX,go=rX "$APP"
 
-APP_HOST=127.0.0.1; APP_TRUST=local
-[[ "$HTTPS" == proxy ]] && { APP_HOST="$LISTEN"; APP_TRUST="${PROXY_IP// /}"; }
+# Connection settings follow the chosen mode on every run; anything else in the file is left alone.
+APP_HOST=127.0.0.1; APP_TRUST=local; ORIGIN="https://$DOMAIN"; SECURE=true; INSECURE=""
+case "$HTTPS" in
+  proxy) APP_HOST="$LISTEN"; APP_TRUST="${PROXY_IP// /}" ;;
+  local) APP_HOST=0.0.0.0; APP_TRUST=false; ORIGIN="http://$LAN_IP:3000"; SECURE=false; INSECURE=true ;;
+esac
 if [[ ! -f "$ETC/env" ]]; then
   step "Writing settings to $ETC/env"
-  umask 077
-  cat > "$ETC/env" <<ENV
-NODE_ENV=production
-PUBLIC_ORIGIN=https://$DOMAIN
-DB_PATH=$DATA/portal.db
-HOST=$APP_HOST
-PORT=3000
-TRUST_PROXY=$APP_TRUST
-COOKIE_SECURE=true
-MFA_REQUIRED_ROLES=admin,bursar
-SESSION_IDLE_MINUTES=30
-SESSION_ABSOLUTE_HOURS=12
-ENV
-  umask 022
+  ( umask 077; printf '%s\n' NODE_ENV=production "DB_PATH=$DATA/portal.db" PORT=3000 MFA_REQUIRED_ROLES=admin,bursar \
+      SESSION_IDLE_MINUTES=30 SESSION_ABSOLUTE_HOURS=12 > "$ETC/env" )
 else
-  echo "Keeping existing settings in $ETC/env"
-  grep -q "^PUBLIC_ORIGIN=https://$DOMAIN$" "$ETC/env" || echo "NOTE: PUBLIC_ORIGIN in $ETC/env differs from --domain $DOMAIN; edit it if the address changed."
+  step "Updating connection settings in $ETC/env (other settings kept)"
 fi
+set_env() { # set_env KEY VALUE  (empty VALUE removes the line)
+  local tmp; tmp="$(mktemp "$ETC/.env.XXXXXX")"
+  grep -v "^$1=" "$ETC/env" > "$tmp" || true
+  [[ -n "$2" ]] && printf '%s=%s\n' "$1" "$2" >> "$tmp"
+  mv "$tmp" "$ETC/env"
+}
+set_env PUBLIC_ORIGIN "$ORIGIN"
+set_env HOST "$APP_HOST"
+set_env TRUST_PROXY "$APP_TRUST"
+set_env COOKIE_SECURE "$SECURE"
+set_env ALLOW_INSECURE_HTTP "$INSECURE"
 chmod 600 "$ETC/env"
 
 step "Installing the service, nightly backup and admin helper"
@@ -161,6 +175,12 @@ case "$HTTPS" in
    Copy the 'cloudflared service install <TOKEN>' command it shows and run it here.
    Then add a Public Hostname: $DOMAIN → Service HTTP → 127.0.0.1:3000."
     ;;
+  local)
+    NEXT="TEST MODE. On a computer or phone on the same network, open http://$LAN_IP:3000
+   (a red banner shows on every page). Don't forward port 3000 on your router. When you're happy, go live:
+     bash $SRC/deploy/ct/install.sh --domain portal.dteeschools.com.ng --https proxy --proxy-ip <Traefik's IP>
+   Your data, admin accounts and imports are kept; then change any passwords typed during testing."
+    ;;
   proxy)
     IPS="$(hostname -I 2>/dev/null | xargs || true)"
     NEXT="Point your reverse proxy at http://<this machine's IP>:3000 (addresses here: ${IPS:-see 'ip a'}).
@@ -179,7 +199,7 @@ cat <<DONE
  1. $NEXT
  2. Create the first administrator:
       dtee-portal create-admin admin "Head of ICT"
-    then sign in at https://$DOMAIN/login and set up two-step verification.
+    then sign in at ${ORIGIN}/login and set up two-step verification.
  3. Open Admin → System and fix anything it flags.
 
  Useful commands:  dtee-portal status | logs | restart | backup

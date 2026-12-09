@@ -20,6 +20,10 @@ function systemCheck(db, config, req) {
     'Install SSL (cPanel → SSL/TLS Status → Run AutoSSL), turn on Domains → Force HTTPS Redirect, and check TRUST_PROXY.');
   add('PUBLIC_ORIGIN', config.publicOrigin && config.publicOrigin === seen ? true : config.publicOrigin ? null : false,
     config.publicOrigin || '(not set)', `Set PUBLIC_ORIGIN to exactly ${seen.replace(/^http:/, 'https:')} (forms are refused from any other address).`);
+  if (config.testMode) {
+    add('Test mode', false, 'ALLOW_INSECURE_HTTP=true (plain HTTP, local network only)',
+      'Before going live: remove ALLOW_INSECURE_HTTP, set PUBLIC_ORIGIN to the https:// address and COOKIE_SECURE=true (on your own server: re-run the installer with --https proxy). Change any passwords typed while testing.');
+  }
   add('Secure cookies', config.cookieSecure, config.cookieSecure ? 'on' : 'off', 'Set COOKIE_SECURE=true (the default in production).');
 
   const ip = clientIp(req);

@@ -71,6 +71,8 @@ const config = {
   backupDir: env.BACKUP_DIR || '',
   // Allowed origin for state-changing requests, e.g. https://portal.example.ng
   publicOrigin: env.PUBLIC_ORIGIN || '',
+  // LAN test mode: plain HTTP on a private address, for trying the portal before it goes public.
+  testMode: env.ALLOW_INSECURE_HTTP === 'true',
   session: {
     idleMinutes: Number(env.SESSION_IDLE_MINUTES || 30),
     absoluteHours: Number(env.SESSION_ABSOLUTE_HOURS || 12),

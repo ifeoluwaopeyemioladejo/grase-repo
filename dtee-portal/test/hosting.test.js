@@ -106,3 +106,30 @@ test('System check spots a reverse proxy (e.g. Traefik over WireGuard) that is n
   assert.equal(good.status, 'warn'); // asks the admin to confirm it is their own public IP
   assert.match(good.value, /connection from 10\.8\.0\.1/);
 });
+
+test('LAN test mode runs over plain HTTP only on a private address, with a warning banner', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lan-'));
+  const base = { PATH: process.env.PATH, NODE_ENV: 'production', DB_PATH: path.join(dir, 'p.db'), ENV_FILE: path.join(dir, 'none.env'),
+    ALLOW_INSECURE_HTTP: 'true', COOKIE_SECURE: 'false', HOST: '127.0.0.1' };
+  // Refused for a public domain, even over http.
+  const pub = spawnSync(process.execPath, [SERVER], { env: { ...base, PUBLIC_ORIGIN: 'http://portal.dteeschools.com.ng' }, encoding: 'utf8', timeout: 10000 });
+  assert.equal(pub.status, 1);
+  assert.match(pub.stderr, /only for testing on a local network/);
+  // Allowed on a private address; every page shows the banner and the session cookie works over http.
+  const port = 39000 + Math.floor(Math.random() * 500);
+  const { spawn } = require('node:child_process');
+  const child = spawn(process.execPath, [SERVER], { env: { ...base, PORT: String(port), PUBLIC_ORIGIN: `http://127.0.0.1:${port}` }, stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    let res;
+    for (let i = 0; i < 50 && !res; i++) {
+      try { res = await fetch(`http://127.0.0.1:${port}/login`); } catch { await new Promise((r) => setTimeout(r, 100)); }
+    }
+    assert.ok(res, 'server did not start');
+    const html = await res.text();
+    assert.match(html, /class="test-banner"/);
+    assert.match(res.headers.get('set-cookie') || '', /^csrf=/); // not __Host-, not Secure
+    assert.equal(res.headers.get('strict-transport-security'), null);
+  } finally {
+    child.kill();
+  }
+});

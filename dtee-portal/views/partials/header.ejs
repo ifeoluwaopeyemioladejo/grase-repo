@@ -12,6 +12,7 @@
 <script src="/static/js/app.js" defer></script>
 </head>
 <body>
+<% if (typeof testMode !== 'undefined' && testMode) { %><div class="test-banner" role="alert">Test mode: this copy of the portal runs without HTTPS on the local network. Don't use real passwords you plan to keep.</div><% } %>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-inner">

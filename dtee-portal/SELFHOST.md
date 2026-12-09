@@ -73,6 +73,40 @@ Use `--https tunnel`, or `--https proxy --proxy-ip <address>` for Traefik (see b
 chose in step 1. The script ends with a
 summary of what to do next.
 
+## 3b. Test on your local network first (recommended)
+
+Try everything (sign-in, score entry, the data import, report cards) before the portal is reachable from
+the internet:
+
+```bash
+bash dtee-portal/deploy/ct/install.sh --https local --lan-ip 192.168.1.50
+```
+
+(Use the CT's own LAN IP; `hostname -I` inside the CT shows it.) Then, on any computer or phone on the same
+network, open `http://192.168.1.50:3000`.
+
+- A red **Test mode** banner shows on every page, and Admin → System lists test mode as something to fix
+  before going live.
+- It runs over plain HTTP, so it only starts on a private address (`192.168.x.x`, `10.x.x.x`, `172.16–31.x.x`,
+  `100.64–127.x.x`, `localhost`, `*.lan`/`*.local`). It refuses a public domain. Don't forward port 3000 on
+  your router.
+- Do the whole rehearsal here: `dtee-portal create-admin`, the import in step 6, entering scores,
+  checking a report card on a phone.
+
+**Going live** is the same command with the real mode. Data, accounts and imports are kept; only the
+connection settings change:
+
+```bash
+bash dtee-portal/deploy/ct/install.sh --domain portal.dteeschools.com.ng --https proxy --proxy-ip 10.8.0.1
+```
+
+Afterwards, change any passwords typed during testing (they crossed the LAN unencrypted), and on cut-over
+day run the import once more to pick up the latest changes from the old portal.
+
+*Alternative:* to test the full Traefik path before switching the real address, point a spare name such as
+`test-portal.dteeschools.com.ng` at the VPS, install with that as `--domain`, and re-run the installer with
+the real `--domain` when you're ready.
+
 ## 4. Make it reachable
 
 **Caddy (`--https caddy`):**

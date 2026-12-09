@@ -78,6 +78,7 @@ function createApp({ db, config, secrets }) {
     if (req.user) res.set('Cache-Control', 'no-store');
     res.locals.user = req.user;
     res.locals.school = config.school;
+    res.locals.testMode = config.testMode;
     res.locals.path = req.path;
     // Only fixed, server-defined messages can be shown via ?ok= (no reflected text).
     res.locals.flash = Object.hasOwn(FLASH, String(req.query.ok)) ? FLASH[req.query.ok] : null;
@@ -98,7 +99,7 @@ function createApp({ db, config, secrets }) {
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
     // Errors thrown before the locals middleware ran still need a renderable layout.
-    Object.assign(res.locals, { school: config.school, path: req.path, flash: null, csrfToken: res.locals.csrfToken || '' }, { user: res.locals.user || null });
+    Object.assign(res.locals, { testMode: config.testMode, school: config.school, path: req.path, flash: null, csrfToken: res.locals.csrfToken || '' }, { user: res.locals.user || null });
     if (err.type === 'entity.too.large') return res.status(413).render('error', { title: 'Too large', message: 'The submitted form is too large.' });
     console.error(err);
     res.status(500).render('error', { title: 'Error', message: 'Something went wrong. The error has been logged.' });

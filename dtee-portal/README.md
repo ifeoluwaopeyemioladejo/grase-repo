@@ -51,7 +51,7 @@ file permissions and backups are all OK.
 
 On your own server, in a Proxmox container (CT), VM or VPS, follow [SELFHOST.md](SELFHOST.md): one script
 (`deploy/ct/install.sh`) installs Node.js, the service, nightly backups and HTTPS (Caddy, Cloudflare Tunnel, or your own proxy
-such as Traefik over WireGuard).
+such as Traefik over WireGuard), plus a LAN test mode to try it before going public.
 
 Then migrate the data: see [MIGRATION.md](MIGRATION.md).
 
