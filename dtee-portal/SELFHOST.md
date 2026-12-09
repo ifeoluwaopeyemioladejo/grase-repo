@@ -16,7 +16,7 @@ What you get:
 | --- | --- | --- |
 | Fixed public IP, and you can forward ports on the router | `--https caddy` | DNS **A record** `portal.dteeschools.com.ng` → your public IP; ports **80 and 443** forwarded to the CT |
 | No public IP, changing IP, or you can't forward ports | `--https tunnel` | The domain's DNS managed by **Cloudflare** (free plan is enough) |
-| You already run a reverse proxy (nginx, HAProxy, Nginx Proxy Manager, Traefik) | `--https none` | Your proxy forwards to the CT on port 3000 and sends `X-Forwarded-For` |
+| You already run a reverse proxy, e.g. **Traefik on a VPS connected to this server over WireGuard** | `--https proxy --proxy-ip <address>` | Your proxy reaches the CT on port 3000; see [Using Traefik over WireGuard](#using-traefik-on-a-vps-over-wireguard) |
 
 Not sure whether you have a public IP? Compare the WAN IP on your router's status page with what
 <https://ifconfig.me> shows. If they differ, or the router's WAN IP starts with `100.64`–`100.127`, `10.`,
@@ -69,7 +69,8 @@ cd /root && unzip -o dtee-portal.zip
 bash dtee-portal/deploy/ct/install.sh --domain portal.dteeschools.com.ng --email admin@dteeschools.com.ng --https caddy
 ```
 
-Use `--https tunnel` or `--https none` instead if that's what you chose in step 1. The script ends with a
+Use `--https tunnel`, or `--https proxy --proxy-ip <address>` for Traefik (see below), if that's what you
+chose in step 1. The script ends with a
 summary of what to do next.
 
 ## 4. Make it reachable
@@ -89,6 +90,47 @@ summary of what to do next.
 3. **Public Hostname** → Subdomain `portal`, domain `dteeschools.com.ng`, Service **HTTP**,
    URL `127.0.0.1:3000` → Save.
 4. Open `https://portal.dteeschools.com.ng`. No ports need opening on your router.
+
+**Your own reverse proxy (`--https proxy`):** see the next section.
+
+### Using Traefik on a VPS over WireGuard
+
+Traefik on the VPS holds the certificate and the public address; it forwards requests through the
+WireGuard tunnel to the portal on your server. The portal needs no HTTPS software of its own.
+
+1. **Find the address Traefik's connections arrive from.** That's what the portal must trust:
+   - If the WireGuard tunnel ends **inside the CT**, or your home WireGuard peer routes without NAT, it is
+     the VPS's WireGuard IP (e.g. `10.8.0.1`).
+   - If your home WireGuard peer (e.g. the Proxmox host or router) **masquerades/NATs** traffic onto the
+     LAN, it is that peer's LAN IP (e.g. `192.168.1.10`).
+   - Not sure? Install with your best guess. The portal's **Admin → System** page shows the address
+     connections actually come from and tells you the exact value to use.
+2. **Install** inside the CT:
+
+   ```bash
+   bash dtee-portal/deploy/ct/install.sh --domain portal.dteeschools.com.ng --https proxy --proxy-ip 10.8.0.1
+   ```
+
+   The portal listens on port 3000 on the CT's addresses and only believes the visitor IP that Traefik
+   sends when the connection comes from `--proxy-ip`. (Several addresses or a range are allowed:
+   `--proxy-ip 10.8.0.1,192.168.1.10` or `--proxy-ip 10.8.0.0/24`.)
+3. **Make sure the VPS can reach the CT.** From the VPS: `curl -I http://192.168.1.50:3000/` (use the CT's
+   LAN IP or WireGuard IP) should answer `HTTP/1.1 200`. If it times out, add the CT's subnet to the VPS
+   peer's `AllowedIPs` and enable forwarding on the home peer.
+4. **Add the router to Traefik.** Copy `deploy/traefik/dtee-portal.yml` into the folder your Traefik file
+   provider watches, and edit the host name, entry point (`websecure`), certificate resolver
+   (`letsencrypt`) and server URL to match your setup. Traefik picks it up without a restart. If you use
+   Docker labels instead, the equivalent is a router with ``Host(`portal.dteeschools.com.ng`)`` and a
+   service with `loadbalancer.server.url` (or an IP and port) pointing at the CT.
+5. **DNS:** the A record `portal` → the **VPS's** public IP (not your home IP).
+6. **Lock down port 3000:** Proxmox → CT → **Firewall** → enable, and add one rule: *IN*, *ACCEPT*,
+   source = the address from step 1, dest. port 3000. Everything else to port 3000 is dropped.
+7. Open `https://portal.dteeschools.com.ng`, sign in as admin and open **System**. "Visitor IP" must show
+   your own public IP. If it says the proxy is not trusted, change `TRUST_PROXY` in `/etc/dtee-portal/env`
+   to the address it names, then `dtee-portal restart`.
+
+Traefik passes the visitor's address in `X-Forwarded-For` and `X-Forwarded-Proto: https` by default; leave
+`forwardedHeaders.insecure` off on the public entry point so visitors can't fake those headers.
 
 ## 5. Create the first administrator
 
@@ -176,7 +218,8 @@ with `dtee-portal backup`.
 | Symptom | Fix |
 | --- | --- |
 | Installer stops with `226/NAMESPACE` | On the Proxmox host: `pct set <CTID> --features nesting=1`, reboot the CT, run the installer again. |
+| Traefik shows "Bad Gateway" | From the VPS, `curl -I http://<CT IP>:3000/` must work; check WireGuard `AllowedIPs`, routing, and the CT firewall rule. |
 | Site doesn't load with Caddy | Check the A record (`ping portal.dteeschools.com.ng` shows your public IP) and port forwarding of 80 and 443; then `journalctl -u caddy -n 50`. |
 | "Origin not allowed" when signing in | `PUBLIC_ORIGIN` in `/etc/dtee-portal/env` must be exactly the address in the browser, with `https://`. |
-| Admin → System shows visitor IP `127.0.0.1` | Your proxy isn't sending `X-Forwarded-For`, or (with `--https none`) set `TRUST_PROXY` to the proxy's IP. |
+| Admin → System shows the wrong visitor IP | It names the address connections come from; set `TRUST_PROXY` to it in `/etc/dtee-portal/env` and `dtee-portal restart`. |
 | Portal won't start | `dtee-portal logs` explains in plain words what is missing. |

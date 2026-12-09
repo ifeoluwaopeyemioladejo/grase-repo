@@ -23,11 +23,18 @@ function systemCheck(db, config, req) {
   add('Secure cookies', config.cookieSecure, config.cookieSecure ? 'on' : 'off', 'Set COOKIE_SECURE=true (the default in production).');
 
   const ip = clientIp(req);
+  const peer = String(req.socket?.remoteAddress || '').replace(/^::ffff:/, '');
+  const xff = req.get('x-forwarded-for');
   const loopbackish = !ip || ip === 'unknown' || /^(127\.|::1$|::ffff:127\.)/.test(ip);
-  add('Visitor IP detection', loopbackish ? false : null, `${ip}  (X-Forwarded-For: ${req.get('x-forwarded-for') || 'none'}; TRUST_PROXY=${config.trustProxySetting})`,
-    loopbackish
-      ? 'Every visitor appears to come from the server itself, so per-IP limits would treat all users as one. Set TRUST_PROXY=local (default) or 1 and restart.'
-      : 'Confirm this is your own public IP (search "what is my IP" on this device). If it is not, adjust TRUST_PROXY.');
+  // A forwarded header arrived but was ignored: the proxy's own address is being used as the visitor's.
+  const proxyNotTrusted = Boolean(xff) && ip.replace(/^::ffff:/, '') === peer;
+  add('Visitor IP detection', loopbackish || proxyNotTrusted ? false : null,
+    `${ip}  (connection from ${peer || 'unknown'}; X-Forwarded-For: ${xff || 'none'}; TRUST_PROXY=${config.trustProxySetting})`,
+    proxyNotTrusted
+      ? `Requests come through a proxy at ${peer}, but it is not trusted, so every visitor appears as the proxy. Set TRUST_PROXY=${peer} and restart.`
+      : loopbackish
+        ? 'Every visitor appears to come from the server itself, so per-IP limits would treat all users as one. Set TRUST_PROXY=local (default) or 1 and restart.'
+        : 'Confirm this is your own public IP (search "what is my IP" on this device). If it is not, adjust TRUST_PROXY.');
 
   const dbReal = path.resolve(config.dbPath);
   add('Database location', !/public_html|www\//.test(dbReal), dbReal, 'Move the database outside public_html (set DB_PATH, e.g. /home/USER/dtee-data/portal.db).');

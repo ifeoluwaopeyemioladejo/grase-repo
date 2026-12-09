@@ -88,3 +88,21 @@ test('database and its journal files are created owner-only', () => {
   for (const f of fs.readdirSync(dir)) assert.equal(fs.statSync(path.join(dir, f)).mode & 0o077, 0, `${f} must not be readable by others`);
   assert.equal(fs.statSync(dir).mode & 0o077, 0);
 });
+
+test('System check spots a reverse proxy (e.g. Traefik over WireGuard) that is not trusted', () => {
+  const { systemCheck } = require('../src/services/syscheck');
+  const { open } = require('../src/db');
+  const config = require('../src/config');
+  const db = open(':memory:');
+  const fakeReq = (ip, peer, xff) => ({
+    ip, socket: { remoteAddress: peer }, protocol: 'https', secure: true,
+    get: (h) => ({ 'x-forwarded-for': xff, host: 'portal.example.test' })[h.toLowerCase()],
+  });
+  const visitor = (req) => systemCheck(db, config, req).find((c) => c.area === 'Visitor IP detection');
+  const bad = visitor(fakeReq('10.8.0.1', '::ffff:10.8.0.1', '203.0.113.5'));
+  assert.equal(bad.status, 'fail');
+  assert.match(bad.advice, /TRUST_PROXY=10\.8\.0\.1/);
+  const good = visitor(fakeReq('203.0.113.5', '10.8.0.1', '203.0.113.5'));
+  assert.equal(good.status, 'warn'); // asks the admin to confirm it is their own public IP
+  assert.match(good.value, /connection from 10\.8\.0\.1/);
+});

@@ -1,0 +1,42 @@
+# Traefik dynamic configuration (file provider) for the D-TEE portal.
+# Put this file in the directory your Traefik "providers.file.directory" points at (Traefik reloads it).
+# Replace:
+#   portal.dteeschools.com.ng   your portal address (must equal PUBLIC_ORIGIN on the portal, without https://)
+#   websecure / letsencrypt     your HTTPS entry point and certificate resolver names
+#   192.168.1.50                the portal's IP as reachable from Traefik over WireGuard
+#                               (the CT's LAN IP routed through the tunnel, or its WireGuard IP)
+http:
+  routers:
+    dtee-portal:
+      rule: "Host(`portal.dteeschools.com.ng`)"
+      entryPoints: [websecure]
+      service: dtee-portal
+      tls:
+        certResolver: letsencrypt
+    # Sign-in and result-checking get an extra per-visitor limit at the edge, on top of the portal's own.
+    dtee-portal-auth:
+      rule: "Host(`portal.dteeschools.com.ng`) && (Path(`/login`) || Path(`/check-result`))"
+      priority: 100
+      entryPoints: [websecure]
+      service: dtee-portal
+      middlewares: [dtee-portal-auth-limit]
+      tls:
+        certResolver: letsencrypt
+
+  middlewares:
+    dtee-portal-auth-limit:
+      rateLimit:
+        average: 10
+        period: 1m
+        burst: 10
+
+  services:
+    dtee-portal:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://192.168.1.50:3000"
+        healthCheck:
+          path: /
+          interval: 30s
+          timeout: 5s

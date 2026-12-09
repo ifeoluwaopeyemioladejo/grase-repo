@@ -1,24 +1,31 @@
 #!/usr/bin/env bash
 # Installs (or updates) the D-TEE portal inside a Debian 12 / Ubuntu 22.04+ container or server.
 #
-#   bash deploy/ct/install.sh --domain portal.dteeschools.com.ng --email admin@dteeschools.com.ng [--https caddy|tunnel|none]
+#   bash deploy/ct/install.sh --domain portal.dteeschools.com.ng --email admin@dteeschools.com.ng [--https caddy|tunnel]
+#   bash deploy/ct/install.sh --domain portal.dteeschools.com.ng --https proxy --proxy-ip 10.8.0.1
 #
 #   --https caddy   (default) Caddy serves HTTPS with a free, auto-renewed certificate.
 #                   Needs ports 80 and 443 forwarded to this container and a DNS A record for the domain.
 #   --https tunnel  Cloudflare Tunnel: no open ports or public IP needed (works behind CGNAT).
 #                   The domain's DNS must be managed by Cloudflare.
-#   --https none    Only the app; put your own reverse proxy in front (it must send X-Forwarded-For).
+#   --https proxy   Your own reverse proxy elsewhere (e.g. Traefik on a VPS, reaching this server over
+#                   WireGuard) handles HTTPS. The app listens on port 3000 on this machine's network
+#                   addresses and trusts X-Forwarded-For only from --proxy-ip: the address connections
+#                   from the proxy arrive from (IP, CIDR, or comma-separated list). --listen sets the
+#                   address to listen on (default 0.0.0.0 = all). "--https none" is the same as proxy.
 #
 # Re-running it with a newer version of the files updates the code and keeps settings and data.
 set -euo pipefail
 
-DOMAIN=""; EMAIL=""; HTTPS="caddy"
+DOMAIN=""; EMAIL=""; HTTPS="caddy"; PROXY_IP=""; LISTEN="0.0.0.0"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --domain) DOMAIN="${2:-}"; shift 2 ;;
     --email)  EMAIL="${2:-}"; shift 2 ;;
     --https)  HTTPS="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --proxy-ip) PROXY_IP="${2:-}"; shift 2 ;;
+    --listen) LISTEN="${2:-}"; shift 2 ;;
+    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -27,7 +34,13 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 step() { printf '\n==> %s\n' "$*"; }
 [[ $EUID -eq 0 ]] || die "run as root (inside the container: just log in as root)."
 [[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$ ]] || die "--domain must be a host name such as portal.dteeschools.com.ng"
-[[ "$HTTPS" =~ ^(caddy|tunnel|none)$ ]] || die "--https must be caddy, tunnel or none"
+[[ "$HTTPS" == none ]] && HTTPS=proxy
+[[ "$HTTPS" =~ ^(caddy|tunnel|proxy)$ ]] || die "--https must be caddy, tunnel or proxy"
+IPRE='[0-9a-fA-F:.]+(/[0-9]{1,3})?'
+if [[ "$HTTPS" == proxy ]]; then
+  [[ "$PROXY_IP" =~ ^$IPRE(,$IPRE)*$ ]] || die "--https proxy needs --proxy-ip: the address your reverse proxy connects from (e.g. its WireGuard IP 10.8.0.1)"
+  [[ "$LISTEN" =~ ^$IPRE$ ]] || die "--listen must be an IP address"
+fi
 [[ "$HTTPS" != caddy || "$EMAIL" =~ ^[^@[:space:]]+@[^@[:space:]]+$ ]] || die "--email is required with --https caddy (certificate expiry notices)"
 . /etc/os-release
 [[ "$ID" == debian || "$ID" == ubuntu || "${ID_LIKE:-}" == *debian* ]] || die "this installer supports Debian and Ubuntu only."
@@ -72,6 +85,8 @@ npm ci --omit=dev --no-audit --no-fund --loglevel=error
 chown -R root:root "$APP"
 chmod -R u=rwX,go=rX "$APP"
 
+APP_HOST=127.0.0.1; APP_TRUST=local
+[[ "$HTTPS" == proxy ]] && { APP_HOST="$LISTEN"; APP_TRUST="${PROXY_IP// /}"; }
 if [[ ! -f "$ETC/env" ]]; then
   step "Writing settings to $ETC/env"
   umask 077
@@ -79,9 +94,9 @@ if [[ ! -f "$ETC/env" ]]; then
 NODE_ENV=production
 PUBLIC_ORIGIN=https://$DOMAIN
 DB_PATH=$DATA/portal.db
-HOST=127.0.0.1
+HOST=$APP_HOST
 PORT=3000
-TRUST_PROXY=local
+TRUST_PROXY=$APP_TRUST
 COOKIE_SECURE=true
 MFA_REQUIRED_ROLES=admin,bursar
 SESSION_IDLE_MINUTES=30
@@ -115,7 +130,7 @@ if ! curl -fsS -o /dev/null "http://127.0.0.1:3000/"; then
   fi
   die "the portal did not start; see the log above."
 fi
-echo "Portal is running on 127.0.0.1:3000"
+echo "Portal is running (port 3000)"
 
 case "$HTTPS" in
   caddy)
@@ -146,9 +161,12 @@ case "$HTTPS" in
    Copy the 'cloudflared service install <TOKEN>' command it shows and run it here.
    Then add a Public Hostname: $DOMAIN → Service HTTP → 127.0.0.1:3000."
     ;;
-  none)
-    NEXT="Point your reverse proxy at this container on port 3000 and change HOST=127.0.0.1 in $ETC/env to
-   HOST=0.0.0.0 (then: systemctl restart dtee-portal). Set TRUST_PROXY to the proxy's IP address."
+  proxy)
+    IPS="$(hostname -I 2>/dev/null | xargs || true)"
+    NEXT="Point your reverse proxy at http://<this machine's IP>:3000 (addresses here: ${IPS:-see 'ip a'}).
+   For Traefik, see deploy/traefik/dtee-portal.yml and SELFHOST.md. Allow port 3000 only from the proxy
+   (Proxmox CT firewall). Then open Admin → System: 'Visitor IP' must show your real public IP; if it
+   says the proxy is not trusted, put the address it names in TRUST_PROXY in $ETC/env and restart."
     ;;
 esac
 

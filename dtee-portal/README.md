@@ -50,7 +50,8 @@ file permissions and backups are all OK.
 **Back up `secrets.json` with the database.** Without it, scratch-card PINs that have already been sold stop working.
 
 On your own server, in a Proxmox container (CT), VM or VPS, follow [SELFHOST.md](SELFHOST.md): one script
-(`deploy/ct/install.sh`) installs Node.js, the service, nightly backups and HTTPS (Caddy or Cloudflare Tunnel).
+(`deploy/ct/install.sh`) installs Node.js, the service, nightly backups and HTTPS (Caddy, Cloudflare Tunnel, or your own proxy
+such as Traefik over WireGuard).
 
 Then migrate the data: see [MIGRATION.md](MIGRATION.md).
 
