@@ -1,0 +1,111 @@
+{
+  "_comment": "Map NEW field names (left) to the column headers in YOUR exported CSVs (right). A list means 'first non-empty of these'. Remove entities you do not have. defaults.score_scheme is the score format of imported results: 20-20-60 (CA1 + CA2 + exam) or 40-60 (one CA + exam); a results column mapped to score_scheme can set it per row.",
+  "defaults": {
+    "password_scheme": "md5",
+    "force_password_change": true,
+    "score_scheme": "20-20-60"
+  },
+  "files": {
+    "classes": {
+      "file": "classes.csv",
+      "columns": {
+        "name": "class_name",
+        "section": "arm"
+      }
+    },
+    "subjects": {
+      "file": "subjects.csv",
+      "columns": {
+        "name": "subject_name",
+        "code": "subject_code"
+      }
+    },
+    "parents": {
+      "file": "parents.csv",
+      "columns": {
+        "legacy_id": "parent_id",
+        "username": [
+          "username",
+          "phone"
+        ],
+        "full_name": "fullname",
+        "email": "email",
+        "phone": "phone",
+        "password": "password",
+        "password_scheme": "pass_type"
+      }
+    },
+    "staff": {
+      "file": "staff.csv",
+      "columns": {
+        "legacy_id": "staff_id",
+        "username": "username",
+        "full_name": "fullname",
+        "email": "email",
+        "role": "designation",
+        "password": "password",
+        "classes": "form_classes"
+      }
+    },
+    "students": {
+      "file": "students.csv",
+      "columns": {
+        "legacy_id": "student_id",
+        "admission_no": "reg_no",
+        "first_name": "firstname",
+        "last_name": "surname",
+        "other_names": "middlename",
+        "gender": "sex",
+        "date_of_birth": "dob",
+        "class": "current_class",
+        "status": "status",
+        "parent_legacy_id": "parent_id",
+        "password": "password"
+      }
+    },
+    "results": {
+      "file": "results.csv",
+      "columns": {
+        "admission_no": "reg_no",
+        "subject": "subject",
+        "session": "session",
+        "term": "term",
+        "ca1": "first_ca",
+        "ca2": "second_ca",
+        "exam": "exam",
+        "total": "total"
+      }
+    },
+    "fees": {
+      "file": "fees.csv",
+      "columns": {
+        "legacy_id": "fee_id",
+        "admission_no": "reg_no",
+        "session": "session",
+        "term": "term",
+        "description": "fee_type",
+        "amount": "amount",
+        "paid": "amount_paid",
+        "payment_method": "pay_mode",
+        "paid_at": "date_paid"
+      }
+    }
+  },
+  "valueMaps": {
+    "class": {
+      "JS1": "JSS 1",
+      "JS2": "JSS 2",
+      "JS3": "JSS 3",
+      "SS1": "SSS 1",
+      "SS2": "SSS 2",
+      "SS3": "SSS 3",
+      "PRY1": "Primary 1"
+    },
+    "role": {
+      "Class Teacher": "staff",
+      "Subject Teacher": "staff",
+      "Accountant": "bursar",
+      "Principal": "admin"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<h1>Welcome, <%= user.fullName %></h1>
+<p class="muted"><%= user.role.charAt(0).toUpperCase() + user.role.slice(1) %><% if (term) { %> · Current term: <%= term.session_name %> <%= term.name %><% } %></p>
+
+<% if (typeof students !== 'undefined') { %>
+  <h2><%= user.role === 'parent' ? 'My children' : 'My record' %></h2>
+  <% if (!students.length) { %><p class="muted">No student records are linked to your account yet. Please contact the school office.</p><% } %>
+  <div class="grid3">
+  <% students.forEach(function (s) { %>
+    <div class="card">
+      <h3><%= s.first_name %> <%= s.last_name %></h3>
+      <p class="muted"><%= s.admission_no %> · <%= s.class_name || 'No class' %></p>
+      <p><a class="btn small" href="/portal/students/<%= s.id %>/results">Results</a> <a class="btn small ghost" href="/portal/students/<%= s.id %>/fees">Fees</a></p>
+    </div>
+  <% }) %>
+  </div>
+<% } %>
+
+<% if (typeof classes !== 'undefined') { %>
+  <h2>My classes</h2>
+  <% if (!classes.length) { %><p class="muted">You have not been assigned to a class yet.</p><% } %>
+  <div class="grid3">
+  <% classes.forEach(function (c) { %>
+    <div class="card"><h3><%= c.name %></h3><p class="muted"><%= c.n %> students</p><a class="btn small" href="/portal/classes/<%= c.id %>/scores">Enter scores</a></div>
+  <% }) %>
+  </div>
+<% } %>
+
+<% if (typeof stats !== 'undefined') { %>
+  <div class="grid4">
+    <div class="stat"><span><%= stats.students %></span>Active students</div>
+    <div class="stat"><span><%= stats.staff %></span>Staff</div>
+    <div class="stat"><span><%= stats.classes %></span>Classes</div>
+    <div class="stat"><span><%= naira(stats.billed - stats.paid) %></span>Outstanding fees</div>
+  </div>
+  <% if (user.role === 'admin') { %>
+  <h2>Score entry</h2>
+  <p class="muted">Administrators can enter or correct scores for any class, including after results are published.</p>
+  <ul class="cols"><% (allClasses || []).forEach(function (c) { %><li><a href="/portal/classes/<%= c.id %>/scores"><%= c.name %></a></li><% }) %></ul>
+  <% } %>
+<% } %>
+
+<h2>Announcements</h2>
+<% if (!news.length) { %><p class="muted">None.</p><% } %>
+<% news.forEach(function (n) { %><article class="card"><h3><%= n.title %></h3><p class="pre"><%= n.body %></p></article><% }) %>
+<%- include('../partials/footer') %>

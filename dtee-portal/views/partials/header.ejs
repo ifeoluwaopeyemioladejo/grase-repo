@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · <%= school.name %></title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="/static/brand/emblem.svg" type="image/svg+xml">
+<link rel="icon" href="/static/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/brand/icon-180.png">
+<meta name="theme-color" content="#1d2b6f">
+<script src="/static/js/app.js" defer></script>
+</head>
+<body>
+<% if (typeof testMode !== 'undefined' && testMode) { %><div class="test-banner" role="alert">Test mode: this copy of the portal runs without HTTPS on the local network. Don't use real passwords you plan to keep.</div><% } %>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><img class="crest" src="/static/brand/logo.svg" alt="" width="46" height="46"><span><%= school.name %></span></a>
+    <nav aria-label="Main">
+      <% if (user) { %>
+        <a href="/portal" class="<%= path.startsWith('/portal') && path === '/portal' ? 'on' : '' %>">Dashboard</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin/students">Students</a>
+          <a href="/admin/users">Users</a>
+          <a href="/admin/academics">Academics</a>
+          <a href="/admin/pins">PINs</a>
+          <a href="/portal/fees">Fees</a>
+          <a href="/admin/announcements">News</a>
+          <a href="/admin/audit">Audit</a>
+          <a href="/admin/system">System</a>
+        <% } else if (user.role === 'bursar') { %>
+          <a href="/portal/fees">Fees</a>
+        <% } %>
+        <a href="/account/password">Account</a>
+        <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="linkbtn">Sign out</button></form>
+      <% } else { %>
+        <a href="/about">About</a>
+        <a href="/admissions">Admissions</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/news">News</a>
+        <a href="/contact">Contact</a>
+        <a href="/check-result">Check result</a>
+        <a class="btn small" href="/login">Portal login</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<% if (flash) { %><p class="notice ok" role="status"><%= flash %></p><% } %>

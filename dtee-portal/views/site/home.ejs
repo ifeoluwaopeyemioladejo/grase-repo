@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<section class="hero photo">
+  <img class="hero-logo" src="/static/brand/logo.svg" alt="<%= school.name %> logo" width="132" height="132">
+  <div>
+    <h1><%= school.name %></h1>
+    <p class="motto"><%= school.motto %></p>
+    <p class="lead"><%= school.tagline %></p>
+    <p><a class="btn" href="/admissions">Admissions</a> <a class="btn ghost" href="/check-result">Check result</a> <a class="btn ghost" href="/login">Portal login</a></p>
+    <p class="hero-phone">Call us: <a href="tel:<%= school.phone.replace(/\s/g, '') %>"><%= school.phone %></a></p>
+  </div>
+</section>
+<section class="grid3">
+  <% (school.sections || []).forEach(function (s) { %>
+    <div class="card"><h3><%= s %></h3><p class="muted">A caring, well-equipped learning environment.</p></div>
+  <% }) %>
+</section>
+<section>
+  <h2>Life at <%= school.name %></h2>
+  <div class="gallery">
+    <% [1, 2, 3, 4].forEach(function (i) { %>
+      <a href="/static/img/students-<%= i %>.webp"><picture>
+        <source type="image/webp" srcset="/static/img/students-<%= i %>-800.webp 800w, /static/img/students-<%= i %>.webp 1040w" sizes="(max-width: 700px) 100vw, 50vw">
+        <img src="/static/img/students-<%= i %>-800.jpg" srcset="/static/img/students-<%= i %>-800.jpg 800w, /static/img/students-<%= i %>.jpg 1040w" sizes="(max-width: 700px) 100vw, 50vw" alt="<%= school.name %> students in school uniform" width="800" height="600" loading="lazy">
+      </picture></a>
+    <% }) %>
+  </div>
+  <p><a class="btn ghost" href="/gallery">See all photos</a></p>
+</section>
+<section>
+  <h2>Latest news</h2>
+  <% if (!news.length) { %><p class="muted">No announcements yet.</p><% } %>
+  <% news.forEach(function (n) { %>
+    <article class="card"><h3><%= n.title %></h3><p class="muted"><%= new Date(n.published_at * 1000).toDateString() %></p><p class="pre"><%= n.body %></p></article>
+  <% }) %>
+</section>
+<%- include('../partials/footer') %>

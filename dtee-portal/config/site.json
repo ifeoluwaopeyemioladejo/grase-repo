@@ -1,0 +1,56 @@
+{
+  "name": "D-TEE Royal Schools",
+  "shortName": "D-TEE Royal",
+  "motto": "Innovation and Excellence",
+  "tagline": "Raising confident, disciplined and well-rounded learners from nursery to senior secondary.",
+  "address": "46 Oguntuga Street, Eyita, Ikorodu, Lagos",
+  "phone": "+234 703 277 6066",
+  "email": "admin@dteeschools.com.ng",
+  "sections": [
+    "Nursery",
+    "Primary",
+    "Junior Secondary",
+    "Senior Secondary"
+  ],
+  "about": "D-TEE Royal Schools is a nursery, primary and secondary school at 46 Oguntuga Street, Eyita, Ikorodu, Lagos. Our motto, \"Innovation and Excellence\", shapes everything we do: we help every child build strong foundations, think for themselves and aim high.\n\nOur sections\n• Nursery: a warm, playful start where little ones learn letters, numbers, rhymes, phonics and good habits.\n• Primary (Basic 1–5): firm grounding in English, Mathematics, Basic Science, verbal and quantitative reasoning, alongside creative arts, French, Yoruba and ICT.\n• Junior Secondary (JSS 1–3): the full Basic Education curriculum, preparing students for the Basic Education Certificate Examination.\n• Senior Secondary (SSS 1–3): Science, Arts and Commercial classes, preparing students for WAEC and NECO examinations and for life beyond school.\n\nOur vision\nTo raise confident, disciplined and well-rounded young people who lead with good character and use knowledge creatively to improve their communities.\n\nOur mission\nTo give every learner quality teaching in a safe, caring environment; to combine strong academics with sports, culture and technology; and to work closely with parents so that each child reaches their full potential.\n\nBeyond the classroom\nSport and teamwork are a big part of school life. Our inter-house sports competition brings every student into one of our houses, and our athletes proudly represent the school in competitions, often coming home with medals and trophies. Students also take part in cultural activities, clubs and celebrations throughout the year.\n\nWorking with parents\nWe believe education is a partnership. Parents can follow their child's progress through this portal, check results online, and reach the school by phone on +234 703 277 6066 or by email at admin@dteeschools.com.ng. You are always welcome to visit us.",
+  "admissions": [
+    "Visit the school office or call us to ask about available places in your child's class.",
+    "Collect and fill in an admission form from the school office.",
+    "Return the completed form with the documents listed below.",
+    "Your child sits a short entrance assessment (from Basic 1 upwards) and, together with a parent or guardian, meets the Head of School.",
+    "If a place is offered, you receive an admission letter with the fee schedule and resumption date.",
+    "Pay the acceptance and school fees, collect the uniform and book list, and complete registration.",
+    "On resumption, your child receives an admission number, which you will use to check results on this website."
+  ],
+  "defaultScoreScheme": "40-60",
+  "admissionsInfo": [
+    {
+      "title": "Documents to bring",
+      "items": [
+        "Birth certificate or declaration of age",
+        "Four recent passport photographs of the child",
+        "The child's most recent report card (for transfers from another school)",
+        "Transfer certificate or letter from the previous school (for JSS and SSS transfers)",
+        "Copies of any medical or immunisation records",
+        "Phone numbers and email addresses of both parents or guardians"
+      ]
+    },
+    {
+      "title": "Entry points",
+      "items": [
+        "Nursery: children from about 2 years and 6 months",
+        "Primary (Basic 1–5): from about 5 years old",
+        "Junior Secondary (JSS 1): after completing primary school; transfers into JSS 2 and JSS 3 are considered when places are available",
+        "Senior Secondary (SSS 1): after completing JSS 3, with a choice of Science, Arts or Commercial class"
+      ]
+    },
+    {
+      "title": "Entrance assessment",
+      "items": [
+        "Primary: simple English and Mathematics tasks suited to the child's age",
+        "Secondary: written papers in English Language and Mathematics, and General Knowledge or Verbal and Quantitative Reasoning",
+        "The assessment helps us place your child in the right class; there is no need for special preparation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<section class="card narrow">
+  <h1>Check result</h1>
+  <p class="muted">Enter the admission number and the serial number and PIN on your result scratch card.</p>
+  <% if (error) { %><p class="notice err" role="alert"><%= error %></p><% } %>
+  <% if (!terms.length) { %><p>No results have been published yet.</p><% } else { %>
+  <form method="post" action="/check-result" autocomplete="off">
+    <%- include('../partials/csrf') %>
+    <label>Admission number <input name="admission_no" required maxlength="40" value="<%= form.admissionNo || '' %>"></label>
+    <label>Term <select name="term_id" required>
+      <% terms.forEach(function (t) { %><option value="<%= t.id %>" <%= form.termId === t.id ? 'selected' : '' %>><%= t.session_name %> · <%= t.name %></option><% }) %>
+    </select></label>
+    <label>Card serial number <input name="serial" required maxlength="20" placeholder="SN0000000000" value="<%= form.serial || '' %>"></label>
+    <label>PIN <input name="pin" required maxlength="30" inputmode="numeric" type="password"></label>
+    <button class="btn">Check result</button>
+  </form>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

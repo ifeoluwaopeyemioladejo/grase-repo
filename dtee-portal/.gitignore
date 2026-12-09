@@ -1,0 +1,10 @@
+node_modules/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+# Never commit database exports or converted student data
+*.sql
+*.sql.gz
+migration/converted/

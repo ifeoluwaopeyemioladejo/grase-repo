@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<picture><source type="image/webp" srcset="/static/img/students-4.webp"><img class="wide-photo" src="/static/img/students-4.jpg" alt="<%= school.name %> students" width="1040" height="780"></picture>
+<section class="card"><h1>About <%= school.name %></h1>
+<% String(school.about || '').split(/\n\s*\n/).forEach(function (block) {
+     var lines = block.split('\n');
+     // A short first line without a full stop, followed by more lines, is a heading.
+     var hasHeading = lines.length > 1 && lines[0].length <= 40 && !/[.:!?]$/.test(lines[0]);
+     if (hasHeading) { %><h2 class="about-h"><%= lines.shift() %></h2><% }
+     var bullets = lines.filter(function (l) { return /^\s*[•*-]\s+/.test(l); });
+     if (bullets.length && bullets.length === lines.length) { %><ul><% bullets.forEach(function (l) { %><li><%= l.replace(/^\s*[•*-]\s+/, '') %></li><% }) %></ul><% }
+     else { %><p class="pre"><%= lines.join('\n') %></p><% }
+   }) %>
+<% if (school.motto) { %><p><strong>Motto:</strong> <%= school.motto %></p><% } %></section>
+<%- include('../partials/footer') %>
