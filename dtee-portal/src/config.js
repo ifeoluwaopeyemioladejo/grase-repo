@@ -59,6 +59,8 @@ const config = {
   isProd,
   root,
   port: Number(env.PORT || 3000),
+  // Address to listen on. Set HOST=127.0.0.1 when a reverse proxy or tunnel runs on the same machine.
+  host: env.HOST || undefined,
   dbPath: env.DB_PATH || path.join(root, 'data', 'portal.db'),
   // In production the app must sit behind HTTPS (reverse proxy / cPanel SSL).
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : isProd,

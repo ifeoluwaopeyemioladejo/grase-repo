@@ -1,0 +1,17 @@
+# /etc/systemd/system/dtee-portal-backup.service  (run daily by dtee-portal-backup.timer)
+[Unit]
+Description=D-TEE portal nightly backup
+
+[Service]
+Type=oneshot
+User=dtee
+Group=dtee
+WorkingDirectory=/opt/dtee-portal
+EnvironmentFile=/etc/dtee-portal/env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning scripts/backup.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/dtee-portal
+UMask=0077

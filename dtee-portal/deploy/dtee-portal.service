@@ -1,21 +1,30 @@
-# /etc/systemd/system/dtee-portal.service
+# /etc/systemd/system/dtee-portal.service  (installed by deploy/ct/install.sh)
 [Unit]
-Description=DTEE school portal
-After=network.target
+Description=D-TEE Royal Schools portal
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 User=dtee
+Group=dtee
 WorkingDirectory=/opt/dtee-portal
-EnvironmentFile=/opt/dtee-portal/.env
+# Settings live outside the code folder, readable by root only; systemd reads them before dropping privileges.
+EnvironmentFile=/etc/dtee-portal/env
 ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/server.js
 Restart=on-failure
-# Sandboxing
+RestartSec=3
+
+# Sandboxing: the code is read-only; only the data folder is writable.
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
 ReadWritePaths=/var/lib/dtee-portal
 UMask=0077
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+LockPersonality=true
 
 [Install]
 WantedBy=multi-user.target

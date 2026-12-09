@@ -49,7 +49,8 @@ file permissions and backups are all OK.
 
 **Back up `secrets.json` with the database.** Without it, scratch-card PINs that have already been sold stop working.
 
-On a VPS instead, use `deploy/nginx.conf` and `deploy/dtee-portal.service`, and schedule `npm run backup`.
+On your own server, in a Proxmox container (CT), VM or VPS, follow [SELFHOST.md](SELFHOST.md): one script
+(`deploy/ct/install.sh`) installs Node.js, the service, nightly backups and HTTPS (Caddy or Cloudflare Tunnel).
 
 Then migrate the data: see [MIGRATION.md](MIGRATION.md).
 
@@ -65,7 +66,7 @@ src/
 views/        EJS templates (escaped by default, no inline scripts)
 scripts/      create-admin, migrate-legacy, generate-pins, backup
 migration/    mapping.example.json + sample legacy CSVs
-deploy/       nginx and systemd files for a VPS (cPanel needs neither)
+deploy/       self-hosting: installer for a container/VPS (ct/), systemd units, nginx example
 ```
 
 See [SECURITY.md](SECURITY.md) for the security design.

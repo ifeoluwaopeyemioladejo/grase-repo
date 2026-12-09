@@ -40,9 +40,10 @@ const secrets = loadSecrets(config);
 const app = createApp({ db, config, secrets });
 
 // Under cPanel, Passenger intercepts listen() and supplies its own socket; PORT is for VPS/local use.
-const server = app.listen(config.port, () => {
+const onListen = () => {
   console.log(`${config.school.name} portal started (Node ${process.versions.node}, database ${config.dbPath})`);
-});
+};
+const server = config.host ? app.listen(config.port, config.host, onListen) : app.listen(config.port, onListen);
 
 for (const sig of ['SIGINT', 'SIGTERM']) {
   process.on(sig, () => server.close(() => { db.close(); process.exit(0); }));
