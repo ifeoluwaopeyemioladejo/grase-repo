@@ -120,20 +120,46 @@ assign class teachers. *Skip this if you are migrating: the import creates them.
 
 ## 10. Migrate the old portal's data
 
-1. Create `/home/USER/dtee-migration/` (outside `public_html`). For the current D-TEE portal, export the
-   `dteescho_app` database from phpMyAdmin as `.sql`, upload it there and run `convert-legacy`
-   (see [MIGRATION.md](MIGRATION.md#from-the-current-d-tee-portal-dteescho_app--ready-made)); use
-   `--source ../dtee-data/legacy-csv --mapping migration/legacy-app.mapping.json --no-student-logins` below.
-   For any other system, upload CSV exports and your own mapping file.
-2. Do a **dry run** (writes nothing):
-   - *Terminal:* `npm run migrate -- --source /home/USER/dtee-migration --mapping /home/USER/dtee-migration/mapping.json`
-   - *No Terminal:* set `MIGRATE_SOURCE=/home/USER/dtee-migration` and
-     `MIGRATE_MAPPING=/home/USER/dtee-migration/mapping.json` → Save → **Run JS script** → `migrate`.
-3. Read the report, fix the rows it lists, re-export, and repeat until it says `dry-run-ok`.
-4. Live import: add `--live` (or set `MIGRATE_LIVE=true`). A backup is taken first automatically.
-5. **Remove the MIGRATE_\* variables.** Download `dtee-data/credentials/initial-passwords-*.csv`, print the
-   slips, then **delete the CSV, the `dtee-migration` folder and `dtee-data/legacy-csv`** (they hold
-   personal data).
+**a. Export the old database.** cPanel → **Databases → phpMyAdmin** → click `dteescho_app` on the left →
+**Export** → *Quick*, format **SQL** → **Export**. A file like `dteescho_app.sql` downloads.
+
+**b. Upload it outside `public_html`.** File Manager → `/home/USER` → **+ Folder** `dtee-migration` →
+upload the `.sql` file into it.
+
+**c. Convert it** into import files (they are written to `/home/USER/dtee-data/legacy-csv/`):
+
+- *Terminal* (after the *"Enter to the virtual environment"* command):
+  `npm run convert-legacy -- --dump /home/USER/dtee-migration/dteescho_app.sql`
+- *No Terminal:* Setup Node.js App → your app → **Add Variable** `CONVERT_DUMP` =
+  `/home/USER/dtee-migration/dteescho_app.sql` → **Save** → **Run JS script** → `convert-legacy`.
+
+The output shows how many students, staff and results were found. Download
+`dtee-data/legacy-csv/needs-attention.csv` and give it to whoever manages results (scores that need fixing,
+students not yet moved to a 2026/2027 class).
+
+**d. Rehearse** (writes nothing):
+
+- *Terminal:*
+  `npm run migrate -- --source /home/USER/dtee-data/legacy-csv --mapping migration/legacy-app.mapping.json --no-student-logins`
+- *No Terminal:* add variables `MIGRATE_SOURCE` = `/home/USER/dtee-data/legacy-csv`,
+  `MIGRATE_MAPPING` = `/home/USER/dtee-portal/migration/legacy-app.mapping.json`,
+  `MIGRATE_STUDENT_LOGINS` = `false` → **Save** → **Run JS script** → `migrate`.
+
+It must end with `Status: dry-run-ok`.
+
+**e. Import for real:** run the same command with `--live` added (or add the variable `MIGRATE_LIVE` = `true`,
+Save, **Run JS script** → `migrate`). The database is backed up first, automatically. It must end with
+`Status: committed`.
+
+**f. Clean up straight away.** Remove the `CONVERT_*` and `MIGRATE_*` variables and Save. Download
+`dtee-data/credentials/initial-passwords-*.csv` (temporary passwords for staff whose old password was weak),
+hand them out privately, then **delete** that CSV, the `dtee-migration` folder and `dtee-data/legacy-csv`.
+They contain children's personal data.
+
+**g. After the import:** Admin → **Academics** → assign each teacher to their classes, and check the classes
+of the students listed in `needs-attention.csv`.
+
+For other systems (CSV exports and your own mapping file), see [MIGRATION.md](MIGRATION.md).
 
 ## 11. Result PINs
 
