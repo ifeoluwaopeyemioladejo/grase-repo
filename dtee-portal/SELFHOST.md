@@ -119,9 +119,9 @@ WireGuard tunnel to the portal on your server. The portal needs no HTTPS softwar
    peer's `AllowedIPs` and enable forwarding on the home peer.
 4. **Add the router to Traefik.** Copy `deploy/traefik/dtee-portal.yml` into the folder your Traefik file
    provider watches, and edit the host name, entry point (`websecure`), certificate resolver
-   (`letsencrypt`) and server URL to match your setup. Traefik picks it up without a restart. If you use
-   Docker labels instead, the equivalent is a router with ``Host(`portal.dteeschools.com.ng`)`` and a
-   service with `loadbalancer.server.url` (or an IP and port) pointing at the CT.
+   (`letsencrypt`) and server URL to match your setup. Traefik picks it up without a restart. If your
+   Traefik only uses Docker labels, enable the file provider alongside them (`--providers.file.directory=...`):
+   labels describe containers on the VPS itself, while this service lives on another machine.
 5. **DNS:** the A record `portal` → the **VPS's** public IP (not your home IP).
 6. **Lock down port 3000:** Proxmox → CT → **Firewall** → enable, and add one rule: *IN*, *ACCEPT*,
    source = the address from step 1, dest. port 3000. Everything else to port 3000 is dropped.
