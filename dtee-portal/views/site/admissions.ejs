@@ -1,6 +1,13 @@
 <%- include('../partials/header') %>
 <section class="card"><h1>Admissions</h1>
-<p>Admission is open into the following sections: <%= (school.sections || []).join(', ') %>.</p>
+<p>Admission is open all year, subject to available places, into: <%= (school.sections || []).join(', ') %>.</p>
+<h2 class="about-h">How to apply</h2>
 <ol><% (school.admissions || []).forEach(function (s) { %><li><%= s %></li><% }) %></ol>
-<p>For enquiries call <%= school.phone %> or email <%= school.email %>.</p></section>
+<% (school.admissionsInfo || []).forEach(function (sec) { %>
+  <h2 class="about-h"><%= sec.title %></h2>
+  <ul><% (sec.items || []).forEach(function (i) { %><li><%= i %></li><% }) %></ul>
+<% }) %>
+<h2 class="about-h">Enquiries</h2>
+<p>Call <a href="tel:<%= school.phone.replace(/\s/g, '') %>"><%= school.phone %></a>, email <a href="mailto:<%= school.email %>"><%= school.email %></a>,
+or visit us at <%= school.address %>. Our admissions team will be happy to show you around.</p></section>
 <%- include('../partials/footer') %>
