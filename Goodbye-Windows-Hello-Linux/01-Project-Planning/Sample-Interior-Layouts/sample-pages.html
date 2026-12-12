@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Sample interior layout – Goodbye Windows, Hello Linux</title>
+<style>
+/* 7 x 10 in trim. Margins: inside 0.875in (gutter), outside 0.625in, top 0.75in, bottom 0.8in — confirm against platform minimums for final page count. */
+@page { size: 7in 10in; margin: 0; }
+body { margin:0; background:#777; font-family: "DejaVu Serif", Georgia, serif; color:#111; }
+.page { width:7in; height:10in; background:#fff; margin:0.25in auto; position:relative; box-sizing:border-box; padding:0.75in 0.625in 0.8in 0.875in; overflow:hidden; font-size:10.5pt; line-height:1.45; page-break-after: always; }
+.page.verso { padding-left:0.625in; padding-right:0.875in; }
+.runhead { position:absolute; top:0.4in; left:0.875in; right:0.625in; font:8pt "DejaVu Sans",Arial; letter-spacing:.06em; color:#444; border-bottom:0.5pt solid #999; padding-bottom:3pt; display:flex; justify-content:space-between; }
+.folio { position:absolute; bottom:0.4in; right:0.625in; font:9pt "DejaVu Sans",Arial; }
+.verso .folio { left:0.625in; right:auto; } .verso .runhead { left:0.625in; right:0.875in; }
+h1 { font:bold 26pt "DejaVu Sans",Arial; margin:0 0 6pt; }
+.chapno { font:bold 11pt "DejaVu Sans",Arial; letter-spacing:.2em; color:#555; margin-top:1.1in; }
+.rule { height:4pt; background:#111; width:1.2in; margin:10pt 0 18pt; }
+h2 { font:bold 13pt "DejaVu Sans",Arial; margin:14pt 0 4pt; }
+p { margin:0 0 7pt; text-align:left; hyphens:auto; }
+.objectives { border:1.5pt solid #111; padding:8pt 10pt; margin:10pt 0 12pt; background:#f1f1f1; font-family:"DejaVu Sans",Arial; font-size:9.5pt; }
+.objectives b { display:block; margin-bottom:3pt; letter-spacing:.05em; }
+.objectives ul { margin:0; padding-left:14pt; }
+.callout { margin:9pt 0; padding:7pt 9pt 7pt 34pt; position:relative; font-family:"DejaVu Sans",Arial; font-size:9.3pt; line-height:1.4; }
+.callout .ico { position:absolute; left:8pt; top:6pt; font-size:15pt; width:20pt; text-align:center; }
+.callout b { letter-spacing:.04em; }
+.c-important { border-left:4pt solid #111; background:#f1f1f1; }
+.c-tech { border:1pt dashed #555; }
+.c-dataloss { border:2.5pt solid #000; background:repeating-linear-gradient(45deg,#fff,#fff 7px,#ececec 7px,#ececec 9px); }
+.c-security { border:2pt double #000; border-width:4pt; background:#fafafa; }
+.c-tip { border-left:4pt dotted #333; background:#fff; }
+.c-adv { border-top:2pt solid #000; border-bottom:2pt solid #000; background:#f7f7f7; }
+ol.steps { padding-left:18pt; margin:4pt 0 8pt; } ol.steps li { margin-bottom:4pt; } ol.steps em { color:#333; }
+code, pre { font-family:"DejaVu Sans Mono",monospace; font-size:8.8pt; }
+pre { background:#efefef; border-left:3pt solid #555; padding:6pt 8pt; margin:5pt 0 8pt; white-space:pre-wrap; }
+pre.out { background:#fff; border:0.75pt solid #999; border-left:3pt solid #bbb; }
+.outlabel { font:italic 8.5pt "DejaVu Sans",Arial; color:#444; margin-bottom:-3pt; }
+.shot { border:1pt solid #999; height:2.1in; display:flex; align-items:center; justify-content:center; text-align:center; font:9pt "DejaVu Sans",Arial; color:#555; background:#fafafa; margin:8pt 0 3pt; padding:6pt; }
+.caption { font:italic 8.8pt "DejaVu Sans",Arial; margin-bottom:10pt; }
+table { border-collapse:collapse; width:100%; font:8.8pt "DejaVu Sans",Arial; margin:3pt 0 10pt; }
+th { background:#d9d9d9; text-align:left; } th,td { border:0.6pt solid #888; padding:3pt 5pt; vertical-align:top; }
+.tcap { font:bold 8.8pt "DejaVu Sans",Arial; margin-top:8pt; }
+.kbd { font:bold 9pt "DejaVu Sans",Arial; border:0.6pt solid #666; border-radius:2pt; padding:0 2pt; }
+.note { font:8pt "DejaVu Sans",Arial; color:#a00; position:absolute; bottom:0.15in; left:0.2in; right:0.2in; text-align:center; }
+</style></head><body>
+
+<!-- PAGE 1: chapter opener (recto) -->
+<div class="page">
+  <div class="chapno">CHAPTER 10</div>
+  <h1>Installing Linux Mint</h1>
+  <div class="rule"></div>
+  <div class="objectives"><b>LEARNING OBJECTIVES</b>By the end of this chapter you will be able to:
+    <ul><li>start your computer from the Linux Mint USB installer;</li><li>choose language, keyboard and multimedia options;</li><li>install Linux Mint on a whole disk, with or without encryption;</li><li>create your user account and complete the first boot;</li><li>apply first updates and check for drivers.</li></ul></div>
+  <p>Everything in the previous nine chapters has led to this point. You have checked your hardware, backed up and verified your files, downloaded and verified Linux Mint, written it to a USB drive and tried it in a live session. Installation itself usually takes less time than the preparation.</p>
+  <h2>10.1 Before you start</h2>
+  <p>Plug the laptop into mains power. An installation interrupted by a flat battery can leave the disk in a state that neither Windows nor Linux can start from.</p>
+  <div class="callout c-dataloss"><span class="ico">⚠</span><b>DATA LOSS WARNING</b> — The installation in this chapter <b>erases the whole disk</b>, including Windows and every file on it. If you want to keep Windows, stop and read Chapter 11 instead.</div>
+  <div class="callout c-important"><span class="ico">ℹ</span><b>IMPORTANT</b> — Leave Secure Boot switched on. Linux Mint supports it, and you will not need to change any firmware security settings.</div>
+  <div class="folio">163</div>
+  <div class="note">SAMPLE LAYOUT — placeholder text and page numbers. Not final typesetting.</div>
+</div>
+
+<!-- PAGE 2: body page (verso) with procedure, screenshot, output -->
+<div class="page verso">
+  <div class="runhead"><span>GOODBYE WINDOWS, HELLO LINUX</span><span>PART THREE</span></div>
+  <h2>10.4 Choosing where to install</h2>
+  <p>Before step 1, make sure you know the size and model of the disk you want to use. Section 5.4 showed you how to find it.</p>
+  <ol class="steps">
+    <li>On the installation type screen, select <b>Erase disk and install Linux Mint</b> [VERIFY: Mint 27 stable]. <em>A list of disks appears.</em></li>
+    <li>Select the disk that matches the size and model you noted.</li>
+    <li>Click <b>Continue</b>. <em>A summary of the changes appears.</em></li>
+  </ol>
+  <div class="shot">[SCREENSHOT SS-10-07: Installer – installation type screen. Annotate: (1) erase option, (2) disk name and size, (3) Continue.]</div>
+  <div class="caption">Figure 10.7 – Choosing how to use the disk. Check the disk name carefully before continuing.</div>
+  <p><b>Check that it worked:</b> after the first boot, open a terminal with <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">T</span> and list the disks:</p>
+  <pre>lsblk</pre>
+  <div class="outlabel">Example output (yours will differ):</div>
+  <pre class="out">NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0 238.5G  0 disk
+├─sda1   8:1    0   512M  0 part /boot/efi
+└─sda2   8:2    0   238G  0 part /</pre>
+  <div class="callout c-tip"><span class="ico">✔</span><b>BEGINNER TIP</b> — Unplug every other USB drive and external disk before you install. Then there is only one disk to choose.</div>
+  <div class="folio">170</div>
+  <div class="note">SAMPLE LAYOUT — placeholder text and page numbers. Not final typesetting.</div>
+</div>
+
+<!-- PAGE 3: callout gallery + table (recto) -->
+<div class="page">
+  <div class="runhead"><span>CHAPTER 10 · INSTALLING LINUX MINT</span><span></span></div>
+  <h2>Callout styles (greyscale-safe)</h2>
+  <p>Each callout is identified by icon <i>and</i> border style, so it remains distinct in black-and-white print and for readers with colour-vision deficiency.</p>
+  <div class="callout c-important"><span class="ico">ℹ</span><b>IMPORTANT</b> — Solid left bar, light grey tint.</div>
+  <div class="callout c-tech"><span class="ico">⚙</span><b>TECHNICAL NOTE</b> — Dashed outline, no tint.</div>
+  <div class="callout c-dataloss"><span class="ico">⚠</span><b>DATA LOSS WARNING</b> — Heavy black border, hatched background.</div>
+  <div class="callout c-security"><span class="ico">🔒</span><b>SECURITY WARNING</b> — Double border.</div>
+  <div class="callout c-tip"><span class="ico">✔</span><b>BEGINNER TIP</b> — Dotted left bar.</div>
+  <div class="callout c-adv"><span class="ico">⛭</span><b>ADVANCED PROCEDURE</b> — Rules above and below, light tint. Optional; skip if unsure.</div>
+  <div class="tcap">Table 10.1 – Installer choices at a glance</div>
+  <table><tr><th>Screen</th><th>Recommended choice</th><th>Can change later?</th></tr>
+  <tr><td>Language</td><td>English (United Kingdom)</td><td>Yes</td></tr>
+  <tr><td>Keyboard</td><td>English (UK)</td><td>Yes</td></tr>
+  <tr><td>Multimedia codecs</td><td>Install</td><td>Yes</td></tr>
+  <tr><td>Disk encryption</td><td>Laptops: consider it</td><td>No — reinstall needed</td></tr></table>
+  <div class="folio">171</div>
+  <div class="note">SAMPLE LAYOUT — placeholder text and page numbers. Not final typesetting.</div>
+</div>
+</body></html>
